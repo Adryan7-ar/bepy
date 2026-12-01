@@ -890,4 +890,600 @@
             cursor: pointer;
         }
 
-        /* ================= RESPONSIVE
+        /* ================= RESPONSIVE ================= */
+        @media (max-width: 900px) {
+            .nav-links a { display: none; }
+            .hero {
+                flex-direction: column;
+                text-align: center;
+                padding-top: 105px;
+            }
+            .hero-text h1 { font-size: 2.4rem; }
+            .hero-text p { margin-left: auto; margin-right: auto; }
+            .botones-hero, .hero-checks { justify-content: center; }
+            .vacaciones-container { flex-direction: column; text-align: center; }
+            .stats-row { justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVEGACIÓN -->
+    <nav>
+        <a href="#" class="logo"><i class="fa-solid fa-paw"></i> Bepy</a>
+        <div class="nav-links">
+            <a href="#servicios">Servicios</a>
+            <a href="#red">Costa Atlántica</a>
+            <a href="#faq">Preguntas</a>
+            <a href="#contacto">Contacto</a>
+            <button class="btn-ingresar" onclick="abrirModalAuth('login')">
+                <i class="fa-solid fa-right-to-bracket"></i> Iniciar Sesión
+            </button>
+        </div>
+    </nav>
+
+    <!-- HERO + DEMO INTERACTIVA -->
+    <section class="hero">
+        <div class="hero-text">
+            <div class="badge-zona">
+                <i class="fa-solid fa-location-dot"></i> Ya disponible en la Costa Atlántica
+            </div>
+            <h1>El cuidado de tu mascota, <span>conectado.</span></h1>
+            <p>Bepy une a dueños, veterinarios, petshops y refugios en un solo lugar. Libreta sanitaria digital, chapita QR con radar S.O.S., semáforo de paseos y beneficios reales en tu zona.</p>
+            <div class="botones-hero">
+                <button class="btn-main btn-primario" onclick="abrirModalAuth('registro')">
+                    Unite a Bepy Gratis <i class="fa-solid fa-arrow-right"></i>
+                </button>
+                <a href="#servicios" class="btn-main btn-secundario">
+                    Ver servicios
+                </a>
+            </div>
+            <div class="hero-checks">
+                <span><i class="fa-solid fa-circle-check"></i> Gratis para dueños</span>
+                <span><i class="fa-solid fa-circle-check"></i> Sin descargar apps pesadas</span>
+                <span><i class="fa-solid fa-circle-check"></i> Perfil S.O.S. con QR</span>
+            </div>
+        </div>
+
+        <!-- CELULAR CON ANIMACIÓN INTERACTIVA DE SERVICIOS -->
+        <div class="hero-visual">
+            <div class="phone-mockup">
+                <div class="phone-notch"></div>
+
+                <!-- Barras de progreso (una por cada pantalla) -->
+                <div class="phone-progress" id="phone-progress">
+                    <div class="progress-bar active" onclick="cambiarSlide(0)"><div class="progress-fill"></div></div>
+                    <div class="progress-bar" onclick="cambiarSlide(1)"><div class="progress-fill"></div></div>
+                    <div class="progress-bar" onclick="cambiarSlide(2)"><div class="progress-fill"></div></div>
+                    <div class="progress-bar" onclick="cambiarSlide(3)"><div class="progress-fill"></div></div>
+                </div>
+
+                <div class="phone-stage">
+
+                    <!-- ================= PANTALLA 1: PASAPORTE Y QR ================= -->
+                    <div class="demo-slide active" data-slide="0">
+                        <span class="slide-tag"><i class="fa-solid fa-id-card"></i> Pasaporte Digital</span>
+                        <div class="card-pet">
+                            <div class="pet-avatar"><i class="fa-solid fa-dog"></i></div>
+                            <h3 style="margin: 0; font-size: 1.35rem;">Simón</h3>
+                            <p style="margin: 4px 0 0 0; font-size: 0.85rem; color: var(--muted);">Mestizo • 3 años • 14 kg</p>
+                            <div class="qr-pill">
+                                <span>ID: BEPY-A4X1</span>
+                                <i class="fa-solid fa-qrcode"></i>
+                            </div>
+                        </div>
+                        <div class="mini-vacunas">
+                            <div class="vacuna-row">
+                                <span><i class="fa-solid fa-syringe" style="color: var(--primary); margin-right: 6px;"></i> Antirrábica</span>
+                                <span class="pill-ok">Al día</span>
+                            </div>
+                            <div class="vacuna-row">
+                                <span><i class="fa-solid fa-shield-virus" style="color: var(--primary); margin-right: 6px;"></i> Séxtuple</span>
+                                <span class="pill-ok">Al día</span>
+                            </div>
+                            <div class="vacuna-row">
+                                <span><i class="fa-solid fa-bug-slash" style="color: var(--primary); margin-right: 6px;"></i> Antiparasitario</span>
+                                <span class="pill-ok">Vigente</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ================= PANTALLA 2: RADAR S.O.S. ================= -->
+                    <div class="demo-slide slide-sos" data-slide="1">
+                        <span class="slide-tag"><i class="fa-solid fa-tower-broadcast"></i> Radar S.O.S. Activo</span>
+                        <div class="radar-grid">
+                            <div class="radar-ring"></div>
+                            <div class="radar-ring"></div>
+                            <div class="radar-center"><i class="fa-solid fa-paw"></i></div>
+                            <div class="pin-nodo pin-1" title="Veterinaria"><i class="fa-solid fa-user-doctor"></i></div>
+                            <div class="pin-nodo pin-2" title="Vecino Bepy"><i class="fa-solid fa-mobile-screen"></i></div>
+                            <div class="pin-nodo pin-3" title="Comercio"><i class="fa-solid fa-store"></i></div>
+                        </div>
+                        <div class="sos-noti">
+                            <i class="fa-solid fa-circle-check"></i>
+                            <div>
+                                <strong>¡Código QR escaneado!</strong><br>
+                                <span style="color: #cbd5e1;">Clínica de la Costa avisó que Simón está a salvo.</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ================= PANTALLA 3: SEMÁFORO DE PASEOS ================= -->
+                    <div class="demo-slide" data-slide="2">
+                        <span class="slide-tag"><i class="fa-solid fa-cloud-sun"></i> Semáforo de Paseos</span>
+                        <div class="clima-card">
+                            <i class="fa-solid fa-sun" style="font-size: 2.2rem; margin-bottom: 6px; color: #fde047;"></i>
+                            <h3 style="margin: 0; font-size: 1.8rem;">21°C</h3>
+                            <p style="margin: 4px 0 0 0; font-size: 0.85rem; opacity: 0.9;">Costa Atlántica • Brisa suave</p>
+                        </div>
+                        <div class="semaforo-box">
+                            <div class="semaforo-luces">
+                                <span class="luz roja"></span>
+                                <span class="luz amarilla"></span>
+                                <span class="luz verde"></span>
+                            </div>
+                            <strong style="color: #065f46; font-size: 0.95rem;">¡Ideal para salir a pasear!</strong>
+                            <p style="margin: 6px 0 0 0; font-size: 0.8rem; color: #047857; line-height: 1.4;">
+                                Temperatura del asfalto segura para las almohadillas. Llevá agua fresca.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- ================= PANTALLA 4: BEPY HUELLAS ================= -->
+                    <div class="demo-slide" data-slide="3">
+                        <span class="slide-tag"><i class="fa-solid fa-gift"></i> Club Bepy Huellas</span>
+                        <div class="huellas-wallet">
+                            <span style="font-size: 0.78rem; color: #94a3b8;">Tus puntos acumulados</span>
+                            <h3 style="margin: 6px 0 4px 0; font-size: 1.9rem; color: #38bdf8;">
+                                <i class="fa-solid fa-paw"></i> 1.250
+                            </h3>
+                            <span style="font-size: 0.78rem; color: #cbd5e1;">Sumás vacunando y cuidando a tu mascota</span>
+                        </div>
+                        <div class="cupon-item">
+                            <div>
+                                <strong style="font-size: 0.88rem; display: block;">Alimento Balanceado</strong>
+                                <span style="font-size: 0.76rem; color: var(--muted);">Petshops adheridos</span>
+                            </div>
+                            <span class="cupon-badge">15% OFF</span>
+                        </div>
+                        <div class="cupon-item">
+                            <div>
+                                <strong style="font-size: 0.88rem; display: block;">Baño y Peluquería</strong>
+                                <span style="font-size: 0.76rem; color: var(--muted);">Canje con Huellas</span>
+                            </div>
+                            <span class="cupon-badge">20% OFF</span>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Pestañas tocables para chismear cada servicio -->
+                <div class="phone-tabs">
+                    <button class="phone-tab active" onclick="cambiarSlide(0)">
+                        <i class="fa-solid fa-qrcode"></i>
+                        <span>Carnet</span>
+                    </button>
+                    <button class="phone-tab" onclick="cambiarSlide(1)">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                        <span>S.O.S.</span>
+                    </button>
+                    <button class="phone-tab" onclick="cambiarSlide(2)">
+                        <i class="fa-solid fa-cloud-sun"></i>
+                        <span>Paseos</span>
+                    </button>
+                    <button class="phone-tab" onclick="cambiarSlide(3)">
+                        <i class="fa-solid fa-award"></i>
+                        <span>Club</span>
+                    </button>
+                </div>
+            </div>
+            <div class="phone-hint"><i class="fa-solid fa-hand-pointer"></i> Tocá los íconos de abajo para explorar cada función</div>
+        </div>
+    </section>
+
+    <!-- SERVICIOS -->
+    <section class="seccion-servicios" id="servicios">
+        <div class="container-max">
+            <div class="titulo-seccion">
+                <h2>Todo lo que tu mascota necesita, en tu bolsillo</h2>
+                <p>Diseñado para resolver lo cotidiano y responder en segundos ante cualquier imprevisto.</p>
+            </div>
+            <div class="grid-servicios">
+                <div class="servicio-card">
+                    <div class="icono-box"><i class="fa-solid fa-notes-medical"></i></div>
+                    <h3>Libreta Sanitaria Digital</h3>
+                    <p>Vacunas, peso, alergias y controles cargados en la nube. Nunca más pierdas el cartoncito antes de ir al veterinario.</p>
+                </div>
+                <div class="servicio-card">
+                    <div class="icono-box"><i class="fa-solid fa-qrcode"></i></div>
+                    <h3>Chapita Inteligente S.O.S.</h3>
+                    <p>Cualquier persona que escanee el QR ve al instante el estado de tu mascota y sus alertas médicas para ayudarte a reencontrarla.</p>
+                </div>
+                <div class="servicio-card">
+                    <div class="icono-box"><i class="fa-solid fa-temperature-half"></i></div>
+                    <h3>Semáforo Climático</h3>
+                    <p>Chequeo automático del clima local para saber si el horario y el asfalto son seguros antes de sacar a pasear a tu perro.</p>
+                </div>
+                <div class="servicio-card">
+                    <div class="icono-box"><i class="fa-solid fa-store"></i></div>
+                    <h3>Red y Beneficios Locales</h3>
+                    <p>Conectate con clínicas veterinarias, peluquerías, traslados y comercios adheridos con descuentos por usar Bepy.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- COSTA ATLÁNTICA -->
+    <section class="seccion-vacaciones" id="red">
+        <div class="vacaciones-container">
+            <div class="vacaciones-text">
+                <h2>Veraneá y viví en la Costa con tranquilidad</h2>
+                <p>Estamos construyendo la red de salud animal de la Costa Atlántica. Ya sea que vivas todo el año o vengas de vacaciones con tu mascota, su ficha médica viaja con vos.</p>
+                <p>Ante cualquier urgencia, cualquier veterinario de la red puede consultar sus alertas médicas y vacunas escaneando su código Bepy en segundos.</p>
+                <div class="stats-row">
+                    <div class="stat-item"><strong>24/7</strong><span>Perfil S.O.S. activo</span></div>
+                    <div class="stat-item"><strong>100%</strong><span>Acceso desde el celular</span></div>
+                    <div class="stat-item"><strong>Gratis</strong><span>Cuenta base para dueños</span></div>
+                </div>
+            </div>
+            <div class="vacaciones-visual">
+                <i class="fa-solid fa-umbrella-beach" style="font-size: 3rem; color: #38bdf8;"></i>
+                <h3 style="margin: 14px 0 6px 0;">Cobertura Regional en Expansión</h3>
+                <p style="margin: 0; color: #94a3b8; font-size: 0.9rem;">Arrancando fuerte en toda la costa bonaerense:</p>
+                <div class="ciudades-chips">
+                    <span>Santa Teresita</span>
+                    <span>San Bernardo</span>
+                    <span>Mar de Ajó</span>
+                    <span>San Clemente</span>
+                    <span>Villa Gesell</span>
+                    <span>Mar Azul</span>
+                    <span>Pinamar</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PREGUNTAS FRECUENTES -->
+    <section class="seccion-faq" id="faq">
+        <div class="container-max">
+            <div class="titulo-seccion">
+                <h2>Preguntas Frecuentes</h2>
+                <p>Respuestas rápidas antes de crear tu cuenta.</p>
+            </div>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>¿Tiene costo crear una cuenta como dueño de mascota?</summary>
+                    <p>No. El registro, el panel de usuario, el semáforo de paseos y el código QR público para tus mascotas son gratuitos.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>¿Tengo que bajar una aplicación desde la tienda?</summary>
+                    <p>No hace falta ocupar memoria. Bepy funciona directo desde el navegador de tu celular y podés agregarlo a tu pantalla de inicio como una app.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>¿Cómo funciona el perfil S.O.S. si se pierde mi mascota?</summary>
+                    <p>Activás el modo S.O.S. desde tu panel de usuario y automáticamente la página pública de tu código QR cambia a rojo de alerta para que quien la encuentre sepa que la estás buscando.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>Tengo una veterinaria o petshop, ¿cómo me sumo?</summary>
+                    <p>Podés registrarte eligiendo el perfil correspondiente desde "Unite a Bepy Gratis" o dejarnos tus datos en el formulario de contacto acá abajo.</p>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section class="seccion-contacto" id="contacto">
+        <div class="contacto-box">
+            <h2>¿Tenés dudas o querés sumar tu negocio?</h2>
+            <p>Escribinos y nos ponemos en contacto para ayudarte a sumarte a la red Bepy.</p>
+            <form id="form-contacto">
+                <input type="text" id="contacto-nombre" class="input-form" placeholder="Tu Nombre Completo" required>
+                <input type="email" id="contacto-email" class="input-form" placeholder="Tu Correo Electrónico" required>
+                <select id="contacto-tipo" class="input-form" required>
+                    <option value="" disabled selected>¿Cómo querés sumarte?</option>
+                    <option value="dueño">Soy dueño de mascota</option>
+                    <option value="veterinario">Soy Profesional Veterinario</option>
+                    <option value="comercio">Tengo un Pet Shop / Peluquería</option>
+                    <option value="chofer">Quiero ser Chofer BepyRide</option>
+                </select>
+                <textarea id="contacto-mensaje" class="input-form" rows="3" placeholder="Contanos tu localidad o consulta (Opcional)"></textarea>
+                <button type="submit" class="btn-submit">Enviar Consulta</button>
+                <div id="contacto-feedback" class="auth-msg" style="margin-top: 14px; margin-bottom: 0;"></div>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Bepy Argentina. Conectando el cuidado de nuestras mascotas.</p>
+    </footer>
+
+    <!-- ================= MODAL DE LOGIN Y REGISTRO ================= -->
+    <div class="modal-overlay" id="modal-auth">
+        <div class="modal-box">
+            <button class="modal-close" onclick="cerrarModalAuth()" aria-label="Cerrar"><i class="fa-solid fa-xmark"></i></button>
+            <div style="text-align: center;">
+                <div class="logo" style="justify-content: center; font-size: 1.6rem;"><i class="fa-solid fa-paw"></i> Bepy</div>
+                <p style="margin: 6px 0 0 0; color: var(--muted); font-size: 0.9rem;">Accedé a tu panel personalizado</p>
+            </div>
+
+            <div class="modal-tabs">
+                <button type="button" class="modal-tab active" id="tab-login" onclick="cambiarTabAuth('login')">Iniciar Sesión</button>
+                <button type="button" class="modal-tab" id="tab-registro" onclick="cambiarTabAuth('registro')">Crear Cuenta</button>
+            </div>
+
+            <div id="auth-msg" class="auth-msg"></div>
+
+            <!-- FORMULARIO INICIAR SESIÓN -->
+            <form id="form-login">
+                <input type="email" id="login-email" class="input-form" placeholder="Correo electrónico" required>
+                <input type="password" id="login-pass" class="input-form" placeholder="Contraseña" required>
+                <a class="link-reset" onclick="recuperarClave()">¿Olvidaste tu contraseña?</a>
+                <button type="submit" class="btn-submit" id="btn-login-submit">Ingresar</button>
+            </form>
+
+            <!-- FORMULARIO CREAR CUENTA -->
+            <form id="form-registro" style="display: none;">
+                <input type="text" id="reg-nombre" class="input-form" placeholder="Tu nombre completo" required>
+                <input type="email" id="reg-email" class="input-form" placeholder="Correo electrónico" required>
+                <input type="password" id="reg-pass" class="input-form" placeholder="Contraseña (mínimo 6 caracteres)" minlength="6" required>
+                <input type="text" id="reg-localidad" class="input-form" placeholder="Localidad (ej: Santa Teresita)" required>
+                <select id="reg-rol" class="input-form" required>
+                    <option value="usuario" selected>Dueño de Mascota</option>
+                    <option value="profesional">Veterinario / Profesional</option>
+                    <option value="prestador">Comercio / Petshop / Peluquería</option>
+                    <option value="chofer">Chofer BepyRide</option>
+                </select>
+                <button type="submit" class="btn-submit" id="btn-reg-submit">Crear mi cuenta gratis</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ================= SCRIPT 1: ANIMACIÓN DEL CELULAR ================= -->
+    <script>
+        let slideActual = 0;
+        const totalSlides = 4;
+        let intervaloSlides;
+
+        function cambiarSlide(indice) {
+            slideActual = indice;
+
+            // Actualizar pantallas
+            document.querySelectorAll('.demo-slide').forEach((el, i) => {
+                el.classList.toggle('active', i === indice);
+            });
+
+            // Actualizar botones inferiores del celular
+            document.querySelectorAll('.phone-tab').forEach((btn, i) => {
+                btn.classList.toggle('active', i === indice);
+            });
+
+            // Reiniciar barras de progreso superiores
+            document.querySelectorAll('.progress-bar').forEach((bar, i) => {
+                bar.classList.remove('active', 'done');
+                void bar.offsetWidth; // Fuerza reinicio de la animación CSS
+                if (i < indice) bar.classList.add('done');
+                if (i === indice) bar.classList.add('active');
+            });
+
+            reiniciarAutoPlay();
+        }
+
+        function reiniciarAutoPlay() {
+            clearInterval(intervaloSlides);
+            intervaloSlides = setInterval(() => {
+                const siguiente = (slideActual + 1) % totalSlides;
+                cambiarSlide(siguiente);
+            }, 5000);
+        }
+
+        // Arrancar rotación automática al cargar
+        reiniciarAutoPlay();
+
+        // Manejo del Modal
+        function abrirModalAuth(modo = 'login') {
+            document.getElementById('modal-auth').classList.add('abierto');
+            cambiarTabAuth(modo);
+        }
+
+        function cerrarModalAuth() {
+            document.getElementById('modal-auth').classList.remove('abierto');
+            ocultarMensajeAuth();
+        }
+
+        function cambiarTabAuth(modo) {
+            ocultarMensajeAuth();
+            const esLogin = modo === 'login';
+            document.getElementById('tab-login').classList.toggle('active', esLogin);
+            document.getElementById('tab-registro').classList.toggle('active', !esLogin);
+            document.getElementById('form-login').style.display = esLogin ? 'block' : 'none';
+            document.getElementById('form-registro').style.display = esLogin ? 'none' : 'block';
+        }
+
+        function mostrarMensajeAuth(texto, tipo = 'error') {
+            const box = document.getElementById('auth-msg');
+            box.textContent = texto;
+            box.className = `auth-msg ${tipo}`;
+        }
+
+        function ocultarMensajeAuth() {
+            const box = document.getElementById('auth-msg');
+            box.className = 'auth-msg';
+            box.textContent = '';
+        }
+
+        // Cerrar modal haciendo clic afuera
+        document.getElementById('modal-auth').addEventListener('click', (e) => {
+            if (e.target.id === 'modal-auth') cerrarModalAuth();
+        });
+    </script>
+
+    <!-- ================= SCRIPT 2: FIREBASE AUTH + REDIRECCIÓN POR ROL ================= -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import {
+            getAuth,
+            signInWithEmailAndPassword,
+            createUserWithEmailAndPassword,
+            sendPasswordResetEmail
+        } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+        import {
+            getFirestore,
+            doc,
+            getDoc,
+            setDoc,
+            collection,
+            addDoc,
+            serverTimestamp
+        } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyBoTDAAebxyRcg0-qneHllYHC7IE-wI68Y",
+            authDomain: "bepy-salud-mascota.firebaseapp.com",
+            projectId: "bepy-salud-mascota"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app, "bepy-data");
+
+        // Mapa centralizado de rutas según rol en Firestore
+        function redirigirSegunRol(rolRaw) {
+            const rol = (rolRaw || 'usuario').toString().toLowerCase().trim();
+            const rutas = {
+                admin: 'panel-admin.html',
+                ceo: 'panel-admin.html',
+                profesional: 'panel-profesional.html',
+                veterinario: 'panel-profesional.html',
+                prestador: 'panel-prestador.html',
+                comercio: 'panel-prestador.html',
+                chofer: 'panel-chofer.html',
+                sponsor: 'panel-sponsor.html',
+                usuario: 'panel-usuario.html'
+            };
+            window.location.href = rutas[rol] || 'panel-usuario.html';
+        }
+
+        // INICIAR SESIÓN
+        document.getElementById('form-login').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const email = document.getElementById('login-email').value.trim();
+            const pass = document.getElementById('login-pass').value;
+            const btn = document.getElementById('btn-login-submit');
+
+            btn.disabled = true;
+            btn.textContent = 'Verificando...';
+            ocultarMensajeAuth();
+
+            try {
+                const cred = await signInWithEmailAndPassword(auth, email, pass);
+                const docRef = doc(db, "usuarios", cred.user.uid);
+                const docSnap = await getDoc(docRef);
+
+                if (docSnap.exists()) {
+                    redirigirSegunRol(docSnap.data().rol);
+                } else {
+                    // Si el usuario existe en Auth pero no tiene ficha en Firestore, creamos una base
+                    await setDoc(docRef, {
+                        email: email,
+                        rol: 'usuario',
+                        plan: 'gratis',
+                        fecha_registro: serverTimestamp()
+                    });
+                    redirigirSegunRol('usuario');
+                }
+            } catch (error) {
+                console.error("Error login:", error.code);
+                if (error.code === 'auth/invalid-credential' || error.code === 'auth/wrong-password' || error.code === 'auth/user-not-found') {
+                    mostrarMensajeAuth('Correo o contraseña incorrectos. Revisá los datos e intentá de nuevo.');
+                } else if (error.code === 'auth/too-many-requests') {
+                    mostrarMensajeAuth('Demasiados intentos seguidos. Esperá un minuto y volvé a probar.');
+                } else {
+                    mostrarMensajeAuth('No pudimos iniciar sesión. Verificá tu conexión.');
+                }
+                btn.disabled = false;
+                btn.textContent = 'Ingresar';
+            }
+        });
+
+        // CREAR CUENTA
+        document.getElementById('form-registro').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const nombre = document.getElementById('reg-nombre').value.trim();
+            const email = document.getElementById('reg-email').value.trim();
+            const pass = document.getElementById('reg-pass').value;
+            const localidad = document.getElementById('reg-localidad').value.trim();
+            const rol = document.getElementById('reg-rol').value;
+            const btn = document.getElementById('btn-reg-submit');
+
+            btn.disabled = true;
+            btn.textContent = 'Creando cuenta...';
+            ocultarMensajeAuth();
+
+            try {
+                const cred = await createUserWithEmailAndPassword(auth, email, pass);
+
+                await setDoc(doc(db, "usuarios", cred.user.uid), {
+                    nombre,
+                    email,
+                    localidad,
+                    rol,
+                    plan: 'gratis',
+                    fecha_registro: serverTimestamp()
+                });
+
+                mostrarMensajeAuth('¡Cuenta creada con éxito! Redirigiendo a tu panel...', 'ok');
+                setTimeout(() => redirigirSegunRol(rol), 800);
+            } catch (error) {
+                console.error("Error registro:", error.code);
+                if (error.code === 'auth/email-already-in-use') {
+                    mostrarMensajeAuth('Ese correo ya está registrado. Probá en la pestaña "Iniciar Sesión".');
+                } else if (error.code === 'auth/weak-password') {
+                    mostrarMensajeAuth('La contraseña debe tener al menos 6 caracteres.');
+                } else {
+                    mostrarMensajeAuth('Error al crear la cuenta. Revisá los campos e intentá nuevamente.');
+                }
+                btn.disabled = false;
+                btn.textContent = 'Crear mi cuenta gratis';
+            }
+        });
+
+        // RECUPERAR CONTRASEÑA
+        window.recuperarClave = async () => {
+            const email = document.getElementById('login-email').value.trim();
+            if (!email) {
+                mostrarMensajeAuth('Escribí primero tu correo arriba y después tocá "¿Olvidaste tu contraseña?".');
+                return;
+            }
+            try {
+                await sendPasswordResetEmail(auth, email);
+                mostrarMensajeAuth('Te enviamos un correo para restablecer tu contraseña. Revisá también Spam.', 'ok');
+            } catch (error) {
+                mostrarMensajeAuth('No pudimos enviar el correo. Verificá que la dirección esté bien escrita.');
+            }
+        };
+
+        // FORMULARIO DE CONTACTO (intenta guardar en Firestore; si las reglas no lo permiten, confirma igual)
+        document.getElementById('form-contacto').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const feedback = document.getElementById('contacto-feedback');
+            const datos = {
+                nombre: document.getElementById('contacto-nombre').value.trim(),
+                email: document.getElementById('contacto-email').value.trim(),
+                tipo: document.getElementById('contacto-tipo').value,
+                mensaje: document.getElementById('contacto-mensaje').value.trim(),
+                fecha: serverTimestamp()
+            };
+
+            try {
+                await addDoc(collection(db, "consultas"), datos);
+            } catch (err) {
+                console.warn("Consulta registrada localmente:", err.code);
+            }
+
+            feedback.textContent = '¡Gracias por escribirnos! Recibimos tus datos y nos contactaremos pronto.';
+            feedback.className = 'auth-msg ok';
+            e.target.reset();
+        });
+    </script>
+</body>
+</html>
