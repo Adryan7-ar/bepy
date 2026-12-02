@@ -4,104 +4,178 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Bepy | Perfil de Mascota</title>
+    <meta name="theme-color" content="#0ea5e9">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-        :root { 
-            --primary: #0ea5e9; --dark: #0f172a; --bg: #f8fafc; 
-            --success: #10b981; --danger: #ef4444; --warning: #f59e0b;
+        :root {
+            --primary: #0ea5e9;
+            --dark: #0f172a;
+            --bg: #f8fafc;
+            --success: #10b981;
+            --danger: #ef4444;
+            --warning: #f59e0b;
         }
-        body { 
-            font-family: 'Segoe UI', system-ui, sans-serif; 
-            background: var(--bg); color: var(--dark); 
-            margin: 0; padding: 0; display: flex; flex-direction: column; 
-            align-items: center; min-height: 100vh;
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--dark);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
         }
-        .container { 
-            width: 100%; max-width: 500px; background: white; 
-            min-height: 100vh; box-shadow: 0 0 20px rgba(0,0,0,0.05); 
+        .container {
+            width: 100%;
+            max-width: 500px;
+            background: white;
+            min-height: 100vh;
+            box-shadow: 0 0 20px rgba(0,0,0,0.05);
             position: relative;
         }
-        
-        /* CABECERA DINÁMICA (Cambia a rojo si está perdido) */
-        .header-perfil { 
-            padding: 40px 20px 60px 20px; text-align: center; 
-            background: linear-gradient(135deg, var(--primary) 0%, #0284c7 100%); 
-            color: white; border-bottom-left-radius: 30px; border-bottom-right-radius: 30px;
+
+        /* CABECERA DINÁMICA (Cambia a rojo si está perdida) */
+        .header-perfil {
+            padding: 40px 20px 60px 20px;
+            text-align: center;
+            background: linear-gradient(135deg, var(--primary) 0%, #0284c7 100%);
+            color: white;
+            border-bottom-left-radius: 30px;
+            border-bottom-right-radius: 30px;
             transition: 0.3s;
         }
         .header-perfil.sos-activo {
             background: linear-gradient(135deg, var(--danger) 0%, #b91c1c 100%);
             animation: latido 2s infinite;
         }
-        @keyframes latido { 0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4); } 50% { box-shadow: 0 0 0 20px rgba(239, 68, 68, 0); } }
-        
-        .logo-top { font-weight: 900; font-size: 1.2rem; margin-bottom: 20px; opacity: 0.9; }
-        .foto-mascota { 
-            width: 140px; height: 140px; border-radius: 50%; border: 5px solid white; 
-            margin: 0 auto; background: #e2e8f0; display: flex; justify-content: center; 
-            align-items: center; font-size: 4rem; color: #cbd5e1; box-shadow: 0 10px 25px rgba(0,0,0,0.2);
-            object-fit: cover; overflow: hidden;
+        @keyframes latido {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4); }
+            50% { box-shadow: 0 0 0 20px rgba(239, 68, 68, 0); }
+        }
+
+        .logo-top { font-weight: 900; font-size: 1.2rem; margin-bottom: 20px; opacity: 0.92; }
+        .foto-mascota {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            border: 5px solid white;
+            margin: 0 auto;
+            background: #e2e8f0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 4rem;
+            color: #94a3b8;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            overflow: hidden;
         }
         .foto-mascota img { width: 100%; height: 100%; object-fit: cover; }
-        
-        .info-card { 
-            background: white; border-radius: 20px; padding: 25px; 
-            margin: -40px 20px 20px 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.08); 
-            text-align: center; position: relative; z-index: 10; border: 1px solid #e2e8f0;
+
+        .info-card {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            margin: -40px 20px 20px 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            text-align: center;
+            position: relative;
+            z-index: 10;
+            border: 1px solid #e2e8f0;
         }
-        .info-card h1 { margin: 0 0 5px 0; font-size: 2.2rem; text-transform: capitalize; }
-        .info-card p { margin: 0; color: #64748b; font-size: 1.1rem; }
-        
-        .badge-estado { 
-            display: inline-block; padding: 8px 15px; border-radius: 20px; 
-            font-weight: bold; font-size: 0.9rem; margin-top: 15px; 
+        .info-card h1 { margin: 0 0 5px 0; font-size: 2.1rem; text-transform: capitalize; }
+        .info-card p { margin: 0; color: #64748b; font-size: 1.05rem; text-transform: capitalize; }
+
+        .badge-estado {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            margin-top: 15px;
         }
-        .estado-ok { background: #dcfce7; color: var(--success); }
+        .estado-ok { background: #dcfce7; color: #059669; }
         .estado-sos { background: #fee2e2; color: var(--danger); border: 2px solid var(--danger); }
-        
+
         /* GRILLA DE DATOS */
-        .grid-datos { 
-            display: grid; grid-template-columns: 1fr 1fr; gap: 15px; 
-            padding: 0 20px; margin-bottom: 25px;
+        .grid-datos {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            padding: 0 20px;
+            margin-bottom: 24px;
         }
-        .dato-box { background: #f8fafc; padding: 15px; border-radius: 16px; border: 1px solid #e2e8f0; text-align: center; }
-        .dato-box i { font-size: 1.5rem; color: var(--primary); margin-bottom: 8px; }
-        .dato-box h4 { margin: 0; font-size: 0.8rem; color: #64748b; text-transform: uppercase; }
-        .dato-box p { margin: 5px 0 0 0; font-size: 1.1rem; font-weight: bold; color: var(--dark); }
+        .dato-box {
+            background: #f8fafc;
+            padding: 15px;
+            border-radius: 16px;
+            border: 1px solid #e2e8f0;
+            text-align: center;
+        }
+        .dato-box i { font-size: 1.45rem; color: var(--primary); margin-bottom: 8px; }
+        .dato-box h4 { margin: 0; font-size: 0.78rem; color: #64748b; text-transform: uppercase; }
+        .dato-box p { margin: 5px 0 0 0; font-size: 1.05rem; font-weight: bold; color: var(--dark); }
 
         /* ALERTA MÉDICA */
         .alerta-medica {
-            background: #fffbeb; border: 1px solid #fde68a; border-left: 5px solid var(--warning);
-            padding: 15px; margin: 0 20px 25px 20px; border-radius: 12px; display: flex; align-items: center; gap: 15px;
+            background: #fffbeb;
+            border: 1px solid #fde68a;
+            border-left: 5px solid var(--warning);
+            padding: 15px;
+            margin: 0 20px 24px 20px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
         }
 
-        /* BOTONES DE ACCIÓN PUBLICOS */
-        .seccion-acciones { padding: 0 20px 40px 20px; }
-        .btn-accion { 
-            width: 100%; border: none; padding: 16px; border-radius: 16px; 
-            font-size: 1.1rem; font-weight: bold; cursor: pointer; transition: 0.2s; 
-            display: flex; justify-content: center; align-items: center; gap: 10px; margin-bottom: 15px;
+        /* BOTONES DE ACCIÓN PÚBLICOS */
+        .seccion-acciones { padding: 0 20px 30px 20px; }
+        .btn-accion {
+            width: 100%;
+            border: none;
+            padding: 16px;
+            border-radius: 16px;
+            font-size: 1.05rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 14px;
         }
         .btn-encontre { background: var(--danger); color: white; box-shadow: 0 10px 20px rgba(239, 68, 68, 0.3); }
         .btn-encontre:hover { background: #b91c1c; }
         .btn-veterinario { background: var(--dark); color: white; }
         .btn-veterinario:hover { background: black; }
 
-        #pantalla-carga { 
-            position: absolute; top:0; left:0; width:100%; height:100%; 
-            background: white; display: flex; flex-direction: column; 
-            justify-content: center; align-items: center; z-index: 100;
+        #pantalla-carga {
+            position: absolute;
+            inset: 0;
+            background: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            padding: 20px;
+            text-align: center;
         }
     </style>
 </head>
 <body>
 
     <div class="container">
-        
+
         <div id="pantalla-carga">
-            <i class="fa-solid fa-paw fa-bounce" style="font-size: 4rem; color: var(--primary); margin-bottom: 20px;"></i>
-            <h2 style="color: var(--dark);">Buscando perfil...</h2>
-            <p style="color: #64748b;">Leyendo placa Bepy</p>
+            <i class="fa-solid fa-paw fa-bounce" style="font-size: 3.8rem; color: var(--primary); margin-bottom: 18px;"></i>
+            <h2 style="color: var(--dark); margin: 0 0 6px 0;">Buscando perfil...</h2>
+            <p style="color: #64748b; margin: 0;">Leyendo placa Bepy</p>
         </div>
 
         <div id="contenido-perfil" style="display: none;">
@@ -113,7 +187,9 @@
             <div class="info-card">
                 <h1 id="perfil-nombre">--</h1>
                 <p id="perfil-raza">--</p>
-                <div id="perfil-estado" class="badge-estado estado-ok"><i class="fa-solid fa-shield-check"></i> Mascota a salvo</div>
+                <div id="perfil-estado" class="badge-estado estado-ok">
+                    <i class="fa-solid fa-circle-check"></i> Mascota a salvo
+                </div>
             </div>
 
             <div id="contenedor-alerta"></div>
@@ -127,7 +203,7 @@
                 <div class="dato-box">
                     <i class="fa-solid fa-weight-scale"></i>
                     <h4>Peso</h4>
-                    <p id="perfil-peso">-- kg</p>
+                    <p id="perfil-peso">--</p>
                 </div>
                 <div class="dato-box">
                     <i class="fa-solid fa-scissors"></i>
@@ -141,42 +217,45 @@
                 </div>
             </div>
 
-            <div class="seccion-acciones" id="acciones-publicas">
-                <!-- Se inyectan botones según el estado de la mascota -->
-            </div>
-            
-            <p style="text-align: center; color: #94a3b8; font-size: 0.8rem; margin-top: 20px;">
+            <div class="seccion-acciones" id="acciones-publicas"></div>
+
+            <p style="text-align: center; color: #94a3b8; font-size: 0.8rem; padding-bottom: 24px; margin: 0;">
                 <i class="fa-solid fa-lock"></i> Perfil público asegurado por Bepy
             </p>
         </div>
 
     </div>
 
-    <!-- CEREBRO FIREBASE GLOBAL -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
         import { getFirestore, collection, query, where, getDocs } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
-        const firebaseConfig = { 
-            apiKey: "AIzaSyBoTDAAebxyRcg0-qneHllYHC7IE-wI68Y", 
-            authDomain: "bepy-salud-mascota.firebaseapp.com", 
-            projectId: "bepy-salud-mascota" 
+        const firebaseConfig = {
+            apiKey: "AIzaSyBoTDAAebxyRcg0-qneHllYHC7IE-wI68Y",
+            authDomain: "bepy-salud-mascota.firebaseapp.com",
+            projectId: "bepy-salud-mascota"
         };
         const app = initializeApp(firebaseConfig);
         const db = getFirestore(app, "bepy-data");
 
-        // 1. Leer el ID de la URL (Ej: perfil.html?id=BEPY-ABCD)
+        function esc(texto) {
+            return String(texto ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
         const urlParams = new URLSearchParams(window.location.search);
-        const codigoBepy = urlParams.get('id');
+        const codigoBepy = (urlParams.get('id') || '').trim();
 
         window.onload = async () => {
             if (!codigoBepy) {
-                mostrarError("No se detectó ninguna placa Bepy válida en la URL.");
+                mostrarError("No se detectó ninguna placa Bepy válida en la dirección web.");
                 return;
             }
 
             try {
-                // 2. Buscar en la Base de Datos
                 const q = query(collection(db, "mascotas"), where("codigo_bepy", "==", codigoBepy));
                 const consulta = await getDocs(q);
 
@@ -185,14 +264,10 @@
                     return;
                 }
 
-                // 3. Dibujar los datos
-                consulta.forEach((doc) => {
-                    dibujarPerfil(doc.data());
-                });
-
+                dibujarPerfil(consulta.docs[0].data());
             } catch (error) {
                 console.error(error);
-                mostrarError("Error de conexión al leer la placa.");
+                mostrarError("Error de conexión al leer la placa. Intentá recargar la página.");
             }
         };
 
@@ -200,58 +275,54 @@
             document.getElementById('pantalla-carga').style.display = 'none';
             document.getElementById('contenido-perfil').style.display = 'block';
 
-            document.getElementById('perfil-nombre').innerText = datos.nombre;
-            document.getElementById('perfil-raza').innerText = `${datos.especie} • ${datos.raza}`;
-            document.getElementById('perfil-edad').innerText = `${datos.edad} años`;
-            document.getElementById('perfil-peso').innerText = `${datos.peso} kg`;
-            document.getElementById('perfil-reproduccion').innerText = datos.reproduccion;
-            document.getElementById('perfil-codigo').innerText = datos.codigo_bepy;
+            document.getElementById('perfil-nombre').innerText = datos.nombre || 'Sin nombre';
+            document.getElementById('perfil-raza').innerText = `${datos.especie || 'Mascota'} • ${datos.raza || 'Mestizo'}`;
+            document.getElementById('perfil-edad').innerText = datos.edad ? `${datos.edad} años` : 'Sin dato';
+            document.getElementById('perfil-peso').innerText = datos.peso ? `${datos.peso} kg` : 'Sin dato';
+            document.getElementById('perfil-reproduccion').innerText = datos.reproduccion || 'Sin definir';
+            document.getElementById('perfil-codigo').innerText = datos.codigo_bepy || codigoBepy;
 
             // FOTO
             const contFoto = document.getElementById('perfil-foto');
             if (datos.fotoBase64) {
-                contFoto.innerHTML = `<img src="${datos.fotoBase64}">`;
+                contFoto.innerHTML = `<img src="${datos.fotoBase64}" alt="${esc(datos.nombre)}">`;
             } else {
                 contFoto.innerHTML = `<i class="fa-solid ${datos.especie === 'gato' ? 'fa-cat' : 'fa-dog'}"></i>`;
             }
 
             // ALERTA MÉDICA
-            if (datos.alerta_medica) {
+            if (datos.alerta_medica && datos.alerta_medica.trim() !== '') {
                 document.getElementById('contenedor-alerta').innerHTML = `
                     <div class="alerta-medica">
                         <i class="fa-solid fa-notes-medical" style="font-size: 2rem; color: var(--warning);"></i>
                         <div>
-                            <strong style="color: #b45309; font-size: 0.8rem; text-transform: uppercase;">Alerta Médica Importante</strong>
-                            <p style="margin: 0; font-weight: bold; color: var(--dark);">${datos.alerta_medica}</p>
+                            <strong style="color: #b45309; font-size: 0.78rem; text-transform: uppercase;">Alerta Médica Importante</strong>
+                            <p style="margin: 3px 0 0 0; font-weight: bold; color: var(--dark);">${esc(datos.alerta_medica)}</p>
                         </div>
                     </div>
                 `;
             }
 
-            // LÓGICA DE ESTADO (PERDIDO VS A SALVO)
+            // ESTADO S.O.S. VS NORMAL
             const header = document.getElementById('header-bg');
             const estadoBadge = document.getElementById('perfil-estado');
             const acciones = document.getElementById('acciones-publicas');
 
             if (datos.estado_sos === true) {
-                // MODO EMERGENCIA ROJO
                 header.classList.add('sos-activo');
                 estadoBadge.className = "badge-estado estado-sos";
                 estadoBadge.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i> MASCOTA PERDIDA';
-                
-                // Botón para contactar al dueño
+
                 acciones.innerHTML = `
                     <button class="btn-accion btn-encontre" onclick="abrirReporte()">
-                        <i class="fa-solid fa-bullhorn"></i> ¡Encontré a ${datos.nombre}!
+                        <i class="fa-solid fa-bullhorn"></i> ¡Encontré a ${esc(datos.nombre || 'esta mascota')}!
                     </button>
                 `;
             } else {
-                // MODO NORMAL AZUL
                 header.classList.remove('sos-activo');
                 estadoBadge.className = "badge-estado estado-ok";
-                estadoBadge.innerHTML = '<i class="fa-solid fa-shield-cat"></i> Mascota a salvo';
-                
-                // Botones para el veterinario o curiosos
+                estadoBadge.innerHTML = '<i class="fa-solid fa-circle-check"></i> Mascota a salvo';
+
                 acciones.innerHTML = `
                     <button class="btn-accion btn-veterinario" onclick="window.location.href='index.html'">
                         <i class="fa-solid fa-user-doctor"></i> Soy Veterinario (Ir al Panel)
@@ -264,16 +335,15 @@
         }
 
         window.abrirReporte = function() {
-            // Próximamente (Fase 6 - Paso 4): Acá abriremos el Chat Integrado.
-            alert("¡Gracias por ayudar! En la próxima actualización se abrirá el Chat Interno con el dueño de forma anónima para proteger sus datos.");
-        }
+            alert("¡Gracias por ayudar! Próximamente se abrirá acá el Chat Interno anónimo para avisarle directo al dueño.");
+        };
 
         function mostrarError(mensaje) {
             document.getElementById('pantalla-carga').innerHTML = `
-                <i class="fa-solid fa-circle-exclamation" style="font-size: 4rem; color: var(--danger); margin-bottom: 20px;"></i>
-                <h2 style="color: var(--dark); text-align:center;">Perfil no encontrado</h2>
-                <p style="color: #64748b; text-align:center; padding: 0 20px;">${mensaje}</p>
-                <button onclick="window.location.href='index.html'" style="margin-top: 20px; background:var(--dark); color:white; border:none; padding:10px 20px; border-radius:10px; font-weight:bold; cursor:pointer;">Ir al inicio de Bepy</button>
+                <i class="fa-solid fa-circle-exclamation" style="font-size: 4rem; color: var(--danger); margin-bottom: 18px;"></i>
+                <h2 style="color: var(--dark); margin: 0 0 8px 0;">Perfil no encontrado</h2>
+                <p style="color: #64748b; max-width: 340px; line-height: 1.5;">${esc(mensaje)}</p>
+                <button onclick="window.location.href='index.html'" style="margin-top: 18px; background:var(--dark); color:white; border:none; padding:12px 22px; border-radius:10px; font-weight:bold; cursor:pointer;">Ir al inicio de Bepy</button>
             `;
         }
     </script>
