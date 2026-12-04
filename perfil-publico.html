@@ -9,11 +9,13 @@
     <style>
         :root {
             --primary: #0ea5e9;
+            --primary-dark: #0284c7;
             --dark: #0f172a;
             --bg: #f8fafc;
             --success: #10b981;
             --danger: #ef4444;
             --warning: #f59e0b;
+            --border: #e2e8f0;
         }
         * { box-sizing: border-box; }
         body {
@@ -36,7 +38,7 @@
             position: relative;
         }
 
-        /* CABECERA DINÁMICA (Cambia a rojo si está perdida) */
+        /* CABECERA DINÁMICA */
         .header-perfil {
             padding: 40px 20px 60px 20px;
             text-align: center;
@@ -82,7 +84,7 @@
             text-align: center;
             position: relative;
             z-index: 10;
-            border: 1px solid #e2e8f0;
+            border: 1px solid var(--border);
         }
         .info-card h1 { margin: 0 0 5px 0; font-size: 2.1rem; text-transform: capitalize; }
         .info-card p { margin: 0; color: #64748b; font-size: 1.05rem; text-transform: capitalize; }
@@ -112,7 +114,7 @@
             background: #f8fafc;
             padding: 15px;
             border-radius: 16px;
-            border: 1px solid #e2e8f0;
+            border: 1px solid var(--border);
             text-align: center;
         }
         .dato-box i { font-size: 1.45rem; color: var(--primary); margin-bottom: 8px; }
@@ -147,12 +149,21 @@
             justify-content: center;
             align-items: center;
             gap: 10px;
-            margin-bottom: 14px;
+            margin-bottom: 12px;
+            font-family: inherit;
         }
         .btn-encontre { background: var(--danger); color: white; box-shadow: 0 10px 20px rgba(239, 68, 68, 0.3); }
         .btn-encontre:hover { background: #b91c1c; }
         .btn-veterinario { background: var(--dark); color: white; }
         .btn-veterinario:hover { background: black; }
+
+        .nota-privacidad {
+            text-align: center;
+            font-size: 0.82rem;
+            color: #64748b;
+            margin: 0 0 14px 0;
+            line-height: 1.45;
+        }
 
         #pantalla-carga {
             position: absolute;
@@ -166,6 +177,230 @@
             padding: 20px;
             text-align: center;
         }
+
+        /* ================= MODAL CHAT INTERNO S.O.S. ================= */
+        .chat-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.78);
+            backdrop-filter: blur(5px);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 12px;
+        }
+        .chat-overlay.abierto { display: flex; }
+
+        .chat-box {
+            width: 100%;
+            max-width: 460px;
+            height: 86vh;
+            max-height: 680px;
+            background: white;
+            border-radius: 22px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.35);
+        }
+
+        .chat-header {
+            background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
+            color: white;
+            padding: 16px 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+        .chat-header-info h3 { margin: 0; font-size: 1.08rem; display: flex; align-items: center; gap: 8px; }
+        .chat-header-info p { margin: 3px 0 0 0; font-size: 0.78rem; opacity: 0.9; }
+
+        .dot-live {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: #4ade80;
+            display: inline-block;
+            box-shadow: 0 0 8px #4ade80;
+        }
+
+        .btn-cerrar-chat {
+            background: rgba(255,255,255,0.18);
+            border: none;
+            color: white;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.05rem;
+            flex-shrink: 0;
+        }
+
+        .chat-alias-bar {
+            background: #f8fafc;
+            border-bottom: 1px solid var(--border);
+            padding: 10px 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .chat-alias-bar label { font-size: 0.78rem; font-weight: 700; color: #475569; white-space: nowrap; }
+        .chat-alias-bar input {
+            flex: 1;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            padding: 7px 10px;
+            font-size: 0.86rem;
+            outline: none;
+            font-family: inherit;
+        }
+        .chat-alias-bar input:focus { border-color: var(--primary); }
+
+        .chat-banner-resuelto {
+            display: none;
+            background: #dcfce7;
+            color: #166534;
+            padding: 10px 14px;
+            font-size: 0.84rem;
+            font-weight: 700;
+            text-align: center;
+            border-bottom: 1px solid #bbf7d0;
+        }
+
+        .chat-mensajes {
+            flex: 1;
+            overflow-y: auto;
+            padding: 16px 14px;
+            background: #f1f5f9;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .msg-sistema {
+            align-self: center;
+            background: #e0f2fe;
+            color: #0369a1;
+            font-size: 0.8rem;
+            padding: 9px 13px;
+            border-radius: 12px;
+            text-align: center;
+            max-width: 92%;
+            line-height: 1.4;
+        }
+
+        .msg-burbuja {
+            max-width: 82%;
+            padding: 10px 13px;
+            border-radius: 16px;
+            font-size: 0.92rem;
+            line-height: 1.42;
+            word-break: break-word;
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
+        }
+
+        .msg-rescatista {
+            align-self: flex-end;
+            background: var(--dark);
+            color: white;
+            border-bottom-right-radius: 4px;
+        }
+
+        .msg-dueno {
+            align-self: flex-start;
+            background: white;
+            color: var(--dark);
+            border: 1px solid var(--border);
+            border-bottom-left-radius: 4px;
+        }
+
+        .msg-autor {
+            display: block;
+            font-size: 0.7rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            margin-bottom: 4px;
+            opacity: 0.72;
+        }
+
+        .msg-hora {
+            display: block;
+            font-size: 0.68rem;
+            opacity: 0.65;
+            margin-top: 5px;
+            text-align: right;
+        }
+
+        .btn-mapa-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            margin-top: 7px;
+            background: var(--primary);
+            color: white !important;
+            text-decoration: none;
+            padding: 8px 12px;
+            border-radius: 10px;
+            font-size: 0.82rem;
+            font-weight: 700;
+        }
+
+        .chat-footer {
+            background: white;
+            border-top: 1px solid var(--border);
+            padding: 10px 12px 12px 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .btn-gps-chat {
+            width: 100%;
+            background: #f0f9ff;
+            color: var(--primary-dark);
+            border: 1px solid #bae6fd;
+            padding: 9px 12px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 0.84rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            font-family: inherit;
+        }
+        .btn-gps-chat:hover { background: #e0f2fe; }
+
+        .chat-input-row {
+            display: flex;
+            gap: 8px;
+        }
+        .chat-input-row input {
+            flex: 1;
+            padding: 12px 14px;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 12px;
+            font-size: 0.94rem;
+            outline: none;
+            font-family: inherit;
+        }
+        .chat-input-row input:focus { border-color: var(--primary); }
+
+        .btn-enviar-chat {
+            background: var(--danger);
+            color: white;
+            border: none;
+            padding: 0 18px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 1.05rem;
+            transition: 0.2s;
+        }
+        .btn-enviar-chat:hover { background: #b91c1c; }
+        .btn-enviar-chat:disabled { opacity: 0.5; cursor: not-allowed; }
     </style>
 </head>
 <body>
@@ -226,9 +461,60 @@
 
     </div>
 
+    <!-- MODAL CHAT INTERNO S.O.S. ANÓNIMO -->
+    <div id="modal-chat-sos" class="chat-overlay">
+        <div class="chat-box">
+            <div class="chat-header">
+                <div class="chat-header-info">
+                    <h3><span class="dot-live"></span> Chat S.O.S. • <span id="chat-pet-name">Mascota</span></h3>
+                    <p>Conexión directa y privada con su dueño</p>
+                </div>
+                <button class="btn-cerrar-chat" onclick="cerrarChatSOS()" aria-label="Cerrar"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+
+            <div class="chat-alias-bar" id="chat-alias-bar">
+                <label for="chat-alias">Tu nombre:</label>
+                <input type="text" id="chat-alias" placeholder="Opcional (Ej: Vecino de Calle 32)" maxlength="40">
+            </div>
+
+            <div class="chat-banner-resuelto" id="chat-banner-resuelto">
+                <i class="fa-solid fa-heart"></i> ¡El dueño ya marcó a esta mascota como encontrada! Gracias por tu ayuda.
+            </div>
+
+            <div class="chat-mensajes" id="chat-mensajes">
+                <div class="msg-sistema">
+                    <i class="fa-solid fa-shield-heart"></i> Escribile un mensaje al dueño para coordinar el reencuentro. Tu teléfono no se muestra.
+                </div>
+            </div>
+
+            <div class="chat-footer">
+                <button type="button" class="btn-gps-chat" id="btn-enviar-gps">
+                    <i class="fa-solid fa-location-dot"></i> Compartir mi ubicación actual en el mapa
+                </button>
+                <form class="chat-input-row" id="form-chat-sos">
+                    <input type="text" id="chat-input" placeholder="Ej: La encontré en la plaza, está bien..." autocomplete="off" maxlength="400">
+                    <button type="submit" class="btn-enviar-chat" id="btn-enviar-msg" aria-label="Enviar">
+                        <i class="fa-solid fa-paper-plane"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-        import { getFirestore, collection, query, where, getDocs } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+        import {
+            getFirestore,
+            collection,
+            query,
+            where,
+            getDocs,
+            doc,
+            setDoc,
+            addDoc,
+            onSnapshot,
+            increment
+        } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
         const firebaseConfig = {
             apiKey: "AIzaSyBoTDAAebxyRcg0-qneHllYHC7IE-wI68Y",
@@ -238,12 +524,24 @@
         const app = initializeApp(firebaseConfig);
         const db = getFirestore(app, "bepy-data");
 
+        let mascotaDocId = null;
+        let mascotaDatos = null;
+        let chatIdActual = null;
+        let unsubMensajes = null;
+        let unsubChatDoc = null;
+
         function esc(texto) {
             return String(texto ?? '')
                 .replace(/&/g, '&amp;')
                 .replace(/</g, '&lt;')
                 .replace(/>/g, '&gt;')
                 .replace(/"/g, '&quot;');
+        }
+
+        function formatearHora(iso) {
+            if (!iso) return '';
+            const d = new Date(iso);
+            return d.toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit' });
         }
 
         const urlParams = new URLSearchParams(window.location.search);
@@ -264,7 +562,9 @@
                     return;
                 }
 
-                dibujarPerfil(consulta.docs[0].data());
+                mascotaDocId = consulta.docs[0].id;
+                mascotaDatos = consulta.docs[0].data();
+                dibujarPerfil(mascotaDatos);
             } catch (error) {
                 console.error(error);
                 mostrarError("Error de conexión al leer la placa. Intentá recargar la página.");
@@ -314,9 +614,12 @@
                 estadoBadge.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i> MASCOTA PERDIDA';
 
                 acciones.innerHTML = `
-                    <button class="btn-accion btn-encontre" onclick="abrirReporte()">
-                        <i class="fa-solid fa-bullhorn"></i> ¡Encontré a ${esc(datos.nombre || 'esta mascota')}!
+                    <button class="btn-accion btn-encontre" onclick="abrirChatSOS()">
+                        <i class="fa-solid fa-comments"></i> ¡Encontré a ${esc(datos.nombre || 'esta mascota')}! (Abrir Chat)
                     </button>
+                    <p class="nota-privacidad">
+                        <i class="fa-solid fa-shield-halved"></i> Chat anónimo en tiempo real directo con su dueño. No necesitás registrarte.
+                    </p>
                 `;
             } else {
                 header.classList.remove('sos-activo');
@@ -334,9 +637,198 @@
             }
         }
 
-        window.abrirReporte = function() {
-            alert("¡Gracias por ayudar! Próximamente se abrirá acá el Chat Interno anónimo para avisarle directo al dueño.");
+        // ==========================================
+        // CHAT INTERNO S.O.S. (ANÓNIMO Y EN VIVO)
+        // ==========================================
+        function obtenerOCrearChatId() {
+            const storageKey = `bepy_sos_chat_${mascotaDocId}`;
+            let id = localStorage.getItem(storageKey);
+            if (!id) {
+                id = `SOS-${mascotaDocId.substring(0, 6)}-${Math.random().toString(36).substring(2, 8).toUpperCase()}`;
+                localStorage.setItem(storageKey, id);
+            }
+            return id;
+        }
+
+        window.abrirChatSOS = function() {
+            if (!mascotaDocId || !mascotaDatos) return;
+            chatIdActual = obtenerOCrearChatId();
+
+            document.getElementById('chat-pet-name').innerText = mascotaDatos.nombre || 'Mascota';
+            document.getElementById('modal-chat-sos').classList.add('abierto');
+
+            const aliasGuardado = localStorage.getItem(`bepy_sos_alias_${mascotaDocId}`);
+            if (aliasGuardado) {
+                document.getElementById('chat-alias').value = aliasGuardado;
+            }
+
+            escucharChatEnVivo();
         };
+
+        window.cerrarChatSOS = function() {
+            document.getElementById('modal-chat-sos').classList.remove('abierto');
+            if (unsubMensajes) { unsubMensajes(); unsubMensajes = null; }
+            if (unsubChatDoc) { unsubChatDoc(); unsubChatDoc = null; }
+        };
+
+        document.getElementById('modal-chat-sos').addEventListener('click', (e) => {
+            if (e.target.id === 'modal-chat-sos') cerrarChatSOS();
+        });
+
+        function escucharChatEnVivo() {
+            if (unsubMensajes) unsubMensajes();
+            if (unsubChatDoc) unsubChatDoc();
+
+            // Escuchar si el dueño cierra el S.O.S.
+            unsubChatDoc = onSnapshot(doc(db, "chats_sos", chatIdActual), (snap) => {
+                const banner = document.getElementById('chat-banner-resuelto');
+                if (snap.exists() && snap.data().estado === 'resuelto') {
+                    banner.style.display = 'block';
+                } else {
+                    banner.style.display = 'none';
+                }
+            });
+
+            // Escuchar mensajes en tiempo real
+            const cont = document.getElementById('chat-mensajes');
+            unsubMensajes = onSnapshot(collection(db, "chats_sos", chatIdActual, "mensajes"), (snapshot) => {
+                const mensajes = [];
+                snapshot.forEach(d => mensajes.push(d.data()));
+                mensajes.sort((a, b) => new Date(a.fecha || 0) - new Date(b.fecha || 0));
+
+                if (mensajes.length === 0) {
+                    cont.innerHTML = `
+                        <div class="msg-sistema">
+                            <i class="fa-solid fa-shield-heart"></i> Escribile un mensaje al dueño de <strong>${esc(mascotaDatos.nombre || 'esta mascota')}</strong> para coordinar el reencuentro. Tu teléfono no se muestra.
+                        </div>`;
+                    return;
+                }
+
+                // Ocultar barra de apodo una vez que ya comenzó la charla
+                document.getElementById('chat-alias-bar').style.display = 'none';
+
+                cont.innerHTML = mensajes.map(m => {
+                    const esRescatista = m.remitente === 'rescatista';
+                    const clase = esRescatista ? 'msg-burbuja msg-rescatista' : 'msg-burbuja msg-dueno';
+                    const autor = esRescatista
+                        ? (m.autor_nombre || 'Vos')
+                        : `Dueño/a de ${mascotaDatos.nombre || 'la mascota'}`;
+
+                    let mapaHtml = '';
+                    const lat = Number(m.lat);
+                    const lng = Number(m.lng);
+                    if (m.lat !== undefined && m.lng !== undefined && Number.isFinite(lat) && Number.isFinite(lng)) {
+                        mapaHtml = `<br><a class="btn-mapa-link" href="https://www.google.com/maps?q=${lat},${lng}" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-map-location-dot"></i> Abrir ubicación en Google Maps</a>`;
+                    }
+
+                    return `
+                        <div class="${clase}">
+                            <span class="msg-autor">${esc(autor)}</span>
+                            <span>${esc(m.texto || '')}</span>
+                            ${mapaHtml}
+                            <span class="msg-hora">${esc(formatearHora(m.fecha))}</span>
+                        </div>`;
+                }).join('');
+
+                cont.scrollTop = cont.scrollHeight;
+            }, (err) => console.error("Error chat S.O.S.:", err));
+        }
+
+        async function enviarMensajeSOS(texto, coords = null) {
+            if (!chatIdActual || !mascotaDocId || !mascotaDatos) return;
+            const aliasInput = document.getElementById('chat-alias').value.trim();
+            const nombreRescatista = aliasInput || 'Rescatista Anónimo';
+            localStorage.setItem(`bepy_sos_alias_${mascotaDocId}`, nombreRescatista);
+
+            const ahoraISO = new Date().toISOString();
+
+            const payloadChat = {
+                mascota_id: mascotaDocId,
+                mascota_nombre: mascotaDatos.nombre || 'Mascota',
+                codigo_bepy: mascotaDatos.codigo_bepy || codigoBepy,
+                dueño_uid: mascotaDatos.dueño_uid || '',
+                rescatista_nombre: nombreRescatista,
+                estado: 'activo',
+                ultimo_mensaje: texto,
+                ultimo_remitente: 'rescatista',
+                no_leidos_dueño: increment(1),
+                actualizado_en: ahoraISO
+            };
+
+            const payloadMsg = {
+                remitente: 'rescatista',
+                autor_nombre: nombreRescatista,
+                texto: texto,
+                fecha: ahoraISO
+            };
+
+            if (coords) {
+                payloadMsg.lat = coords.lat;
+                payloadMsg.lng = coords.lng;
+            }
+
+            await setDoc(doc(db, "chats_sos", chatIdActual), payloadChat, { merge: true });
+            await addDoc(collection(db, "chats_sos", chatIdActual, "mensajes"), payloadMsg);
+        }
+
+        // Enviar mensaje de texto
+        document.getElementById('form-chat-sos').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const input = document.getElementById('chat-input');
+            const texto = input.value.trim();
+            if (!texto) return;
+
+            const btn = document.getElementById('btn-enviar-msg');
+            btn.disabled = true;
+
+            try {
+                input.value = '';
+                await enviarMensajeSOS(texto);
+            } catch (err) {
+                console.error(err);
+                alert("No pudimos enviar el mensaje. Revisá tu conexión e intentá de nuevo.");
+                input.value = texto;
+            } finally {
+                btn.disabled = false;
+                input.focus();
+            }
+        });
+
+        // Compartir ubicación GPS en 1 toque
+        document.getElementById('btn-enviar-gps').addEventListener('click', () => {
+            if (!navigator.geolocation) {
+                alert("Tu dispositivo no permite compartir ubicación desde el navegador. Escribí la dirección en el chat.");
+                return;
+            }
+
+            const btn = document.getElementById('btn-enviar-gps');
+            const textoOriginal = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Obteniendo ubicación...';
+
+            navigator.geolocation.getCurrentPosition(
+                async (pos) => {
+                    try {
+                        await enviarMensajeSOS("📍 Compartí mi ubicación actual en el mapa.", {
+                            lat: pos.coords.latitude,
+                            lng: pos.coords.longitude
+                        });
+                    } catch (err) {
+                        console.error(err);
+                        alert("No se pudo enviar la ubicación. Intentá de nuevo.");
+                    } finally {
+                        btn.disabled = false;
+                        btn.innerHTML = textoOriginal;
+                    }
+                },
+                () => {
+                    btn.disabled = false;
+                    btn.innerHTML = textoOriginal;
+                    alert("No se otorgó permiso de GPS. Podés escribir la calle o referencia directo en el chat.");
+                },
+                { enableHighAccuracy: true, timeout: 10000 }
+            );
+        });
 
         function mostrarError(mensaje) {
             document.getElementById('pantalla-carga').innerHTML = `

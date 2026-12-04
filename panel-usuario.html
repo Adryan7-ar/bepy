@@ -21,6 +21,7 @@
             --success: #22c55e;
             --warning: #f59e0b;
             --danger: #ef4444;
+            --border: #e2e8f0;
         }
 
         * { box-sizing: border-box; }
@@ -78,6 +79,117 @@
             transition: 0.2s;
         }
         .btn-salir:hover { background: #ef4444; color: white; }
+
+        /* BANDEJA EN VIVO DE CHATS S.O.S. */
+        #bandeja-chats-sos {
+            display: none;
+            background: white;
+            border: 2px solid var(--danger);
+            border-radius: 18px;
+            padding: 16px 18px;
+            margin-bottom: 18px;
+            box-shadow: 0 10px 25px rgba(239, 68, 68, 0.16);
+            animation: slideDown 0.35s ease;
+        }
+        .bandeja-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+            border-bottom: 1px solid #fee2e2;
+            padding-bottom: 10px;
+        }
+        .bandeja-header h3 {
+            margin: 0;
+            font-size: 1rem;
+            color: #b91c1c;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .pill-live-sos {
+            background: #fee2e2;
+            color: #dc2626;
+            font-size: 0.72rem;
+            font-weight: 800;
+            padding: 4px 10px;
+            border-radius: 99px;
+            text-transform: uppercase;
+        }
+        .chat-item-card {
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            border-radius: 14px;
+            padding: 12px 14px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .chat-item-card:last-child { margin-bottom: 0; }
+        .chat-item-card:hover { background: #fee2e2; transform: translateY(-1px); }
+        .chat-item-card.resuelto {
+            background: #f8fafc;
+            border-color: var(--border);
+            opacity: 0.85;
+        }
+        .chat-item-info { flex: 1; min-width: 0; }
+        .chat-item-titulo {
+            font-weight: 800;
+            font-size: 0.94rem;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .chat-item-preview {
+            margin: 4px 0 0 0;
+            font-size: 0.84rem;
+            color: #475569;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .chat-item-meta {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+        .badge-no-leidos {
+            background: var(--danger);
+            color: white;
+            font-size: 0.74rem;
+            font-weight: 800;
+            min-width: 24px;
+            height: 24px;
+            padding: 0 7px;
+            border-radius: 99px;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            animation: latido 1.4s infinite;
+        }
+        .btn-abrir-chat-mini {
+            background: var(--danger);
+            color: white;
+            border: none;
+            padding: 7px 12px;
+            border-radius: 9px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: inherit;
+        }
+        .chat-item-card.resuelto .btn-abrir-chat-mini {
+            background: #64748b;
+        }
 
         /* SEMÁFORO CLIMÁTICO DE PASEOS */
         .clima-widget {
@@ -153,7 +265,7 @@
             box-shadow: 0 12px 30px rgba(0,0,0,0.08);
             overflow: hidden;
             position: relative;
-            border: 1px solid #e2e8f0;
+            border: 1px solid var(--border);
             margin-bottom: 24px;
             transition: transform 0.25s;
         }
@@ -209,7 +321,7 @@
         .dato-item span { font-size: 0.94rem; font-weight: 600; color: var(--dark); text-transform: capitalize; }
 
         .credencial-footer {
-            border-top: 1px solid #e2e8f0;
+            border-top: 1px solid var(--border);
             padding: 14px 20px;
             background: #f8fafc;
             display: flex;
@@ -314,7 +426,7 @@
         }
         .btn-nueva-mascota:hover { background: var(--primary-dark); }
 
-        /* MODALES */
+        /* MODALES GENERALES */
         .modal-overlay {
             display: none;
             position: fixed;
@@ -348,8 +460,182 @@
             color: #94a3b8;
         }
 
+        /* ================= MODAL CHAT S.O.S. DUEÑO ================= */
+        .chat-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.78);
+            backdrop-filter: blur(5px);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 12px;
+        }
+        .chat-overlay.abierto { display: flex; }
+
+        .chat-box {
+            width: 100%;
+            max-width: 460px;
+            height: 86vh;
+            max-height: 680px;
+            background: white;
+            border-radius: 22px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.35);
+        }
+
+        .chat-header {
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a40 100%);
+            color: white;
+            padding: 16px 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 3px solid var(--danger);
+        }
+        .chat-header h3 { margin: 0; font-size: 1.05rem; display: flex; align-items: center; gap: 8px; }
+        .chat-header p { margin: 3px 0 0 0; font-size: 0.78rem; color: #cbd5e1; }
+
+        .dot-live {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: #4ade80;
+            display: inline-block;
+            box-shadow: 0 0 8px #4ade80;
+        }
+
+        .btn-cerrar-chat {
+            background: rgba(255,255,255,0.15);
+            border: none;
+            color: white;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.05rem;
+            flex-shrink: 0;
+        }
+
+        .chat-mensajes {
+            flex: 1;
+            overflow-y: auto;
+            padding: 16px 14px;
+            background: #f1f5f9;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .msg-burbuja {
+            max-width: 82%;
+            padding: 10px 13px;
+            border-radius: 16px;
+            font-size: 0.92rem;
+            line-height: 1.42;
+            word-break: break-word;
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
+        }
+        .msg-dueno {
+            align-self: flex-end;
+            background: var(--dark);
+            color: white;
+            border-bottom-right-radius: 4px;
+        }
+        .msg-rescatista {
+            align-self: flex-start;
+            background: white;
+            color: var(--dark);
+            border: 1px solid var(--border);
+            border-bottom-left-radius: 4px;
+        }
+        .msg-autor {
+            display: block;
+            font-size: 0.7rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            margin-bottom: 4px;
+            opacity: 0.72;
+        }
+        .msg-hora {
+            display: block;
+            font-size: 0.68rem;
+            opacity: 0.65;
+            margin-top: 5px;
+            text-align: right;
+        }
+
+        .btn-mapa-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            margin-top: 7px;
+            background: #0ea5e9;
+            color: white !important;
+            text-decoration: none;
+            padding: 8px 12px;
+            border-radius: 10px;
+            font-size: 0.82rem;
+            font-weight: 700;
+        }
+
+        .chat-footer {
+            background: white;
+            border-top: 1px solid var(--border);
+            padding: 10px 12px 12px 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .btn-gps-chat {
+            width: 100%;
+            background: #f0f9ff;
+            color: #0284c7;
+            border: 1px solid #bae6fd;
+            padding: 8px 12px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 0.82rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            font-family: inherit;
+        }
+        .btn-gps-chat:hover { background: #e0f2fe; }
+
+        .chat-input-row { display: flex; gap: 8px; }
+        .chat-input-row input {
+            flex: 1;
+            padding: 12px 14px;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 12px;
+            font-size: 0.94rem;
+            outline: none;
+            font-family: inherit;
+        }
+        .chat-input-row input:focus { border-color: var(--primary); }
+
+        .btn-enviar-chat {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 0 18px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 1.05rem;
+        }
+        .btn-enviar-chat:hover { background: var(--primary-dark); }
+        .btn-enviar-chat:disabled { opacity: 0.5; cursor: not-allowed; }
+
         /* LIBRETA Y CERTIFICADO */
-        .libreta-header { text-align: center; margin-bottom: 18px; border-bottom: 2px solid #e2e8f0; padding-bottom: 14px; }
+        .libreta-header { text-align: center; margin-bottom: 18px; border-bottom: 2px solid var(--border); padding-bottom: 14px; }
         .libreta-header h3 { margin: 0; color: var(--dark); font-size: 1.45rem; }
         .libreta-header p { margin: 5px 0 0 0; color: #64748b; font-size: 0.9rem; }
         .btn-emitir-pdf {
@@ -370,9 +656,9 @@
         }
         .btn-emitir-pdf:hover { background: #0ea5e9; color: white; }
 
-        .timeline-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 14px; margin-bottom: 14px; }
+        .timeline-box { background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin-bottom: 14px; }
         .timeline-box h4 { margin: 0 0 10px 0; color: var(--primary-dark); border-bottom: 1px solid #cbd5e1; padding-bottom: 6px; font-size: 0.98rem; }
-        .registro-item { background: white; padding: 12px; border-radius: 8px; border: 1px solid #e2e8f0; margin-bottom: 10px; border-left: 4px solid var(--primary); }
+        .registro-item { background: white; padding: 12px; border-radius: 8px; border: 1px solid var(--border); margin-bottom: 10px; border-left: 4px solid var(--primary); }
         .registro-item.vacuna { border-left-color: var(--success); }
         .registro-item .fecha { font-size: 0.75rem; color: #94a3b8; font-weight: bold; margin-bottom: 3px; display: block; }
         .registro-item .titulo { font-size: 0.95rem; font-weight: bold; color: var(--dark); margin: 0 0 4px 0; }
@@ -385,10 +671,10 @@
         .paso-wizard.activo { display: block; }
         @keyframes fadeIn { from { opacity: 0; transform: translateX(10px); } to { opacity: 1; transform: translateX(0); } }
         .opciones-visuales { display: flex; gap: 12px; margin-bottom: 18px; }
-        .opcion-card { flex: 1; border: 2px solid #e2e8f0; border-radius: 12px; padding: 14px; text-align: center; cursor: pointer; color: #64748b; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+        .opcion-card { flex: 1; border: 2px solid var(--border); border-radius: 12px; padding: 14px; text-align: center; cursor: pointer; color: #64748b; display: flex; flex-direction: column; align-items: center; gap: 6px; }
         .opcion-card i { font-size: 1.5rem; }
         .opcion-card.seleccionado { border-color: var(--primary); background: #f0f9fa; color: var(--primary-dark); }
-        .input-form { width: 100%; padding: 13px; margin: 6px 0 14px 0; border: 2px solid #e2e8f0; border-radius: 10px; font-size: 0.98rem; font-family: inherit; outline: none; }
+        .input-form { width: 100%; padding: 13px; margin: 6px 0 14px 0; border: 2px solid var(--border); border-radius: 10px; font-size: 0.98rem; font-family: inherit; outline: none; }
         .input-form:focus { border-color: var(--primary); }
         .wizard-botones { display: flex; justify-content: space-between; gap: 12px; margin-top: 10px; }
         .btn-wizard { flex: 1; padding: 13px; border-radius: 10px; font-weight: bold; cursor: pointer; border: none; font-size: 0.96rem; }
@@ -444,6 +730,15 @@
             </div>
         </div>
 
+        <!-- BANDEJA EN VIVO DE CHATS S.O.S. (APARECE AUTOMÁTICAMENTE SI ALGUIEN ESCANEA EL QR Y ESCRIBE) -->
+        <div id="bandeja-chats-sos">
+            <div class="bandeja-header">
+                <h3><i class="fa-solid fa-comments"></i> Avisos de Reencuentro S.O.S.</h3>
+                <span class="pill-live-sos"><i class="fa-solid fa-satellite-dish"></i> En vivo</span>
+            </div>
+            <div id="lista-chats-sos"></div>
+        </div>
+
         <!-- SEMÁFORO DE PASEOS (CLIMA EN VIVO SIN API KEY) -->
         <div class="clima-widget" id="clima-widget">
             <div class="clima-izq">
@@ -472,6 +767,33 @@
         </div>
     </div>
 
+    <!-- MODAL CHAT S.O.S. DEL DUEÑO (TIEMPO REAL) -->
+    <div id="modal-chat-dueno" class="chat-overlay">
+        <div class="chat-box">
+            <div class="chat-header">
+                <div>
+                    <h3><span class="dot-live"></span> Chat S.O.S. • <span id="chat-dueno-pet">Mascota</span></h3>
+                    <p id="chat-dueno-sub">Hablando con Rescatista</p>
+                </div>
+                <button class="btn-cerrar-chat" onclick="cerrarChatDueno()" aria-label="Cerrar"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+
+            <div class="chat-mensajes" id="chat-dueno-mensajes"></div>
+
+            <div class="chat-footer">
+                <button type="button" class="btn-gps-chat" id="btn-dueno-gps">
+                    <i class="fa-solid fa-location-dot"></i> Compartir mi punto de encuentro en el mapa
+                </button>
+                <form class="chat-input-row" id="form-chat-dueno">
+                    <input type="text" id="chat-dueno-input" placeholder="Escribile al rescatista..." autocomplete="off" maxlength="400">
+                    <button type="submit" class="btn-enviar-chat" id="btn-dueno-enviar" aria-label="Enviar">
+                        <i class="fa-solid fa-paper-plane"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
     <!-- MODAL SOS: REPORTAR PÉRDIDA -->
     <div id="modal-sos" class="modal-overlay">
         <div class="modal-content" style="text-align: center;">
@@ -479,7 +801,7 @@
             <i class="fa-solid fa-triangle-exclamation" style="font-size: 3.5rem; color: var(--danger); margin-bottom: 12px;"></i>
             <h3 style="color: var(--danger); margin-top: 0; font-size: 1.45rem;">Activar Alerta S.O.S.</h3>
             <p style="color: #475569; margin-bottom: 8px;">¿Querés reportar a <b id="sos-nombre-mascota">tu mascota</b> como perdida?</p>
-            <p style="font-size: 0.84rem; color: #64748b; margin-bottom: 18px;">Su perfil público QR pasará automáticamente a modo rojo de emergencia y avisará al Centro de Comando.</p>
+            <p style="font-size: 0.84rem; color: #64748b; margin-bottom: 18px;">Su perfil público QR pasará automáticamente a modo rojo con Chat S.O.S. anónimo para que quien la encuentre te avise al instante.</p>
 
             <div style="text-align: left;">
                 <label style="font-size: 0.84rem; font-weight: bold; color: var(--dark);">Última ubicación conocida (Barrio / Ciudad):</label>
@@ -649,7 +971,8 @@
             getDocs,
             getDoc,
             doc,
-            updateDoc
+            updateDoc,
+            onSnapshot
         } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
         const firebaseConfig = {
@@ -670,12 +993,24 @@
         let datosMascotaAbierta = null;
         let vacunasParaPDF = [];
 
+        // Variables del Chat S.O.S.
+        let chatsMap = {};
+        let chatAbiertoId = null;
+        let unsubListaChats = null;
+        let unsubChatMensajes = null;
+
         function esc(texto) {
             return String(texto ?? '')
                 .replace(/&/g, '&amp;')
                 .replace(/</g, '&lt;')
                 .replace(/>/g, '&gt;')
                 .replace(/"/g, '&quot;');
+        }
+
+        function formatearHora(iso) {
+            if (!iso) return '';
+            const d = new Date(iso);
+            return d.toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit' });
         }
 
         // ==========================================
@@ -704,11 +1039,224 @@
 
             cargarClima(-36.5414, -56.6975, "Costa Atlántica");
             cargarMisMascotas();
+            escucharChatsSOS(user.uid);
         });
 
         document.getElementById('btn-salir').addEventListener('click', async () => {
+            if (unsubListaChats) unsubListaChats();
+            if (unsubChatMensajes) unsubChatMensajes();
             await signOut(auth);
             window.location.href = "index.html";
+        });
+
+        // ==========================================
+        // BANDEJA Y CHAT S.O.S. EN TIEMPO REAL
+        // ==========================================
+        function escucharChatsSOS(uid) {
+            if (unsubListaChats) unsubListaChats();
+            const qChats = query(collection(db, "chats_sos"), where("dueño_uid", "==", uid));
+
+            unsubListaChats = onSnapshot(qChats, (snapshot) => {
+                const bandeja = document.getElementById('bandeja-chats-sos');
+                const lista = document.getElementById('lista-chats-sos');
+                chatsMap = {};
+
+                if (snapshot.empty) {
+                    bandeja.style.display = 'none';
+                    return;
+                }
+
+                const chats = [];
+                snapshot.forEach(d => {
+                    const data = { id: d.id, ...d.data() };
+                    chatsMap[d.id] = data;
+                    chats.push(data);
+                });
+
+                // Priorizar chats activos arriba y ordenar por más reciente
+                chats.sort((a, b) => {
+                    if (a.estado !== b.estado) return a.estado === 'activo' ? -1 : 1;
+                    return new Date(b.actualizado_en || 0) - new Date(a.actualizado_en || 0);
+                });
+
+                bandeja.style.display = 'block';
+                lista.innerHTML = chats.map(c => {
+                    const esResuelto = c.estado === 'resuelto';
+                    const noLeidos = Number(c.no_leidos_dueño || 0);
+                    const badgeEstado = esResuelto
+                        ? `<span style="font-size:0.7rem; background:#dcfce7; color:#15803d; padding:2px 8px; border-radius:99px;">Resuelto</span>`
+                        : `<span style="font-size:0.7rem; background:#fee2e2; color:#dc2626; padding:2px 8px; border-radius:99px;">Activo</span>`;
+
+                    return `
+                        <div class="chat-item-card ${esResuelto ? 'resuelto' : ''}" onclick="window.abrirChatDueno('${esc(c.id)}')">
+                            <div class="chat-item-info">
+                                <div class="chat-item-titulo">
+                                    <span>${esc(c.mascota_nombre || 'Mascota')} • ${esc(c.rescatista_nombre || 'Rescatista')}</span>
+                                    ${badgeEstado}
+                                </div>
+                                <p class="chat-item-preview">${esc(c.ultimo_mensaje || 'Nuevo aviso S.O.S.')}</p>
+                            </div>
+                            <div class="chat-item-meta">
+                                ${noLeidos > 0 ? `<span class="badge-no-leidos">${noLeidos}</span>` : `<span style="font-size:0.72rem; color:#64748b;">${esc(formatearHora(c.actualizado_en))}</span>`}
+                                <button type="button" class="btn-abrir-chat-mini">${esResuelto ? 'Ver chat' : 'Responder'}</button>
+                            </div>
+                        </div>`;
+                }).join('');
+            }, (err) => console.error("Error escuchando chats S.O.S.:", err));
+        }
+
+        window.abrirChatDueno = async function(chatId) {
+            const chat = chatsMap[chatId];
+            if (!chat) return;
+            chatAbiertoId = chatId;
+
+            document.getElementById('chat-dueno-pet').innerText = chat.mascota_nombre || 'Mascota';
+            document.getElementById('chat-dueno-sub').innerText = `Hablando con: ${chat.rescatista_nombre || 'Rescatista Anónimo'}`;
+            document.getElementById('modal-chat-dueno').classList.add('abierto');
+
+            // Marcar mensajes como leídos
+            if (Number(chat.no_leidos_dueño || 0) > 0) {
+                try {
+                    await updateDoc(doc(db, "chats_sos", chatId), { no_leidos_dueño: 0 });
+                } catch (e) { console.warn(e); }
+            }
+
+            // Escuchar mensajes en vivo
+            if (unsubChatMensajes) unsubChatMensajes();
+            const cont = document.getElementById('chat-dueno-mensajes');
+            cont.innerHTML = `<p style="text-align:center; color:#64748b;"><i class="fa-solid fa-spinner fa-spin"></i> Cargando mensajes...</p>`;
+
+            unsubChatMensajes = onSnapshot(collection(db, "chats_sos", chatId, "mensajes"), async (snapshot) => {
+                const mensajes = [];
+                snapshot.forEach(d => mensajes.push(d.data()));
+                mensajes.sort((a, b) => new Date(a.fecha || 0) - new Date(b.fecha || 0));
+
+                if (mensajes.length === 0) {
+                    cont.innerHTML = `<p style="text-align:center; color:#64748b; font-size:0.88rem;">Sin mensajes todavía.</p>`;
+                    return;
+                }
+
+                cont.innerHTML = mensajes.map(m => {
+                    const esDueno = m.remitente === 'dueño';
+                    const clase = esDueno ? 'msg-burbuja msg-dueno' : 'msg-burbuja msg-rescatista';
+                    const autor = esDueno ? 'Vos' : (m.autor_nombre || 'Rescatista');
+
+                    let mapaHtml = '';
+                    const lat = Number(m.lat);
+                    const lng = Number(m.lng);
+                    if (m.lat !== undefined && m.lng !== undefined && Number.isFinite(lat) && Number.isFinite(lng)) {
+                        mapaHtml = `<br><a class="btn-mapa-link" href="https://www.google.com/maps?q=${lat},${lng}" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-map-location-dot"></i> Abrir ubicación en Google Maps</a>`;
+                    }
+
+                    return `
+                        <div class="${clase}">
+                            <span class="msg-autor">${esc(autor)}</span>
+                            <span>${esc(m.texto || '')}</span>
+                            ${mapaHtml}
+                            <span class="msg-hora">${esc(formatearHora(m.fecha))}</span>
+                        </div>`;
+                }).join('');
+
+                cont.scrollTop = cont.scrollHeight;
+
+                // Si entra un mensaje mientras tengo el chat abierto, mantener no leídos en 0
+                if (chatsMap[chatId] && Number(chatsMap[chatId].no_leidos_dueño || 0) > 0) {
+                    try { await updateDoc(doc(db, "chats_sos", chatId), { no_leidos_dueño: 0 }); }
+                    catch (e) {}
+                }
+            });
+        };
+
+        window.cerrarChatDueno = function() {
+            document.getElementById('modal-chat-dueno').classList.remove('abierto');
+            chatAbiertoId = null;
+            if (unsubChatMensajes) { unsubChatMensajes(); unsubChatMensajes = null; }
+        };
+
+        document.getElementById('modal-chat-dueno').addEventListener('click', (e) => {
+            if (e.target.id === 'modal-chat-dueno') window.cerrarChatDueno();
+        });
+
+        async function enviarRespuestaDueno(texto, coords = null) {
+            if (!chatAbiertoId) return;
+            const ahoraISO = new Date().toISOString();
+            const nombreDueno = perfilUsuarioDoc?.nombre || 'Dueño/a';
+
+            const payloadMsg = {
+                remitente: 'dueño',
+                autor_nombre: nombreDueno,
+                texto,
+                fecha: ahoraISO
+            };
+            if (coords) {
+                payloadMsg.lat = coords.lat;
+                payloadMsg.lng = coords.lng;
+            }
+
+            await addDoc(collection(db, "chats_sos", chatAbiertoId, "mensajes"), payloadMsg);
+            await updateDoc(doc(db, "chats_sos", chatAbiertoId), {
+                ultimo_mensaje: texto,
+                ultimo_remitente: 'dueño',
+                no_leidos_dueño: 0,
+                actualizado_en: ahoraISO
+            });
+        }
+
+        document.getElementById('form-chat-dueno').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const input = document.getElementById('chat-dueno-input');
+            const texto = input.value.trim();
+            if (!texto || !chatAbiertoId) return;
+
+            const btn = document.getElementById('btn-dueno-enviar');
+            btn.disabled = true;
+
+            try {
+                input.value = '';
+                await enviarRespuestaDueno(texto);
+            } catch (err) {
+                console.error(err);
+                alert("No pudimos enviar la respuesta. Revisá tu conexión.");
+                input.value = texto;
+            } finally {
+                btn.disabled = false;
+                input.focus();
+            }
+        });
+
+        document.getElementById('btn-dueno-gps').addEventListener('click', () => {
+            if (!navigator.geolocation || !chatAbiertoId) {
+                alert("Tu navegador no soporta ubicación GPS.");
+                return;
+            }
+
+            const btn = document.getElementById('btn-dueno-gps');
+            const textoOriginal = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Obteniendo ubicación...';
+
+            navigator.geolocation.getCurrentPosition(
+                async (pos) => {
+                    try {
+                        await enviarRespuestaDueno("📍 Te comparto mi ubicación para encontrarnos.", {
+                            lat: pos.coords.latitude,
+                            lng: pos.coords.longitude
+                        });
+                    } catch (err) {
+                        console.error(err);
+                        alert("Error al enviar ubicación.");
+                    } finally {
+                        btn.disabled = false;
+                        btn.innerHTML = textoOriginal;
+                    }
+                },
+                () => {
+                    btn.disabled = false;
+                    btn.innerHTML = textoOriginal;
+                    alert("No se otorgó permiso de GPS.");
+                },
+                { enableHighAccuracy: true, timeout: 10000 }
+            );
         });
 
         // ==========================================
@@ -806,7 +1354,7 @@
                     let estadoSanitarioHtml = `<div class="punto-verde"></div>Al día`;
                     let mascotaEnRiesgo = false;
 
-                    // CHEQUEO DE VACUNAS (Motor Smart)
+                    // CHEQUEO DE VACUNAS
                     if (!estaPerdida) {
                         const qVac = query(collection(db, "vacunas"), where("mascota_id", "==", idMascota));
                         const resVac = await getDocs(qVac);
@@ -896,7 +1444,6 @@
                     `;
                     contenedor.insertAdjacentHTML('beforeend', tarjetaHTML);
 
-                    // Generar QR apuntando a la URL real de perfil-publico.html
                     const qrElem = document.getElementById(`qr-${idMascota}`);
                     if (qrElem) {
                         new QRCode(qrElem, {
@@ -915,7 +1462,7 @@
         }
 
         // ==========================================
-        // FUNCIONES DE EMERGENCIA S.O.S. (SINCRONIZADAS)
+        // FUNCIONES DE EMERGENCIA S.O.S. (SINCRONIZADAS CON CHATS)
         // ==========================================
         const modalSos = document.getElementById('modal-sos');
 
@@ -966,17 +1513,27 @@
             try {
                 await updateDoc(doc(db, "mascotas", idMascota), { estado_sos: false });
 
-                const qAlertas = query(
-                    collection(db, "alertas_sos"),
-                    where("mascota_id", "==", idMascota),
-                    where("estado", "==", "Activa")
-                );
-                const snapAlertas = await getDocs(qAlertas);
+                // Cerrar alertas S.O.S. activas
+                const snapAlertas = await getDocs(query(collection(db, "alertas_sos"), where("mascota_id", "==", idMascota)));
                 for (const alertaDoc of snapAlertas.docs) {
-                    await updateDoc(doc(db, "alertas_sos", alertaDoc.id), {
-                        estado: "Resuelta",
-                        fecha_cierre: new Date().toISOString()
-                    });
+                    if (alertaDoc.data().estado === "Activa") {
+                        await updateDoc(doc(db, "alertas_sos", alertaDoc.id), {
+                            estado: "Resuelta",
+                            fecha_cierre: new Date().toISOString()
+                        });
+                    }
+                }
+
+                // Marcar como resueltos los chats S.O.S. abiertos de esa mascota
+                const snapChats = await getDocs(query(collection(db, "chats_sos"), where("mascota_id", "==", idMascota)));
+                for (const chatDoc of snapChats.docs) {
+                    if (chatDoc.data().estado !== "resuelto") {
+                        await updateDoc(doc(db, "chats_sos", chatDoc.id), {
+                            estado: "resuelto",
+                            no_leidos_dueño: 0,
+                            actualizado_en: new Date().toISOString()
+                        });
+                    }
                 }
 
                 cargarMisMascotas();
@@ -1088,7 +1645,6 @@
             document.getElementById('pdf-fecha-emision').innerText = ahora.toLocaleString('es-AR');
             document.getElementById('pdf-hash').innerText = "TX-" + btoa(ahora.getTime().toString()).substring(0, 15).toUpperCase();
 
-            // QR del PDF apuntando a bepy.com.ar/perfil-publico.html
             const qrContainer = document.getElementById('pdf-qr');
             qrContainer.innerHTML = "";
             new QRCode(qrContainer, {
