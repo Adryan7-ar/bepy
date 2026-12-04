@@ -271,7 +271,6 @@
             background: #f8fafc;
         }
 
-        /* Cada pantalla de servicio */
         .demo-slide {
             position: absolute;
             inset: 0;
@@ -950,7 +949,6 @@
             <div class="phone-mockup">
                 <div class="phone-notch"></div>
 
-                <!-- Barras de progreso (una por cada pantalla) -->
                 <div class="phone-progress" id="phone-progress">
                     <div class="progress-bar active" onclick="cambiarSlide(0)"><div class="progress-fill"></div></div>
                     <div class="progress-bar" onclick="cambiarSlide(1)"><div class="progress-fill"></div></div>
@@ -960,7 +958,7 @@
 
                 <div class="phone-stage">
 
-                    <!-- ================= PANTALLA 1: PASAPORTE Y QR ================= -->
+                    <!-- PANTALLA 1: PASAPORTE Y QR -->
                     <div class="demo-slide active" data-slide="0">
                         <span class="slide-tag"><i class="fa-solid fa-id-card"></i> Pasaporte Digital</span>
                         <div class="card-pet">
@@ -988,7 +986,7 @@
                         </div>
                     </div>
 
-                    <!-- ================= PANTALLA 2: RADAR S.O.S. ================= -->
+                    <!-- PANTALLA 2: RADAR S.O.S. -->
                     <div class="demo-slide slide-sos" data-slide="1">
                         <span class="slide-tag"><i class="fa-solid fa-tower-broadcast"></i> Radar S.O.S. Activo</span>
                         <div class="radar-grid">
@@ -1008,7 +1006,7 @@
                         </div>
                     </div>
 
-                    <!-- ================= PANTALLA 3: SEMÁFORO DE PASEOS ================= -->
+                    <!-- PANTALLA 3: SEMÁFORO DE PASEOS -->
                     <div class="demo-slide" data-slide="2">
                         <span class="slide-tag"><i class="fa-solid fa-cloud-sun"></i> Semáforo de Paseos</span>
                         <div class="clima-card">
@@ -1029,7 +1027,7 @@
                         </div>
                     </div>
 
-                    <!-- ================= PANTALLA 4: BEPY HUELLAS ================= -->
+                    <!-- PANTALLA 4: BEPY HUELLAS -->
                     <div class="demo-slide" data-slide="3">
                         <span class="slide-tag"><i class="fa-solid fa-gift"></i> Club Bepy Huellas</span>
                         <div class="huellas-wallet">
@@ -1057,7 +1055,6 @@
 
                 </div>
 
-                <!-- Pestañas tocables para chismear cada servicio -->
                 <div class="phone-tabs">
                     <button class="phone-tab active" onclick="cambiarSlide(0)">
                         <i class="fa-solid fa-qrcode"></i>
@@ -1247,20 +1244,17 @@
         function cambiarSlide(indice) {
             slideActual = indice;
 
-            // Actualizar pantallas
             document.querySelectorAll('.demo-slide').forEach((el, i) => {
                 el.classList.toggle('active', i === indice);
             });
 
-            // Actualizar botones inferiores del celular
             document.querySelectorAll('.phone-tab').forEach((btn, i) => {
                 btn.classList.toggle('active', i === indice);
             });
 
-            // Reiniciar barras de progreso superiores
             document.querySelectorAll('.progress-bar').forEach((bar, i) => {
                 bar.classList.remove('active', 'done');
-                void bar.offsetWidth; // Fuerza reinicio de la animación CSS
+                void bar.offsetWidth;
                 if (i < indice) bar.classList.add('done');
                 if (i === indice) bar.classList.add('active');
             });
@@ -1276,10 +1270,8 @@
             }, 5000);
         }
 
-        // Arrancar rotación automática al cargar
         reiniciarAutoPlay();
 
-        // Manejo del Modal
         function abrirModalAuth(modo = 'login') {
             document.getElementById('modal-auth').classList.add('abierto');
             cambiarTabAuth(modo);
@@ -1311,7 +1303,6 @@
             box.textContent = '';
         }
 
-        // Cerrar modal haciendo clic afuera
         document.getElementById('modal-auth').addEventListener('click', (e) => {
             if (e.target.id === 'modal-auth') cerrarModalAuth();
         });
@@ -1346,7 +1337,6 @@
         const auth = getAuth(app);
         const db = getFirestore(app, "bepy-data");
 
-        // Mapa centralizado de rutas según rol en Firestore
         function redirigirSegunRol(rolRaw) {
             const rol = (rolRaw || 'usuario').toString().toLowerCase().trim();
             const rutas = {
@@ -1382,7 +1372,6 @@
                 if (docSnap.exists()) {
                     redirigirSegunRol(docSnap.data().rol);
                 } else {
-                    // Si el usuario existe en Auth pero no tiene ficha en Firestore, creamos una base
                     await setDoc(docRef, {
                         email: email,
                         rol: 'usuario',
@@ -1462,7 +1451,7 @@
             }
         };
 
-        // FORMULARIO DE CONTACTO (intenta guardar en Firestore; si las reglas no lo permiten, confirma igual)
+        // FORMULARIO DE CONTACTO (SEPARADO EN consultas_web)
         document.getElementById('form-contacto').addEventListener('submit', async (e) => {
             e.preventDefault();
             const feedback = document.getElementById('contacto-feedback');
@@ -1475,7 +1464,7 @@
             };
 
             try {
-                await addDoc(collection(db, "consultas"), datos);
+                await addDoc(collection(db, "consultas_web"), datos);
             } catch (err) {
                 console.warn("Consulta registrada localmente:", err.code);
             }

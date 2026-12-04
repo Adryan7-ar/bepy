@@ -3,161 +3,418 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bepy Sponsor Portal - Inteligencia Corporativa</title>
+    <title>Bepy Sponsor Portal - Inteligencia B2B</title>
+    <meta name="theme-color" content="#090d16">
+    <link rel="manifest" href="manifest.json">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    
+
     <style>
-        :root { --bg-dark: #090d16; --panel: #111827; --border: #1f2937; --text: #f9fafb; --gold: #d97706; --primary: #0ea5e9; --success: #10b981; --danger: #ef4444; }
-        body { font-family: 'Segoe UI', system-ui, sans-serif; background-color: var(--bg-dark); color: var(--text); padding: 25px; margin: 0; display: flex; justify-content: center; }
-        
-        .dashboard { max-width: 1200px; width: 100%; }
-        
+        :root {
+            --bg-dark: #090d16;
+            --panel: #111827;
+            --panel-light: #1e293b;
+            --border: #1f2937;
+            --text: #f9fafb;
+            --muted: #9ca3af;
+            --gold: #f59e0b;
+            --primary: #0ea5e9;
+            --success: #10b981;
+            --danger: #ef4444;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text);
+            padding: 24px;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        /* PANTALLA DE VERIFICACIÓN DE SEGURIDAD */
+        #pantalla-verificacion {
+            position: fixed;
+            inset: 0;
+            background: var(--bg-dark);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .dashboard {
+            display: none;
+            max-width: 1200px;
+            width: 100%;
+        }
+
         /* CABECERA CORPORATIVA */
-        .header { display: flex; justify-content: space-between; align-items: center; background: var(--panel); padding: 25px 35px; border-radius: 16px; border: 1px solid var(--border); border-left: 6px solid var(--gold); box-shadow: 0 10px 25px rgba(0,0,0,0.5); margin-bottom: 25px; }
-        .header h1 { margin: 0; font-size: 1.8rem; display: flex; align-items: center; gap: 12px; }
-        .badge-sponsor { background: rgba(217, 119, 6, 0.15); color: var(--gold); padding: 6px 14px; border-radius: 20px; font-size: 0.75rem; border: 1px solid var(--gold); font-weight: bold; text-transform: uppercase; letter-spacing: 1px; }
-        .btn-salir { background: transparent; color: var(--danger); border: 1px solid var(--danger); padding: 8px 16px; border-radius: 8px; font-weight: bold; cursor: pointer; transition: 0.2s; }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+            background: var(--panel);
+            padding: 24px 30px;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            border-left: 6px solid var(--gold);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.45);
+            margin-bottom: 24px;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 1.7rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .badge-sponsor {
+            background: rgba(245, 158, 11, 0.14);
+            color: var(--gold);
+            padding: 5px 13px;
+            border-radius: 20px;
+            font-size: 0.74rem;
+            border: 1px solid rgba(245, 158, 11, 0.45);
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .btn-ceo-atajo {
+            display: none;
+            background: rgba(245, 158, 11, 0.12);
+            color: var(--gold);
+            border: 1px solid var(--gold);
+            padding: 8px 14px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 0.88rem;
+        }
+
+        .btn-salir {
+            background: transparent;
+            color: var(--danger);
+            border: 1px solid var(--danger);
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 0.88rem;
+        }
         .btn-salir:hover { background: var(--danger); color: white; }
 
         /* TARJETAS DE MÉTRICAS B2B */
-        .metrics-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; margin-bottom: 25px; }
-        .metric-card { background: var(--panel); border: 1px solid var(--border); padding: 25px; border-radius: 16px; position: relative; overflow: hidden; box-shadow: 0 4px 10px rgba(0,0,0,0.2); }
-        .metric-card::before { content: ''; position: absolute; top: 0; left: 0; width: 4px; height: 100%; background: var(--primary); }
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 18px;
+            margin-bottom: 24px;
+        }
+
+        .metric-card {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            padding: 24px;
+            border-radius: 16px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+
+        .metric-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--primary);
+        }
         .metric-card.gold::before { background: var(--gold); }
         .metric-card.success::before { background: var(--success); }
-        
-        .metric-card h3 { margin: 0; font-size: 2.2rem; color: var(--text); }
-        .metric-card p { margin: 5px 0 0 0; color: #9ca3af; font-size: 0.85rem; font-weight: bold; text-transform: uppercase; letter-spacing: 0.5px; }
-        .metric-card i { position: absolute; top: 25px; right: 25px; font-size: 2rem; color: rgba(255,255,255,0.05); }
 
-        /* CONTENEDORES DE SECCIONES */
-        .grid-contenido { display: grid; grid-template-columns: 2fr 1fr; gap: 25px; }
-        @media(max-width: 900px) { .grid-contenido { grid-template-columns: 1fr; } }
-        
-        .seccion-panel { background: var(--panel); border: 1px solid var(--border); padding: 25px; border-radius: 16px; box-shadow: 0 4px 10px rgba(0,0,0,0.2); }
-        .seccion-panel h2 { margin-top: 0; font-size: 1.2rem; color: var(--text); border-bottom: 1px solid var(--border); padding-bottom: 12px; display: flex; align-items: center; gap: 10px; }
+        .metric-card h3 { margin: 0; font-size: 2.1rem; color: var(--text); }
+        .metric-card p { margin: 6px 0 0 0; color: var(--muted); font-size: 0.82rem; font-weight: bold; text-transform: uppercase; letter-spacing: 0.5px; }
+        .metric-card small { display: block; margin-top: 6px; color: #6b7280; font-size: 0.8rem; }
+        .metric-card i.bg-icon { position: absolute; top: 22px; right: 22px; font-size: 2rem; color: rgba(255,255,255,0.06); }
 
-        /* TABLA DE SMART SAMPLING */
-        table { width: 100%; border-collapse: collapse; margin-top: 10px; text-align: left; }
-        th, td { padding: 14px 15px; border-bottom: 1px solid var(--border); font-size: 0.9rem; }
-        th { color: #9ca3af; text-transform: uppercase; font-size: 0.75rem; letter-spacing: 1px; }
+        /* CONTENIDO PRINCIPAL */
+        .grid-contenido {
+            display: grid;
+            grid-template-columns: 1.6fr 1fr;
+            gap: 22px;
+        }
+
+        .seccion-panel {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            padding: 24px;
+            border-radius: 16px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+
+        .seccion-panel h2 {
+            margin-top: 0;
+            font-size: 1.15rem;
+            color: var(--text);
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .chart-wrapper { position: relative; height: 280px; width: 100%; margin-top: 14px; }
+
+        /* TARJETAS DE DISTRIBUCIÓN ZONAL */
+        .zona-item {
+            background: rgba(14, 165, 233, 0.06);
+            border: 1px solid rgba(14, 165, 233, 0.2);
+            padding: 13px 16px;
+            border-radius: 12px;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .zona-item strong { color: var(--text); font-size: 0.95rem; }
+        .zona-item span {
+            background: rgba(14, 165, 233, 0.16);
+            color: #7dd3fc;
+            padding: 4px 10px;
+            border-radius: 99px;
+            font-size: 0.78rem;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .alerta-epi {
+            background: rgba(245, 158, 11, 0.08);
+            border: 1px solid rgba(245, 158, 11, 0.3);
+            padding: 14px 16px;
+            border-radius: 12px;
+            margin-top: 14px;
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+        }
+        .alerta-epi i { color: var(--gold); font-size: 1.2rem; margin-top: 2px; }
+        .alerta-epi h4 { margin: 0 0 4px 0; font-size: 0.92rem; color: #fcd34d; }
+        .alerta-epi p { margin: 0; font-size: 0.83rem; color: var(--muted); line-height: 1.45; }
+
+        /* FORMULARIO CAMPAÑAS SMART SAMPLING */
+        .form-inline {
+            display: grid;
+            grid-template-columns: 1.3fr 1.2fr 1fr auto;
+            gap: 12px;
+            margin: 16px 0 20px 0;
+        }
+
+        .input-dark {
+            width: 100%;
+            padding: 11px 14px;
+            background: var(--bg-dark);
+            border: 1px solid #374151;
+            color: white;
+            border-radius: 10px;
+            font-size: 0.92rem;
+            outline: none;
+            font-family: inherit;
+        }
+        .input-dark:focus { border-color: var(--gold); }
+
+        .btn-gold {
+            background: var(--gold);
+            color: #090d16;
+            border: none;
+            padding: 11px 18px;
+            border-radius: 10px;
+            font-weight: 800;
+            cursor: pointer;
+            font-size: 0.92rem;
+            white-space: nowrap;
+            transition: 0.2s;
+        }
+        .btn-gold:hover { background: #fbbf24; }
+
+        /* TABLA RESPONSIVE */
+        .tabla-scroll { width: 100%; overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; margin-top: 8px; text-align: left; min-width: 580px; }
+        th, td { padding: 14px; border-bottom: 1px solid var(--border); font-size: 0.9rem; }
+        th { color: var(--muted); text-transform: uppercase; font-size: 0.74rem; letter-spacing: 1px; }
         tr:hover { background-color: rgba(255, 255, 255, 0.02); }
-        
-        .badge-estado { background: rgba(16, 185, 129, 0.15); color: var(--success); border: 1px solid var(--success); padding: 4px 10px; border-radius: 12px; font-size: 0.7rem; font-weight: bold; text-transform: uppercase; }
 
-        /* ALERTA EPIDEMIOLÓGICA (BIG DATA) */
-        .alerta-epi { background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.3); padding: 15px 20px; border-radius: 12px; margin-bottom: 15px; display: flex; gap: 15px; align-items: flex-start; }
-        .alerta-epi i { color: var(--danger); font-size: 1.3rem; margin-top: 2px; }
-        .alerta-epi h4 { margin: 0 0 4px 0; font-size: 0.95rem; color: #fca5a5; }
-        .alerta-epi p { margin: 0; font-size: 0.85rem; color: #9ca3af; line-height: 1.4; }
+        .badge-estado {
+            background: rgba(16, 185, 129, 0.15);
+            color: var(--success);
+            border: 1px solid rgba(16, 185, 129, 0.4);
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 0.72rem;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
 
-        .chart-wrapper { position: relative; height: 280px; width: 100%; margin-top: 15px; }
+        .btn-borrar {
+            background: transparent;
+            border: none;
+            color: var(--danger);
+            cursor: pointer;
+            font-size: 1rem;
+            padding: 6px;
+        }
+
+        @media (max-width: 900px) {
+            body { padding: 14px; }
+            .grid-contenido { grid-template-columns: 1fr; }
+            .form-inline { grid-template-columns: 1fr; }
+        }
     </style>
 </head>
 <body>
 
-<div class="dashboard">
+<!-- PANTALLA DE VERIFICACIÓN -->
+<div id="pantalla-verificacion">
+    <i class="fa-solid fa-briefcase fa-beat" style="font-size: 3.4rem; color: var(--gold); margin-bottom: 16px;"></i>
+    <h2 style="margin: 0 0 8px 0;">Verificando acceso Sponsor B2B...</h2>
+    <p id="texto-verificacion" style="color: var(--muted); margin: 0;">Conectando con bepy-data</p>
+</div>
+
+<div class="dashboard" id="dashboard-sponsor">
     <!-- CABECERA -->
     <div class="header">
         <div>
-            <h1><i class="fa-solid fa-briefcase" style="color: var(--gold);"></i> Eukanuba Global <span class="badge-sponsor">Socio Estratégico B2B</span></h1>
-            <p style="margin:5px 0 0 0; color:#9ca3af; font-size: 0.9rem;">Panel de Inteligencia de Mercado, Trazabilidad y Smart Sampling</p>
+            <h1>
+                <i class="fa-solid fa-briefcase" style="color: var(--gold);"></i>
+                <span id="nombre-sponsor">Socio Estratégico Bepy</span>
+                <span class="badge-sponsor">Portal B2B</span>
+            </h1>
+            <p style="margin: 6px 0 0 0; color: var(--muted); font-size: 0.9rem;">
+                Inteligencia de Mercado Anónima y Campañas Smart Sampling en Tiempo Real
+            </p>
         </div>
-        <button id="btn-salir" class="btn-salir">Cerrar Sesión</button>
+        <div class="header-actions">
+            <a href="panel-admin.html" id="btn-ceo-atajo" class="btn-ceo-atajo"><i class="fa-solid fa-chess-king"></i> Panel CEO</a>
+            <button id="btn-salir" class="btn-salir">Cerrar Sesión</button>
+        </div>
     </div>
 
-    <!-- MÉTRICAS DE IMPACTO B2B -->
+    <!-- MÉTRICAS REALES DE LA RED -->
     <div class="metrics-grid">
-        <div class="metric-card gold">
-            <i class="fa-solid fa-box-open"></i>
-            <h3 id="stat-kits">4,820</h3>
-            <p>Kits Smart Sampling Entregados</p>
+        <div class="metric-card">
+            <i class="fa-solid fa-paw bg-icon"></i>
+            <h3 id="stat-mascotas">0</h3>
+            <p>Mascotas Activas en la Red</p>
+            <small id="stat-especies">Calculando perros y gatos...</small>
         </div>
         <div class="metric-card success">
-            <i class="fa-solid fa-truck-fast"></i>
-            <h3 id="stat-suscripciones">1,350</h3>
-            <p>Suscripciones Alimento Puerta a Puerta</p>
+            <i class="fa-solid fa-store bg-icon"></i>
+            <h3 id="stat-puntos">0</h3>
+            <p>Veterinarias y Comercios Adheridos</p>
+            <small>Puntos potenciales de entrega</small>
         </div>
-        <div class="metric-card">
-            <i class="fa-solid fa-chart-pie"></i>
-            <h3>94.2%</h3>
-            <p>Tasa de Retención de Marca (LTV)</p>
+        <div class="metric-card gold">
+            <i class="fa-solid fa-box-open bg-icon"></i>
+            <h3 id="stat-campanas">0</h3>
+            <p>Campañas Smart Sampling Activas</p>
+            <small>Beneficios patrocinados en curso</small>
         </div>
     </div>
 
     <!-- CONTENIDO PRINCIPAL DIVIDIDO -->
     <div class="grid-contenido">
-        
-        <!-- COLUMNA IZQUIERDA: GRÁFICO Y TRAZABILIDAD -->
+
+        <!-- COLUMNA IZQUIERDA: GRÁFICO REAL -->
         <div class="seccion-panel">
-            <h2><i class="fa-solid fa-chart-column" style="color: var(--primary);"></i> Conversión de Muestras a Clientes Fijos</h2>
-            <p style="color: #9ca3af; font-size: 0.85rem; margin-top: 0;">Impacto de los kits entregados en veterinarias de la red sobre las compras mensuales recurrentes.</p>
-            
+            <h2><i class="fa-solid fa-chart-column" style="color: var(--primary);"></i> Composición Real del Ecosistema Bepy</h2>
+            <p style="color: var(--muted); font-size: 0.85rem; margin-top: 0;">
+                Distribución anónima en vivo de pacientes registrados y nodos comerciales de la red.
+            </p>
             <div class="chart-wrapper">
                 <canvas id="graficoSponsors"></canvas>
             </div>
         </div>
 
-        <!-- COLUMNA DERECHA: BIG DATA EPIDEMIOLÓGICO -->
+        <!-- COLUMNA DERECHA: BIG DATA ZONAL REAL -->
         <div class="seccion-panel">
-            <h2><i class="fa-solid fa-radar" style="color: var(--gold);"></i> Alertas de Demanda (Big Data)</h2>
-            <p style="color: #9ca3af; font-size: 0.85rem; margin-top: 0;">Reportes anónimos procesados por el motor clínico de Bepy.</p>
-            
-            <div class="alerta-epi">
-                <i class="fa-solid fa-triangle-exclamation"></i>
-                <div>
-                    <h4>Costa Atlántica (Mar Azul / Gesell)</h4>
-                    <p>Aumento del 34% en consultas por cuidados dermatológicos estivales. Oportunidad para stockear alimento "Derm Defense".</p>
-                </div>
+            <h2><i class="fa-solid fa-satellite-dish" style="color: var(--gold);"></i> Presencia Zonal (Datos Anónimos)</h2>
+            <p style="color: var(--muted); font-size: 0.85rem; margin-top: 0;">
+                Localidades con mayor actividad actual dentro de la plataforma.
+            </p>
+            <div id="lista-zonas">
+                <p style="color: #6b7280; font-size: 0.88rem;">Analizando localidades...</p>
             </div>
 
-            <div class="alerta-epi" style="border-color: rgba(14, 165, 233, 0.3); background: rgba(14, 165, 233, 0.05);">
-                <i class="fa-solid fa-circle-info" style="color: var(--primary);"></i>
+            <div class="alerta-epi">
+                <i class="fa-solid fa-lightbulb"></i>
                 <div>
-                    <h4>La Plata (Zona Norte)</h4>
-                    <p>Alta concentración de cachorros registrados en planes premium. Tendencia alcista en la línea "Puppy Medium".</p>
+                    <h4>Oportunidad Smart Sampling</h4>
+                    <p id="texto-insight">Analizando datos sanitarios para sugerir campañas segmentadas por especie y zona...</p>
                 </div>
             </div>
         </div>
 
     </div>
 
-    <!-- SECCIÓN INFERIOR: ÚLTIMAS VALIDACIONES DE SMART SAMPLING -->
-    <div class="seccion-panel" style="margin-top: 25px;">
-        <h2><i class="fa-solid fa-qrcode" style="color: var(--success);"></i> Trazabilidad en Tiempo Real (Escaneos en Veterinarias)</h2>
-        <p style="color: #9ca3af; font-size: 0.85rem; margin-top: 0;">Registro instantáneo de cada usuario que retiró su beneficio patrocinado.</p>
-        
-        <table>
-            <thead>
-                <tr>
-                    <th>Fecha / Hora</th>
-                    <th>Punto de Retiro (Veterinaria)</th>
-                    <th>Producto Entregado</th>
-                    <th>Estado de Conversión</th>
-                </tr>
-            </thead>
-            <tbody id="tabla-muestras">
-                <tr>
-                    <td>Hoy, 18:42 hs</td>
-                    <td>Clínica Vet. San Roque (La Plata)</td>
-                    <td>Kit Cachorro Eukanuba 3kg</td>
-                    <td><span class="badge-estado">Validado & Suscripto</span></td>
-                </tr>
-                <tr>
-                    <td>Hoy, 16:15 hs</td>
-                    <td>Consultorio Del Bosque (Mar Azul)</td>
-                    <td>Muestra Senior 1.5kg</td>
-                    <td><span class="badge-estado">Validado en Red</span></td>
-                </tr>
-                <tr>
-                    <td>Ayer, 11:20 hs</td>
-                    <td>Centro Veterinario Norte (San Nicolás)</td>
-                    <td>Kit Cachorro Eukanuba 3kg</td>
-                    <td><span class="badge-estado">Validado & Suscripto</span></td>
-                </tr>
-            </tbody>
-        </table>
+    <!-- SECCIÓN INFERIOR: CAMPAÑAS SMART SAMPLING (CONECTADO A FIRESTORE) -->
+    <div class="seccion-panel" style="margin-top: 24px;">
+        <h2><i class="fa-solid fa-qrcode" style="color: var(--success);"></i> Campañas y Entregas Smart Sampling</h2>
+        <p style="color: var(--muted); font-size: 0.85rem; margin-top: 0;">
+            Creá y monitoreá beneficios o kits de muestra para distribuir a través de veterinarias y petshops de la red.
+        </p>
+
+        <div class="form-inline">
+            <input type="text" id="camp-producto" class="input-dark" placeholder="Producto / Kit (Ej: Kit Cachorro 1.5kg)">
+            <input type="text" id="camp-zona" class="input-dark" placeholder="Zona objetivo (Ej: Costa Atlántica)">
+            <select id="camp-segmento" class="input-dark">
+                <option value="Todos">Todas las mascotas</option>
+                <option value="Perros">Solo Perros</option>
+                <option value="Gatos">Solo Gatos</option>
+            </select>
+            <button id="btn-crear-campana" class="btn-gold"><i class="fa-solid fa-plus"></i> Lanzar Campaña</button>
+        </div>
+
+        <div class="tabla-scroll">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Fecha</th>
+                        <th>Producto / Kit</th>
+                        <th>Zona Objetivo</th>
+                        <th>Segmento</th>
+                        <th>Estado</th>
+                        <th style="text-align:right;">Acción</th>
+                    </tr>
+                </thead>
+                <tbody id="tabla-campanas">
+                    <tr><td colspan="6" style="text-align:center; color:#6b7280;">Cargando campañas...</td></tr>
+                </tbody>
+            </table>
+        </div>
     </div>
 
 </div>
@@ -165,49 +422,254 @@
 <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
     import { getAuth, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+    import {
+        getFirestore,
+        collection,
+        doc,
+        getDoc,
+        getDocs,
+        addDoc,
+        deleteDoc,
+        query,
+        where,
+        onSnapshot
+    } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
-    const firebaseConfig = { apiKey: "AIzaSyBoTDAAebxyRcg0-qneHllYHC7IE-wI68Y", authDomain: "bepy-salud-mascota.firebaseapp.com", projectId: "bepy-salud-mascota" };
+    const firebaseConfig = {
+        apiKey: "AIzaSyBoTDAAebxyRcg0-qneHllYHC7IE-wI68Y",
+        authDomain: "bepy-salud-mascota.firebaseapp.com",
+        projectId: "bepy-salud-mascota"
+    };
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
+    const db = getFirestore(app, "bepy-data");
 
-    onAuthStateChanged(auth, (user) => { 
-        if (!user) window.location.href = "index.html"; 
-    });
+    let usuarioActual = null;
+    let esAdmin = false;
+    let chartInstancia = null;
 
-    document.getElementById('btn-salir').addEventListener('click', () => signOut(auth));
+    function esc(texto) {
+        return String(texto ?? '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;');
+    }
 
-    // Renderizado del Gráfico Corporativo con Chart.js
-    const ctx = document.getElementById('graficoSponsors').getContext('2d');
-    new Chart(ctx, {
-        type: 'line',
-        data: {
-            labels: ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun'],
-            datasets: [{
-                label: 'Kits Retirados',
-                data: [450, 720, 1100, 1850, 3100, 4820],
-                borderColor: '#0ea5e9',
-                backgroundColor: 'rgba(14, 165, 233, 0.1)',
-                fill: true,
-                tension: 0.4
-            }, {
-                label: 'Conversión a Compra Recurrente',
-                data: [120, 210, 380, 590, 920, 1350],
-                borderColor: '#d97706',
-                backgroundColor: 'transparent',
-                borderWidth: 3,
-                tension: 0.4
-            }]
-        },
-        options: { 
-            responsive: true, 
-            maintainAspectRatio: false,
-            plugins: { legend: { labels: { color: '#f9fafb' } } },
-            scales: {
-                x: { ticks: { color: '#9ca3af' }, grid: { color: '#1f2937' } },
-                y: { ticks: { color: '#9ca3af' }, grid: { color: '#1f2937' } }
+    // ==========================================
+    // GUARDIA DE SEGURIDAD (SPONSOR / ADMIN)
+    // ==========================================
+    onAuthStateChanged(auth, async (user) => {
+        if (!user) {
+            window.location.href = "index.html";
+            return;
+        }
+
+        try {
+            const snap = await getDoc(doc(db, "usuarios", user.uid));
+            const data = snap.exists() ? snap.data() : {};
+            const rol = (data.rol || 'usuario').toString().toLowerCase().trim();
+
+            if (!['sponsor', 'admin', 'ceo'].includes(rol)) {
+                document.getElementById('texto-verificacion').innerText = "Acceso exclusivo para socios B2B. Redirigiendo...";
+                setTimeout(() => { window.location.href = "panel-usuario.html"; }, 1200);
+                return;
             }
+
+            usuarioActual = user;
+            esAdmin = (rol === 'admin' || rol === 'ceo');
+            document.getElementById('nombre-sponsor').innerText = data.nombre || 'Socio Estratégico Bepy';
+
+            if (esAdmin) {
+                document.getElementById('btn-ceo-atajo').style.display = 'inline-block';
+            }
+
+            document.getElementById('pantalla-verificacion').style.display = 'none';
+            document.getElementById('dashboard-sponsor').style.display = 'block';
+
+            cargarAnaliticaAnonima();
+            escucharCampanas(user.uid);
+        } catch (err) {
+            console.error("Error validando sponsor:", err);
+            window.location.href = "index.html";
         }
     });
+
+    document.getElementById('btn-salir').addEventListener('click', async () => {
+        await signOut(auth);
+        window.location.href = "index.html";
+    });
+
+    // ==========================================
+    // ANALÍTICA REAL Y ANÓNIMA DE BEPY-DATA
+    // ==========================================
+    async function cargarAnaliticaAnonima() {
+        try {
+            const [snapMascotas, snapUsuarios, snapVacunas] = await Promise.all([
+                getDocs(collection(db, "mascotas")),
+                getDocs(collection(db, "usuarios")),
+                getDocs(collection(db, "vacunas"))
+            ]);
+
+            let perros = 0, gatos = 0;
+            snapMascotas.forEach(d => {
+                const esp = (d.data().especie || '').toLowerCase();
+                if (esp === 'gato') gatos++;
+                else perros++;
+            });
+
+            let vets = 0, comercios = 0;
+            const conteoZonas = {};
+
+            snapUsuarios.forEach(d => {
+                const u = d.data();
+                const r = (u.rol || '').toLowerCase().trim();
+                if (r === 'profesional' || r === 'veterinario') vets++;
+                if (r === 'prestador' || r === 'comercio') comercios++;
+
+                const loc = (u.localidad || '').trim();
+                if (loc) {
+                    const clave = loc.charAt(0).toUpperCase() + loc.slice(1).toLowerCase();
+                    conteoZonas[clave] = (conteoZonas[clave] || 0) + 1;
+                }
+            });
+
+            // KPIs
+            document.getElementById('stat-mascotas').innerText = snapMascotas.size;
+            document.getElementById('stat-especies').innerText = `${perros} perros • ${gatos} gatos`;
+            document.getElementById('stat-puntos').innerText = vets + comercios;
+
+            // Zonas top
+            const listaZonas = document.getElementById('lista-zonas');
+            const zonasOrdenadas = Object.entries(conteoZonas).sort((a, b) => b[1] - a[1]).slice(0, 4);
+
+            if (zonasOrdenadas.length === 0) {
+                listaZonas.innerHTML = `<p style="color:#6b7280; font-size:0.86rem;">Sin localidades cargadas todavía.</p>`;
+            } else {
+                listaZonas.innerHTML = zonasOrdenadas.map(([ciudad, cant]) => `
+                    <div class="zona-item">
+                        <strong><i class="fa-solid fa-location-dot" style="color: var(--primary); margin-right: 6px;"></i>${esc(ciudad)}</strong>
+                        <span>${cant} ${cant === 1 ? 'cuenta' : 'cuentas'}</span>
+                    </div>
+                `).join('');
+            }
+
+            // Insight dinámico real
+            const especieLider = perros >= gatos ? 'perros' : 'gatos';
+            const zonaTop = zonasOrdenadas.length > 0 ? zonasOrdenadas[0][0] : 'la Costa Atlántica';
+            document.getElementById('texto-insight').innerText =
+                `Actualmente predominan los ${especieLider} en la red, con mayor concentración en ${zonaTop} y ${snapVacunas.size} registros de vacunación activos.`;
+
+            // Gráfico Chart.js con datos reales
+            const ctx = document.getElementById('graficoSponsors').getContext('2d');
+            if (chartInstancia) chartInstancia.destroy();
+            chartInstancia = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['Perros', 'Gatos', 'Veterinarias', 'Comercios', 'Vacunas'],
+                    datasets: [{
+                        label: 'Registros Anónimos en Vivo',
+                        data: [perros, gatos, vets, comercios, snapVacunas.size],
+                        backgroundColor: ['#0ea5e9', '#38bdf8', '#10b981', '#f59e0b', '#a855f7'],
+                        borderRadius: 8
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { labels: { color: '#f9fafb' } } },
+                    scales: {
+                        x: { ticks: { color: '#9ca3af' }, grid: { display: false } },
+                        y: { beginAtZero: true, ticks: { color: '#9ca3af', stepSize: 1 }, grid: { color: '#1f2937' } }
+                    }
+                }
+            });
+        } catch (err) {
+            console.error("Error cargando analítica:", err);
+        }
+    }
+
+    // ==========================================
+    // CAMPAÑAS SMART SAMPLING (FIRESTORE)
+    // ==========================================
+    function escucharCampanas(uid) {
+        const ref = esAdmin
+            ? collection(db, "campanas_sponsor")
+            : query(collection(db, "campanas_sponsor"), where("sponsor_uid", "==", uid));
+
+        onSnapshot(ref, (snapshot) => {
+            const tbody = document.getElementById('tabla-campanas');
+            document.getElementById('stat-campanas').innerText = snapshot.size;
+
+            if (snapshot.empty) {
+                tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:#6b7280; padding: 24px;">Todavía no hay campañas activas. Creá la primera arriba.</td></tr>`;
+                return;
+            }
+
+            const items = [];
+            snapshot.forEach(d => items.push({ id: d.id, ...d.data() }));
+            items.sort((a, b) => new Date(b.fecha_creacion || 0) - new Date(a.fecha_creacion || 0));
+
+            tbody.innerHTML = items.map(c => {
+                const fechaFmt = c.fecha_creacion ? new Date(c.fecha_creacion).toLocaleDateString('es-AR') : '-';
+                return `
+                    <tr>
+                        <td>${esc(fechaFmt)}</td>
+                        <td style="font-weight:bold;">${esc(c.producto)}</td>
+                        <td>${esc(c.zona)}</td>
+                        <td>${esc(c.segmento || 'Todos')}</td>
+                        <td><span class="badge-estado">${esc(c.estado || 'Activa')}</span></td>
+                        <td style="text-align:right;">
+                            <button class="btn-borrar" title="Eliminar campaña" onclick="window.eliminarCampana('${esc(c.id)}')">
+                                <i class="fa-solid fa-trash-can"></i>
+                            </button>
+                        </td>
+                    </tr>`;
+            }).join('');
+        }, (err) => console.error("Error campañas:", err));
+    }
+
+    document.getElementById('btn-crear-campana').addEventListener('click', async () => {
+        const producto = document.getElementById('camp-producto').value.trim();
+        const zona = document.getElementById('camp-zona').value.trim();
+        const segmento = document.getElementById('camp-segmento').value;
+
+        if (!producto || !zona) {
+            alert("Completá el producto/kit y la zona objetivo.");
+            return;
+        }
+
+        const btn = document.getElementById('btn-crear-campana');
+        btn.disabled = true;
+
+        try {
+            await addDoc(collection(db, "campanas_sponsor"), {
+                sponsor_uid: usuarioActual.uid,
+                sponsor_nombre: document.getElementById('nombre-sponsor').innerText,
+                producto,
+                zona,
+                segmento,
+                estado: 'Activa',
+                fecha_creacion: new Date().toISOString()
+            });
+            document.getElementById('camp-producto').value = '';
+            document.getElementById('camp-zona').value = '';
+        } catch (err) {
+            console.error(err);
+            alert("Error al crear campaña.");
+        } finally {
+            btn.disabled = false;
+        }
+    });
+
+    window.eliminarCampana = async function(id) {
+        if (!confirm("¿Dar de baja esta campaña patrocinada?")) return;
+        try {
+            await deleteDoc(doc(db, "campanas_sponsor", id));
+        } catch (err) {
+            alert("Error al eliminar campaña.");
+        }
+    };
 </script>
 </body>
 </html>

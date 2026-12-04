@@ -964,10 +964,8 @@
         window.cancelarSOS = async function(idMascota) {
             if (!confirm("¿Encontraste a tu mascota y querés apagar la alerta S.O.S.?")) return;
             try {
-                // 1. Apaga el estado en la ficha de la mascota
                 await updateDoc(doc(db, "mascotas", idMascota), { estado_sos: false });
 
-                // 2. Cierra también la alerta activa en el Panel CEO
                 const qAlertas = query(
                     collection(db, "alertas_sos"),
                     where("mascota_id", "==", idMascota),
@@ -1139,7 +1137,6 @@
             document.getElementById('preview-text').style.display = 'block';
             document.getElementById('preview-container').style.display = 'none';
 
-            // Reset visual de tarjetas seleccionadas
             document.querySelectorAll('#grupo-especie .opcion-card').forEach((el, i) => el.classList.toggle('seleccionado', i === 0));
             document.querySelectorAll('#grupo-reproduccion .opcion-card').forEach((el, i) => el.classList.toggle('seleccionado', i === 0));
             actualizarVistaWizard();

@@ -4,283 +4,474 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>BepyRide | Panel de Conductor</title>
+    <meta name="theme-color" content="#8b5cf6">
+    <link rel="manifest" href="manifest.json">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
+
     <style>
-        :root { 
-            --primary: #0ea5e9; 
-            --primary-dark: #0284c7; 
-            --dark: #0f172a; 
-            --panel: #1e293b; 
+        :root {
+            --primary: #0ea5e9;
+            --dark: #0f172a;
             --bg-light: #f1f5f9;
-            --success: #10b981; 
-            --warning: #f59e0b; 
-            --danger: #ef4444; 
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
             --bepyride: #8b5cf6;
+            --bepyride-dark: #7c3aed;
+            --border: #e2e8f0;
         }
-        
-        body { 
-            font-family: 'Segoe UI', system-ui, sans-serif; 
-            background: var(--bg-light); 
-            color: var(--dark); 
-            margin: 0; 
-            padding: 0; 
-            display: flex; 
-            flex-direction: column; 
-            align-items: center; 
+
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: var(--bg-light);
+            color: var(--dark);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
         }
-        
-        .panel-contenedor { 
-            width: 100%; 
-            max-width: 800px; 
-            padding: 20px; 
-            box-sizing: border-box; 
-            padding-bottom: 50px;
+
+        /* PANTALLA DE VERIFICACIÓN DE SEGURIDAD */
+        #pantalla-verificacion {
+            position: fixed;
+            inset: 0;
+            background: var(--dark);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            text-align: center;
+            padding: 20px;
         }
-        
+
+        .panel-contenedor {
+            display: none;
+            width: 100%;
+            max-width: 860px;
+            padding: 20px 20px 50px 20px;
+        }
+
         /* CABECERA BEPYRIDE */
-        .cabecera { 
-            background: white; 
-            padding: 20px 25px; 
-            border-radius: 16px; 
-            display: flex; 
-            justify-content: space-between; 
-            align-items: center; 
-            box-shadow: 0 4px 15px rgba(0,0,0,0.05); 
-            margin-bottom: 25px; 
+        .cabecera {
+            background: white;
+            padding: 20px 24px;
+            border-radius: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            margin-bottom: 22px;
             border-left: 5px solid var(--bepyride);
         }
-        
-        .cabecera-info h2 { 
-            margin: 0; 
-            color: var(--dark); 
-            font-size: 1.6rem; 
-            display: flex; 
-            align-items: center; 
-            gap: 10px; 
+
+        .cabecera-info h2 {
+            margin: 0;
+            color: var(--dark);
+            font-size: 1.55rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
         }
-        
+
+        .cabecera-info p {
+            margin: 6px 0 0 0;
+            color: #64748b;
+            font-size: 0.92rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
         .badge-chofer {
             background: #f3e8ff;
-            color: var(--bepyride);
+            color: var(--bepyride-dark);
             padding: 4px 10px;
             border-radius: 12px;
-            font-size: 0.75rem;
+            font-size: 0.74rem;
             font-weight: bold;
             text-transform: uppercase;
         }
 
-        /* TOGGLE ESTADO ONLINE/OFFLINE */
-        .estado-toggle {
+        .cabecera-acciones {
             display: flex;
             align-items: center;
             gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .btn-ceo-atajo {
+            display: none;
+            background: var(--dark);
+            color: #fbbf24;
+            border: 1px solid #fbbf24;
+            padding: 8px 13px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 0.85rem;
+        }
+
+        /* TOGGLE ESTADO ONLINE/OFFLINE */
+        .estado-toggle {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
             background: #f8fafc;
             padding: 8px 15px;
             border-radius: 20px;
-            border: 1px solid #e2e8f0;
+            border: 1px solid var(--border);
             font-weight: bold;
-            font-size: 0.9rem;
+            font-size: 0.88rem;
             color: #64748b;
             cursor: pointer;
-            transition: 0.3s;
+            transition: 0.25s;
+            font-family: inherit;
         }
         .estado-toggle.online {
             background: #dcfce7;
-            color: var(--success);
-            border-color: #bbf7d0;
+            color: #047857;
+            border-color: #86efac;
         }
         .punto-estado {
-            width: 12px; height: 12px; border-radius: 50%; background: #94a3b8; transition: 0.3s;
+            width: 11px;
+            height: 11px;
+            border-radius: 50%;
+            background: #94a3b8;
+            transition: 0.25s;
         }
         .estado-toggle.online .punto-estado {
             background: var(--success);
             box-shadow: 0 0 8px var(--success);
         }
-        
-        .btn-salir { 
-            background: transparent; 
-            color: var(--danger); 
-            border: 1px solid var(--danger); 
-            padding: 8px 15px; 
-            border-radius: 10px; 
-            cursor: pointer; 
-            font-weight: bold; 
-            transition: 0.2s; 
-            margin-left: 15px;
+
+        .btn-salir {
+            background: transparent;
+            color: var(--danger);
+            border: 1px solid var(--danger);
+            padding: 8px 14px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 0.88rem;
+            transition: 0.2s;
         }
         .btn-salir:hover { background: var(--danger); color: white; }
 
         /* TABS DE NAVEGACIÓN */
-        .tabs { 
-            display: flex; 
-            background: white; 
-            border-radius: 16px; 
-            padding: 8px; 
-            margin-bottom: 25px; 
+        .tabs {
+            display: flex;
+            gap: 6px;
+            background: white;
+            border-radius: 16px;
+            padding: 8px;
+            margin-bottom: 22px;
             box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+            overflow-x: auto;
         }
-        
-        .tab-btn { 
-            flex: 1; 
-            padding: 15px 20px; 
-            text-align: center; 
-            border-radius: 12px; 
-            cursor: pointer; 
-            font-weight: bold; 
-            color: #64748b; 
-            transition: 0.3s; 
-        }
-        
-        .tab-btn.active { 
-            background: var(--bg-light); 
-            color: var(--bepyride); 
-            box-shadow: inset 0 2px 4px rgba(0,0,0,0.05); 
-        }
-        
-        .tab-content { display: none; animation: fadeIn 0.4s ease; }
-        .tab-content.active { display: block; }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 
-        /* FORMULARIOS Y TARJETAS */
+        .tab-btn {
+            flex: 1;
+            padding: 13px 16px;
+            text-align: center;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: bold;
+            color: #64748b;
+            transition: 0.25s;
+            white-space: nowrap;
+            border: none;
+            background: transparent;
+            font-family: inherit;
+            font-size: 0.94rem;
+        }
+
+        .tab-btn.active {
+            background: var(--bg-light);
+            color: var(--bepyride-dark);
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .tab-content { display: none; animation: fadeIn 0.35s ease; }
+        .tab-content.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* TARJETAS Y FORMULARIOS */
         .card-modulo {
             background: white;
             border-radius: 20px;
-            padding: 25px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            padding: 24px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.04);
+            border: 1px solid var(--border);
             margin-bottom: 20px;
         }
 
         .card-modulo h3 {
-            margin: 0 0 20px 0;
+            margin: 0 0 18px 0;
             color: var(--dark);
             border-bottom: 2px solid var(--bg-light);
             padding-bottom: 10px;
             display: flex;
             align-items: center;
             gap: 10px;
+            font-size: 1.15rem;
         }
 
-        .grid-form { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
-        @media (max-width: 600px) { .grid-form { grid-template-columns: 1fr; } }
+        .grid-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
 
-        .input-group { margin-bottom: 15px; }
-        .input-group label { display: block; margin-bottom: 6px; font-size: 0.85rem; font-weight: bold; color: #475569; }
-        .input-form { width: 100%; padding: 12px; border: 2px solid #e2e8f0; border-radius: 10px; font-size: 1rem; box-sizing: border-box; outline: none; transition: 0.2s; }
+        .input-group { margin-bottom: 14px; }
+        .input-group label { display: block; margin-bottom: 6px; font-size: 0.84rem; font-weight: bold; color: #475569; }
+        .input-form {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            font-size: 0.96rem;
+            outline: none;
+            font-family: inherit;
+            background: white;
+            transition: 0.2s;
+        }
         .input-form:focus { border-color: var(--bepyride); }
 
-        .btn-accion { 
-            width: 100%; 
-            background: var(--bepyride); 
-            color: white; 
-            border: none; 
-            padding: 14px; 
-            border-radius: 12px; 
-            font-size: 1rem; 
-            font-weight: bold; 
-            cursor: pointer; 
-            transition: 0.3s; 
+        .btn-accion {
+            width: 100%;
+            background: var(--bepyride);
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.25s;
             display: flex;
             justify-content: center;
             align-items: center;
             gap: 8px;
         }
-        .btn-accion:hover { background: #7c3aed; transform: translateY(-2px); }
+        .btn-accion:hover { background: var(--bepyride-dark); }
 
-        /* EFECTO RADAR (Pestaña 1) */
+        .feedback-msg {
+            margin: 12px 0 0 0;
+            font-weight: bold;
+            font-size: 0.9rem;
+            text-align: center;
+        }
+
+        /* EFECTO RADAR CORREGIDO (SIN SUPERPOSICIÓN) */
         .radar-container {
-            height: 300px;
+            min-height: 290px;
             display: flex;
             flex-direction: column;
             justify-content: center;
             align-items: center;
+            gap: 28px;
             background: #0f172a;
             border-radius: 16px;
             position: relative;
             overflow: hidden;
-            margin-bottom: 20px;
+            padding: 30px 20px;
+            text-align: center;
         }
-        .radar-text { color: white; font-weight: bold; z-index: 10; margin-top: 20px; font-size: 1.1rem; }
+
+        .radar-visual {
+            position: relative;
+            width: 64px;
+            height: 64px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
         .radar-circle {
-            width: 50px; height: 50px; background: var(--bepyride); border-radius: 50%; position: absolute;
-            display: flex; justify-content: center; align-items: center; color: white; font-size: 1.5rem; z-index: 10;
+            width: 60px;
+            height: 60px;
+            background: var(--bepyride);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 1.5rem;
+            z-index: 10;
+            box-shadow: 0 0 20px rgba(139, 92, 246, 0.5);
         }
+
         .radar-wave {
-            position: absolute; width: 50px; height: 50px; border-radius: 50%;
-            background: rgba(139, 92, 246, 0.4); animation: onda 2s infinite ease-out;
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: rgba(139, 92, 246, 0.35);
+            border: 2px solid rgba(139, 92, 246, 0.7);
+            animation: onda 2.2s infinite ease-out;
+            display: none;
         }
-        @keyframes onda { 0% { transform: scale(1); opacity: 1; } 100% { transform: scale(6); opacity: 0; } }
+        .radar-wave.delay { animation-delay: 1.1s; }
+        @keyframes onda { 0% { transform: scale(1); opacity: 0.9; } 100% { transform: scale(4.5); opacity: 0; } }
+
+        .radar-text {
+            color: #cbd5e1;
+            font-weight: bold;
+            z-index: 10;
+            font-size: 1.05rem;
+            max-width: 420px;
+        }
 
         /* LISTADO DE RUTAS */
         .item-ruta {
-            background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 15px; margin-bottom: 10px;
-            display: flex; justify-content: space-between; align-items: center; border-left: 4px solid var(--bepyride);
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+            border-left: 4px solid var(--bepyride);
         }
-        .item-info h4 { margin: 0 0 5px 0; color: var(--dark); font-size: 1.1rem; }
-        .item-info p { margin: 0; color: #64748b; font-size: 0.85rem; line-height: 1.4; }
+        .item-info { flex: 1; min-width: 220px; }
+        .item-info h4 { margin: 0 0 6px 0; color: var(--dark); font-size: 1.05rem; }
+        .item-info p { margin: 2px 0; color: #64748b; font-size: 0.86rem; line-height: 1.4; }
         .item-stats { text-align: right; }
-        .badge-cupo { background: #e0e7ff; color: var(--bepyride); padding: 5px 10px; border-radius: 8px; font-size: 0.8rem; font-weight: bold; }
 
-        /* MURO DE REPUTACIÓN */
+        .badge-cupo {
+            background: #ede9fe;
+            color: var(--bepyride-dark);
+            padding: 5px 10px;
+            border-radius: 8px;
+            font-size: 0.78rem;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 6px;
+        }
+
+        .btn-mini-danger {
+            background: #fee2e2;
+            color: var(--danger);
+            border: none;
+            padding: 7px 11px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.82rem;
+            font-weight: bold;
+        }
+
+        /* REPUTACIÓN */
         .stats-reputacion {
-            display: flex; gap: 15px; margin-bottom: 25px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+            gap: 14px;
+            margin-bottom: 24px;
         }
         .stat-box {
-            flex: 1; background: #fffbeb; border: 1px solid #fde68a; border-radius: 16px; padding: 20px; text-align: center;
+            background: #fffbeb;
+            border: 1px solid #fde68a;
+            border-radius: 16px;
+            padding: 18px;
+            text-align: center;
         }
-        .stat-box h2 { margin: 0; font-size: 2.5rem; color: var(--warning); }
-        .stat-box p { margin: 5px 0 0 0; font-size: 0.9rem; color: #b45309; font-weight: bold; text-transform: uppercase; }
+        .stat-box h2 { margin: 0; font-size: 2.1rem; color: var(--warning); }
+        .stat-box p { margin: 6px 0 0 0; font-size: 0.82rem; color: #b45309; font-weight: bold; text-transform: uppercase; }
 
         .resena-card {
-            background: white; border: 1px solid #e2e8f0; border-radius: 16px; padding: 15px; margin-bottom: 15px;
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 15px;
+            margin-bottom: 12px;
         }
-        .resena-header { display: flex; justify-content: space-between; margin-bottom: 10px; }
+        .resena-header { display: flex; justify-content: space-between; margin-bottom: 8px; gap: 10px; }
         .estrellas { color: var(--warning); font-size: 0.9rem; }
-        .resena-texto { color: #475569; font-size: 0.95rem; font-style: italic; margin: 0; }
-        .badge-solidario { display: inline-flex; align-items: center; gap: 5px; background: #fdf2f8; color: #db2777; padding: 5px 10px; border-radius: 12px; font-size: 0.8rem; font-weight: bold; margin-top: 10px; }
+        .resena-texto { color: #475569; font-size: 0.93rem; font-style: italic; margin: 0; line-height: 1.45; }
+        .badge-solidario {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: #fdf2f8;
+            color: #db2777;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 0.78rem;
+            font-weight: bold;
+            margin-top: 8px;
+        }
+
+        @media (max-width: 640px) {
+            .panel-contenedor { padding: 12px 12px 40px 12px; }
+            .grid-form { grid-template-columns: 1fr; }
+            .item-stats { text-align: left; width: 100%; }
+        }
     </style>
-    
-    <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#0ea5e9">
-    <link rel="apple-touch-icon" href="icono-192.png">
 </head>
 <body>
 
-    <div class="panel-contenedor">
-        
+    <!-- PANTALLA DE VERIFICACIÓN -->
+    <div id="pantalla-verificacion">
+        <i class="fa-solid fa-car-side fa-beat" style="font-size: 3.4rem; color: var(--bepyride); margin-bottom: 16px;"></i>
+        <h2 style="margin: 0 0 8px 0;">Verificando cuenta BepyRide...</h2>
+        <p id="texto-verificacion" style="color: #94a3b8; margin: 0;">Conectando con bepy-data</p>
+    </div>
+
+    <div class="panel-contenedor" id="panel-contenedor">
+
         <!-- CABECERA CHOFER -->
         <div class="cabecera">
             <div class="cabecera-info">
                 <h2><i class="fa-solid fa-car-side" style="color: var(--bepyride);"></i> BepyRide</h2>
-                <p>Chofer: <span id="nombre-chofer" style="font-weight: bold; color:var(--dark);">Cargando...</span> <span class="badge-chofer">Verificado</span></p>
+                <p>
+                    Chofer: <span id="nombre-chofer" style="font-weight: bold; color: var(--dark);">Conductor</span>
+                    <span class="badge-chofer">Verificado</span>
+                </p>
             </div>
-            
-            <div style="display: flex; align-items: center;">
-                <div id="btn-estado" class="estado-toggle" onclick="toggleEstado()">
-                    <div class="punto-estado"></div> <span id="txt-estado">Fuera de línea</span>
-                </div>
-                <button id="btn-salir" class="btn-salir"><i class="fa-solid fa-right-from-bracket"></i></button>
+
+            <div class="cabecera-acciones">
+                <a href="panel-admin.html" id="btn-ceo-atajo" class="btn-ceo-atajo"><i class="fa-solid fa-chess-king"></i> Panel CEO</a>
+                <button type="button" id="btn-estado" class="estado-toggle" onclick="toggleEstado()">
+                    <span class="punto-estado"></span>
+                    <span id="txt-estado">Fuera de línea</span>
+                </button>
+                <button type="button" id="btn-salir" class="btn-salir" title="Cerrar Sesión">
+                    <i class="fa-solid fa-right-from-bracket"></i> Salir
+                </button>
             </div>
         </div>
 
         <!-- TABS -->
         <div class="tabs">
-            <div class="tab-btn active" onclick="switchTab('radar')"><i class="fa-solid fa-satellite-dish"></i> Radar Express</div>
-            <div class="tab-btn" onclick="switchTab('rutas')"><i class="fa-solid fa-route"></i> Mis Rutas (Pool)</div>
-            <div class="tab-btn" onclick="switchTab('reputacion')"><i class="fa-solid fa-star"></i> Reputación</div>
+            <button class="tab-btn active" onclick="switchTab('radar', this)"><i class="fa-solid fa-satellite-dish"></i> Radar Express</button>
+            <button class="tab-btn" onclick="switchTab('rutas', this)"><i class="fa-solid fa-route"></i> Mis Rutas (Pool)</button>
+            <button class="tab-btn" onclick="switchTab('reputacion', this)"><i class="fa-solid fa-star"></i> Reputación</button>
         </div>
 
         <!-- MÓDULO 1: RADAR DE VIAJES EXPRESS -->
         <div id="tab-radar" class="tab-content active">
             <div class="card-modulo">
-                <h3><i class="fa-solid fa-location-crosshairs"></i> Solicitudes Inmediatas</h3>
-                <p style="color:#64748b; font-size:0.9rem; margin-bottom: 20px;">Ponete "En Línea" desde el botón superior para empezar a recibir viajes de emergencia o traslados rápidos en tu zona.</p>
-                
+                <h3><i class="fa-solid fa-location-crosshairs" style="color: var(--bepyride);"></i> Solicitudes Inmediatas</h3>
+                <p style="color:#64748b; font-size:0.9rem; margin: -6px 0 18px 0;">Ponete "En Línea" desde el botón superior para quedar visible en el radar de traslados de emergencia o viajes rápidos en tu zona.</p>
+
                 <div class="radar-container" id="radar-animacion">
-                    <div class="radar-wave"></div>
-                    <div class="radar-wave" style="animation-delay: 0.5s;"></div>
-                    <div class="radar-circle"><i class="fa-solid fa-car"></i></div>
-                    <div class="radar-text" id="radar-mensaje">Desconectado. No recibirás viajes.</div>
+                    <div class="radar-visual">
+                        <div class="radar-wave"></div>
+                        <div class="radar-wave delay"></div>
+                        <div class="radar-circle"><i class="fa-solid fa-car"></i></div>
+                    </div>
+                    <div class="radar-text" id="radar-mensaje">Desconectado. Tocá "Fuera de línea" arriba para activarte.</div>
                 </div>
             </div>
         </div>
@@ -288,24 +479,24 @@
         <!-- MÓDULO 2: RUTAS PROGRAMADAS -->
         <div id="tab-rutas" class="tab-content">
             <div class="card-modulo">
-                <h3><i class="fa-solid fa-map-location-dot"></i> Programar Viaje (Pool)</h3>
-                <p style="color:#64748b; font-size:0.9rem; margin-bottom: 20px;">Publicá tu recorrido con anticipación. Los dueños podrán reservar caniles/asientos y viajar a menor costo.</p>
-                
+                <h3><i class="fa-solid fa-map-location-dot" style="color: var(--bepyride);"></i> Programar Viaje (Pool)</h3>
+                <p style="color:#64748b; font-size:0.9rem; margin: -6px 0 18px 0;">Publicá tu recorrido con anticipación. Los dueños podrán reservar lugares/caniles y compartir gastos.</p>
+
                 <div class="grid-form">
                     <div class="input-group">
-                        <label>Origen (Ciudad / Barrio)</label>
+                        <label>Origen (Ciudad / Barrio) *</label>
                         <input type="text" id="ruta-origen" class="input-form" placeholder="Ej: Santa Teresita">
                     </div>
                     <div class="input-group">
-                        <label>Destino (Ciudad / Barrio)</label>
+                        <label>Destino (Ciudad / Barrio) *</label>
                         <input type="text" id="ruta-destino" class="input-form" placeholder="Ej: Mar Azul">
                     </div>
                     <div class="input-group">
-                        <label>Fecha de Salida</label>
+                        <label>Fecha de Salida *</label>
                         <input type="date" id="ruta-fecha" class="input-form">
                     </div>
                     <div class="input-group">
-                        <label>Hora Estimada</label>
+                        <label>Hora Estimada *</label>
                         <input type="time" id="ruta-hora" class="input-form">
                     </div>
                     <div class="input-group">
@@ -313,129 +504,106 @@
                         <input type="number" id="ruta-cupo" class="input-form" min="1" value="2">
                     </div>
                     <div class="input-group">
-                        <label>Precio por lugar ($)</label>
-                        <input type="number" id="ruta-precio" class="input-form" placeholder="Ej: 8000">
+                        <label>Precio por lugar ($) *</label>
+                        <input type="number" id="ruta-precio" class="input-form" min="0" placeholder="Ej: 8000 (o 0 si es gratis)">
                     </div>
                 </div>
 
-                <div style="background: #fdf2f8; border: 1px dashed #fbcfe8; padding: 15px; border-radius: 12px; margin-bottom: 15px;">
-                    <label style="display: flex; align-items: center; gap: 10px; font-weight: bold; color: #db2777; cursor: pointer;">
+                <div style="background: #fdf2f8; border: 1px dashed #f9a8d4; padding: 14px; border-radius: 12px; margin-bottom: 16px;">
+                    <label style="display: flex; align-items: center; gap: 10px; font-weight: bold; color: #be185d; cursor: pointer; font-size: 0.92rem;">
                         <input type="checkbox" id="ruta-solidaria" style="width: 18px; height: 18px;">
                         Marcar como Viaje Solidario (Llevo rescatados de Refugios Gratis)
                     </label>
-                    <p style="margin: 5px 0 0 30px; font-size: 0.8rem; color: #64748b;">Ganá la insignia "Héroe Bepy" para mejorar tu reputación en la plataforma.</p>
+                    <p style="margin: 5px 0 0 28px; font-size: 0.8rem; color: #64748b;">Sumá viajes solidarios para destacar tu perfil en la comunidad Bepy.</p>
                 </div>
 
                 <button id="btn-crear-ruta" class="btn-accion"><i class="fa-solid fa-paper-plane"></i> Publicar Ruta</button>
+                <p id="msj-ruta" class="feedback-msg"></p>
             </div>
-            
+
             <div class="card-modulo">
-                <h3><i class="fa-solid fa-list-ul"></i> Mis Rutas Publicadas</h3>
+                <h3><i class="fa-solid fa-list-ul" style="color: var(--bepyride);"></i> Mis Rutas Publicadas</h3>
                 <div id="lista-rutas">
                     <p style="text-align:center; color:#94a3b8;"><i class="fa-solid fa-circle-notch fa-spin"></i> Cargando rutas...</p>
                 </div>
             </div>
         </div>
 
-        <!-- MÓDULO 3: REPUTACIÓN Y RESEÑAS -->
+        <!-- MÓDULO 3: REPUTACIÓN Y ESTADÍSTICAS REALES -->
         <div id="tab-reputacion" class="tab-content">
             <div class="card-modulo">
-                <h3><i class="fa-solid fa-medal"></i> Mi Perfil Público</h3>
-                
+                <h3><i class="fa-solid fa-medal" style="color: var(--warning);"></i> Mi Perfil Público</h3>
+
                 <div class="stats-reputacion">
                     <div class="stat-box">
-                        <h2>4.9</h2>
-                        <div class="estrellas"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i></div>
-                        <p>Calificación Global</p>
+                        <h2 id="stat-calificacion">--</h2>
+                        <p>Calificación Real</p>
                     </div>
-                    <div class="stat-box" style="background: #f0fdf4; border-color: #86efac;">
-                        <h2 style="color: var(--success);"><i class="fa-solid fa-shield-cat"></i></h2>
-                        <p style="color: #047857;">Manejo Seguro Verificado</p>
+                    <div class="stat-box" style="background: #f3e8ff; border-color: #d8b4fe;">
+                        <h2 id="stat-rutas" style="color: var(--bepyride-dark);">0</h2>
+                        <p style="color: var(--bepyride-dark);">Rutas Activas</p>
+                    </div>
+                    <div class="stat-box" style="background: #fdf2f8; border-color: #fbcfe8;">
+                        <h2 id="stat-solidarios" style="color: #db2777;">0</h2>
+                        <p style="color: #be185d;">Viajes Solidarios</p>
                     </div>
                 </div>
 
-                <h4 style="margin: 0 0 15px 0; color: var(--dark); font-size: 1.1rem;">Comentarios Recientes</h4>
-                
-                <div class="resena-card">
-                    <div class="resena-header">
-                        <strong>Camila F.</strong>
-                        <div class="estrellas"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
-                    </div>
-                    <p class="resena-texto">"Excelente conductor. Viajamos de San Bernardo a Pinamar y manejó con muchísimo cuidado. Hizo una parada para que Milo baje al pasto. ¡Súper recomendable!"</p>
-                </div>
-
-                <div class="resena-card">
-                    <div class="resena-header">
-                        <strong>Refugio Mar Azul</strong>
-                        <div class="estrellas"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
-                    </div>
-                    <p class="resena-texto">"Nos ayudó a trasladar a dos cachorros rescatados hacia Santa Teresita sin cobrarnos un peso. ¡Un héroe total de la comunidad Bepy!"</p>
-                    <div class="badge-solidario"><i class="fa-solid fa-hand-holding-heart"></i> Viaje Solidario Confirmado</div>
+                <h4 style="margin: 0 0 14px 0; color: var(--dark); font-size: 1.05rem;">Comentarios de Pasajeros</h4>
+                <div id="lista-resenas">
+                    <p style="text-align:center; color:#94a3b8;">Cargando reseñas...</p>
                 </div>
             </div>
         </div>
 
     </div>
 
-    <!-- CEREBRO FIREBASE GLOBAL -->
+    <!-- CEREBRO FIREBASE UNIFICADO -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
         import { getAuth, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
-        import { getFirestore, collection, addDoc, query, where, doc, getDoc, onSnapshot, deleteDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+        import {
+            getFirestore,
+            collection,
+            addDoc,
+            query,
+            where,
+            doc,
+            getDoc,
+            updateDoc,
+            onSnapshot,
+            deleteDoc
+        } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
-        const firebaseConfig = { 
-            apiKey: "AIzaSyBoTDAAebxyRcg0-qneHllYHC7IE-wI68Y", 
-            authDomain: "bepy-salud-mascota.firebaseapp.com", 
-            projectId: "bepy-salud-mascota" 
+        const firebaseConfig = {
+            apiKey: "AIzaSyBoTDAAebxyRcg0-qneHllYHC7IE-wI68Y",
+            authDomain: "bepy-salud-mascota.firebaseapp.com",
+            projectId: "bepy-salud-mascota"
         };
         const app = initializeApp(firebaseConfig);
         const auth = getAuth(app);
         const db = getFirestore(app, "bepy-data");
 
         let usuarioActual = null;
-        let datosUsuario = null;
         let isOnline = false;
 
-        onAuthStateChanged(auth, async (user) => {
-            if (!user) {
-                window.location.href = "index.html"; 
-            } else { 
-                usuarioActual = user; 
-                await cargarPerfilChofer(user.uid);
-                iniciarEscuchaRutas(user.uid);
-            }
-        });
-
-        document.getElementById('btn-salir').addEventListener('click', () => signOut(auth));
-
-        async function cargarPerfilChofer(uid) {
-            try {
-                const docRef = doc(db, "usuarios", uid);
-                const docSnap = await getDoc(docRef);
-
-                if (docSnap.exists()) {
-                    datosUsuario = docSnap.data();
-                    document.getElementById('nombre-chofer').innerText = datosUsuario.nombre || datosUsuario.email.split('@')[0];
-                }
-            } catch (error) {
-                console.error("Error obteniendo datos del chofer:", error);
-            }
+        function esc(texto) {
+            return String(texto ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
         }
 
-        window.switchTab = function(tab) {
-            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
-            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
-            
-            const btns = document.querySelectorAll('.tab-btn');
-            if(tab === 'radar') btns[0].classList.add('active');
-            else if(tab === 'rutas') btns[1].classList.add('active');
-            else if(tab === 'reputacion') btns[2].classList.add('active');
+        function mostrarFeedback(id, texto, esError = false) {
+            const el = document.getElementById(id);
+            el.style.color = esError ? 'var(--danger)' : 'var(--success)';
+            el.innerText = texto;
+            setTimeout(() => { if (el.innerText === texto) el.innerText = ''; }, 3500);
+        }
 
-            document.getElementById('tab-' + tab).classList.add('active');
-        };
-
-        window.toggleEstado = function() {
-            isOnline = !isOnline;
+        function pintarEstadoOnline(activo) {
+            isOnline = activo;
             const btn = document.getElementById('btn-estado');
             const txt = document.getElementById('txt-estado');
             const radarTxt = document.getElementById('radar-mensaje');
@@ -444,126 +612,245 @@
             if (isOnline) {
                 btn.classList.add('online');
                 txt.innerText = "En Línea";
-                radarTxt.innerText = "Buscando pasajeros cerca de tu ubicación...";
+                radarTxt.innerText = "En línea y visible en BepyRide. Esperando solicitudes en tu zona...";
                 radarTxt.style.color = "var(--success)";
                 waves.forEach(w => w.style.display = 'block');
             } else {
                 btn.classList.remove('online');
                 txt.innerText = "Fuera de línea";
-                radarTxt.innerText = "Desconectado. No recibirás viajes.";
-                radarTxt.style.color = "white";
+                radarTxt.innerText = 'Desconectado. Tocá "Fuera de línea" arriba para activarte.';
+                radarTxt.style.color = "#cbd5e1";
                 waves.forEach(w => w.style.display = 'none');
             }
-        };
+        }
 
-        document.querySelectorAll('.radar-wave').forEach(w => w.style.display = 'none');
+        // ==========================================
+        // GUARDIA DE SEGURIDAD (CHOFER / ADMIN)
+        // ==========================================
+        onAuthStateChanged(auth, async (user) => {
+            if (!user) {
+                window.location.href = "index.html";
+                return;
+            }
 
-        function iniciarEscuchaRutas(uid) {
-            const qRutas = query(collection(db, "rutas_choferes"), where("chofer_uid", "==", uid));
-            
-            onSnapshot(qRutas, (snapshot) => {
-                const lista = document.getElementById('lista-rutas');
-                lista.innerHTML = "";
-                
-                if(snapshot.empty) {
-                    lista.innerHTML = `<p style="text-align:center; color:#94a3b8;">No tenés viajes programados.</p>`;
+            try {
+                const snap = await getDoc(doc(db, "usuarios", user.uid));
+                const data = snap.exists() ? snap.data() : {};
+                const rol = (data.rol || 'usuario').toString().toLowerCase().trim();
+
+                if (!['chofer', 'admin', 'ceo'].includes(rol)) {
+                    document.getElementById('texto-verificacion').innerText = "Acceso exclusivo para conductores BepyRide. Redirigiendo...";
+                    setTimeout(() => { window.location.href = "panel-usuario.html"; }, 1200);
                     return;
                 }
 
-                snapshot.forEach(doc => {
-                    const r = doc.data();
-                    const id = doc.id;
-                    const esSolidario = r.solidario ? `<span style="color:#db2777; font-size:0.8rem; font-weight:bold;"><i class="fa-solid fa-heart"></i> Solidario</span>` : '';
+                usuarioActual = user;
+                document.getElementById('nombre-chofer').innerText = data.nombre || user.email.split('@')[0];
+
+                if (rol === 'admin' || rol === 'ceo') {
+                    document.getElementById('btn-ceo-atajo').style.display = 'inline-block';
+                }
+
+                pintarEstadoOnline(data.chofer_online === true);
+
+                document.getElementById('pantalla-verificacion').style.display = 'none';
+                document.getElementById('panel-contenedor').style.display = 'block';
+
+                iniciarEscuchaRutas(user.uid);
+                iniciarEscuchaResenas(user.uid);
+            } catch (err) {
+                console.error("Error validando chofer:", err);
+                window.location.href = "index.html";
+            }
+        });
+
+        document.getElementById('btn-salir').addEventListener('click', async () => {
+            try {
+                if (usuarioActual && isOnline) {
+                    await updateDoc(doc(db, "usuarios", usuarioActual.uid), { chofer_online: false });
+                }
+            } catch (e) { console.warn(e); }
+            await signOut(auth);
+            window.location.href = "index.html";
+        });
+
+        // ==========================================
+        // UI: TABS Y ESTADO ONLINE PERSISTENTE
+        // ==========================================
+        window.switchTab = function(tab, btnEl) {
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+            if (btnEl) btnEl.classList.add('active');
+            document.getElementById('tab-' + tab).classList.add('active');
+        };
+
+        window.toggleEstado = async function() {
+            if (!usuarioActual) return;
+            const nuevoEstado = !isOnline;
+            pintarEstadoOnline(nuevoEstado);
+
+            try {
+                await updateDoc(doc(db, "usuarios", usuarioActual.uid), {
+                    chofer_online: nuevoEstado,
+                    ultima_actualizacion_estado: new Date().toISOString()
+                });
+            } catch (err) {
+                console.error("No se pudo guardar estado online:", err);
+                pintarEstadoOnline(!nuevoEstado);
+                alert("No pudimos actualizar tu estado de conexión. Revisá internet.");
+            }
+        };
+
+        // ==========================================
+        // RUTAS PROGRAMADAS (EN TIEMPO REAL)
+        // ==========================================
+        function iniciarEscuchaRutas(uid) {
+            const qRutas = query(collection(db, "rutas_choferes"), where("chofer_uid", "==", uid));
+
+            onSnapshot(qRutas, (snapshot) => {
+                const lista = document.getElementById('lista-rutas');
+                lista.innerHTML = "";
+
+                const rutas = [];
+                snapshot.forEach(d => rutas.push({ id: d.id, ...d.data() }));
+                rutas.sort((a, b) => (a.fecha || '').localeCompare(b.fecha || ''));
+
+                document.getElementById('stat-rutas').innerText = rutas.length;
+                document.getElementById('stat-solidarios').innerText = rutas.filter(r => r.solidario === true).length;
+
+                if (rutas.length === 0) {
+                    lista.innerHTML = `<p style="text-align:center; color:#94a3b8;">No tenés viajes programados todavía.</p>`;
+                    return;
+                }
+
+                rutas.forEach(r => {
+                    const fechaFmt = r.fecha ? new Date(r.fecha + 'T12:00:00').toLocaleDateString('es-AR') : '-';
+                    const precioTxt = Number(r.precio || 0) === 0 ? 'Sin cargo' : `$${esc(r.precio)} por lugar`;
+                    const badgeSolidario = r.solidario
+                        ? `<div class="badge-solidario"><i class="fa-solid fa-hand-holding-heart"></i> Viaje Solidario</div>`
+                        : '';
 
                     lista.innerHTML += `
                         <div class="item-ruta">
                             <div class="item-info">
-                                <h4>${r.origen} <i class="fa-solid fa-arrow-right" style="font-size:0.8rem; color:#94a3b8; margin:0 5px;"></i> ${r.destino}</h4>
-                                <p><i class="fa-regular fa-calendar"></i> ${r.fecha} a las ${r.hora}hs</p>
-                                <p><i class="fa-solid fa-money-bill"></i> Precio: $${r.precio} por lugar</p>
-                                ${esSolidario}
+                                <h4>${esc(r.origen)} <i class="fa-solid fa-arrow-right" style="font-size:0.8rem; color:#94a3b8; margin:0 5px;"></i> ${esc(r.destino)}</h4>
+                                <p><i class="fa-regular fa-calendar"></i> ${esc(fechaFmt)} a las ${esc(r.hora || '--')}hs</p>
+                                <p><i class="fa-solid fa-money-bill-wave"></i> ${precioTxt}</p>
+                                ${badgeSolidario}
                             </div>
                             <div class="item-stats">
-                                <span class="badge-cupo">${r.cupo_disponible} Lugares Libres</span><br>
-                                <button onclick="window.borrarRuta('${id}')" style="background:transparent; border:none; color:var(--danger); cursor:pointer; font-size:0.8rem; margin-top:5px; text-decoration:underline;">Cancelar Ruta</button>
+                                <span class="badge-cupo">${esc(r.cupo_disponible ?? r.cupo_total ?? 1)} Lugares Libres</span><br>
+                                <button class="btn-mini-danger" onclick="window.borrarRuta('${esc(r.id)}')">
+                                    <i class="fa-solid fa-trash-can"></i> Cancelar
+                                </button>
                             </div>
-                        </div>
-                    `;
+                        </div>`;
                 });
-            }, (error) => {
-                console.error("Error al escuchar rutas:", error);
-            });
+            }, (error) => console.error("Error escuchando rutas:", error));
         }
 
+        // ==========================================
+        // RESEÑAS REALES DEL CONDUCTOR
+        // ==========================================
+        function iniciarEscuchaResenas(uid) {
+            const qRes = query(collection(db, "resenas_choferes"), where("chofer_uid", "==", uid));
+            onSnapshot(qRes, (snapshot) => {
+                const lista = document.getElementById('lista-resenas');
+                const statCal = document.getElementById('stat-calificacion');
+
+                if (snapshot.empty) {
+                    statCal.innerText = "Nuevo";
+                    lista.innerHTML = `<p style="text-align:center; color:#94a3b8; padding:12px 0;">Todavía no recibiste reseñas. Cuando completes tus primeros viajes, aparecerán acá.</p>`;
+                    return;
+                }
+
+                const resenas = [];
+                let suma = 0;
+                snapshot.forEach(d => {
+                    const data = d.data();
+                    suma += Number(data.puntaje || 5);
+                    resenas.push(data);
+                });
+
+                statCal.innerText = (suma / resenas.length).toFixed(1) + " ★";
+                lista.innerHTML = "";
+
+                resenas.forEach(res => {
+                    const puntos = Math.min(5, Math.max(1, Math.round(Number(res.puntaje || 5))));
+                    const estrellas = '<i class="fa-solid fa-star"></i>'.repeat(puntos);
+                    lista.innerHTML += `
+                        <div class="resena-card">
+                            <div class="resena-header">
+                                <strong>${esc(res.autor || 'Pasajero Bepy')}</strong>
+                                <div class="estrellas">${estrellas}</div>
+                            </div>
+                            <p class="resena-texto">"${esc(res.comentario || 'Excelente viaje.')}"</p>
+                        </div>`;
+                });
+            }, (err) => console.error("Error reseñas:", err));
+        }
+
+        // ==========================================
+        // PUBLICAR Y CANCELAR RUTAS
+        // ==========================================
         document.getElementById('btn-crear-ruta').addEventListener('click', async () => {
             const btn = document.getElementById('btn-crear-ruta');
             const origen = document.getElementById('ruta-origen').value.trim();
             const destino = document.getElementById('ruta-destino').value.trim();
             const fecha = document.getElementById('ruta-fecha').value;
             const hora = document.getElementById('ruta-hora').value;
-            const cupo = parseInt(document.getElementById('ruta-cupo').value);
-            const precio = parseInt(document.getElementById('ruta-precio').value);
+            const cupo = Math.max(1, parseInt(document.getElementById('ruta-cupo').value, 10) || 1);
+            const precioRaw = document.getElementById('ruta-precio').value.trim();
             const solidario = document.getElementById('ruta-solidaria').checked;
+            const precio = precioRaw === '' ? (solidario ? 0 : NaN) : parseInt(precioRaw, 10);
 
-            if(!origen || !destino || !fecha || !hora || !precio) {
-                alert("Por favor completá Origen, Destino, Fecha, Hora y Precio.");
+            if (!origen || !destino || !fecha || !hora || isNaN(precio) || precio < 0) {
+                mostrarFeedback('msj-ruta', 'Completá Origen, Destino, Fecha, Hora y Precio (0 si es gratuito).', true);
                 return;
             }
 
-            btn.disabled = true; 
+            btn.disabled = true;
             btn.innerHTML = "<i class='fa-solid fa-spinner fa-spin'></i> Publicando...";
 
             try {
                 await addDoc(collection(db, "rutas_choferes"), {
                     chofer_uid: usuarioActual.uid,
                     chofer_nombre: document.getElementById('nombre-chofer').innerText,
-                    origen: origen,
-                    destino: destino,
-                    fecha: fecha,
-                    hora: hora,
+                    origen,
+                    destino,
+                    fecha,
+                    hora,
                     cupo_total: cupo,
                     cupo_disponible: cupo,
-                    precio: precio,
-                    solidario: solidario,
+                    precio,
+                    solidario,
                     estado: 'activa',
-                    fecha_creacion: new Date()
+                    fecha_creacion: new Date().toISOString()
                 });
-                
+
                 document.getElementById('ruta-origen').value = "";
                 document.getElementById('ruta-destino').value = "";
                 document.getElementById('ruta-precio').value = "";
                 document.getElementById('ruta-solidaria').checked = false;
-                
-            } catch(error) {
+                mostrarFeedback('msj-ruta', '¡Ruta publicada con éxito!');
+            } catch (error) {
                 console.error("Error al crear ruta:", error);
-                alert("Hubo un error al publicar la ruta.");
+                mostrarFeedback('msj-ruta', 'Hubo un error al publicar la ruta.', true);
             } finally {
-                btn.disabled = false; 
+                btn.disabled = false;
                 btn.innerHTML = `<i class="fa-solid fa-paper-plane"></i> Publicar Ruta`;
             }
         });
 
         window.borrarRuta = async function(id) {
-            if(confirm("¿Estás seguro que querés cancelar esta ruta programada?")) {
-                try {
-                    await deleteDoc(doc(db, "rutas_choferes", id));
-                } catch(error) {
-                    console.error("Error al borrar ruta:", error);
-                    alert("Error al intentar eliminar.");
-                }
+            if (!confirm("¿Seguro que querés cancelar esta ruta programada?")) return;
+            try {
+                await deleteDoc(doc(db, "rutas_choferes", id));
+            } catch (error) {
+                console.error("Error al borrar ruta:", error);
+                alert("Error al intentar cancelar la ruta.");
             }
         };
-    </script>
-
-    <!-- SCRIPT DE PWA / MODO OFFLINE -->
-    <script>
-        if ('serviceWorker' in navigator) {
-            window.addEventListener('load', () => {
-                navigator.serviceWorker.register('sw.js')
-                    .then(reg => console.log('Motor PWA Chofer Activado', reg.scope))
-                    .catch(err => console.error('Error PWA', err));
-            });
-        }
     </script>
 </body>
 </html>

@@ -4,190 +4,240 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Bepy | Panel de Prestador</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
-    <!-- PWA: MODO OFFLINE E INSTALACIÓN -->
-    <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#0ea5e9">
-    <link rel="apple-touch-icon" href="icono-192.png">
-    
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
     <style>
-        :root { 
-            --primary: #0ea5e9; 
-            --primary-dark: #0284c7; 
-            --dark: #0f172a; 
-            --panel: #1e293b; 
-            --text: #f8fafc; 
+        :root {
+            --primary: #0ea5e9;
+            --primary-dark: #0284c7;
+            --dark: #0f172a;
             --bg-light: #f1f5f9;
-            --success: #10b981; 
-            --warning: #f59e0b; 
-            --danger: #ef4444; 
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
             --gold: #f59e0b;
+            --border: #e2e8f0;
         }
-        
-        body { 
-            font-family: 'Segoe UI', system-ui, sans-serif; 
-            background: var(--bg-light); 
-            color: var(--dark); 
-            margin: 0; 
-            padding: 0; 
-            display: flex; 
-            flex-direction: column; 
-            align-items: center; 
+
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: var(--bg-light);
+            color: var(--dark);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
         }
-        
-        .panel-contenedor { 
-            width: 100%; 
-            max-width: 900px; 
-            padding: 20px; 
-            box-sizing: border-box; 
+
+        /* PANTALLA DE VERIFICACIÓN DE SEGURIDAD */
+        #pantalla-verificacion {
+            position: fixed;
+            inset: 0;
+            background: var(--dark);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            text-align: center;
+            padding: 20px;
         }
-        
+
+        .panel-contenedor {
+            display: none;
+            width: 100%;
+            max-width: 920px;
+            padding: 20px;
+        }
+
         /* CABECERA */
-        .cabecera { 
-            background: white; 
-            padding: 20px 25px; 
-            border-radius: 16px; 
-            display: flex; 
-            justify-content: space-between; 
-            align-items: center; 
-            box-shadow: 0 4px 15px rgba(0,0,0,0.05); 
-            margin-bottom: 25px; 
+        .cabecera {
+            background: white;
+            padding: 20px 24px;
+            border-radius: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            margin-bottom: 22px;
             border-left: 5px solid var(--gold);
         }
-        
-        .cabecera-info h2 { 
-            margin: 0; 
-            color: var(--dark); 
-            font-size: 1.6rem; 
-            display: flex; 
-            align-items: center; 
-            gap: 10px; 
+
+        .cabecera-info h2 {
+            margin: 0;
+            color: var(--dark);
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
         }
-        
-        .cabecera-info p { 
-            margin: 5px 0 0 0; 
-            color: #64748b; 
-            font-size: 0.95rem; 
-            display: flex; 
-            align-items: center; 
-            gap: 5px;
+
+        .cabecera-info p {
+            margin: 6px 0 0 0;
+            color: #64748b;
+            font-size: 0.92rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
         }
 
         .badge-tipo {
             background: #fef3c7;
-            color: var(--gold);
+            color: #b45309;
             padding: 4px 10px;
             border-radius: 12px;
-            font-size: 0.75rem;
+            font-size: 0.74rem;
             font-weight: bold;
             text-transform: uppercase;
         }
-        
-        .btn-salir { 
-            background: transparent; 
-            color: var(--danger); 
-            border: 1px solid var(--danger); 
-            padding: 8px 15px; 
-            border-radius: 10px; 
-            cursor: pointer; 
-            font-weight: bold; 
-            transition: 0.2s; 
-        }
-        
-        .btn-salir:hover { 
-            background: var(--danger); 
-            color: white; 
+
+        .cabecera-acciones {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
         }
 
+        .btn-ceo-atajo {
+            display: none;
+            background: var(--dark);
+            color: #fbbf24;
+            border: 1px solid #fbbf24;
+            padding: 8px 13px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 0.85rem;
+        }
+
+        .btn-config {
+            background: #f1f5f9;
+            color: var(--dark);
+            border: 1px solid #cbd5e1;
+            padding: 8px 13px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 0.85rem;
+            transition: 0.2s;
+        }
+        .btn-config:hover { background: #e2e8f0; }
+
+        .btn-salir {
+            background: transparent;
+            color: var(--danger);
+            border: 1px solid var(--danger);
+            padding: 8px 14px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 0.85rem;
+            transition: 0.2s;
+        }
+        .btn-salir:hover { background: var(--danger); color: white; }
+
         /* TABS DE NAVEGACIÓN */
-        .tabs { 
-            display: flex; 
-            background: white; 
-            border-radius: 16px; 
-            padding: 8px; 
-            margin-bottom: 25px; 
+        .tabs {
+            display: flex;
+            gap: 6px;
+            background: white;
+            border-radius: 16px;
+            padding: 8px;
+            margin-bottom: 22px;
             box-shadow: 0 4px 10px rgba(0,0,0,0.03);
             overflow-x: auto;
         }
-        
-        .tab-btn { 
-            flex: 1; 
-            padding: 15px 20px; 
-            text-align: center; 
-            border-radius: 12px; 
-            cursor: pointer; 
-            font-weight: bold; 
-            color: #64748b; 
-            transition: 0.3s; 
+
+        .tab-btn {
+            flex: 1;
+            padding: 13px 18px;
+            text-align: center;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: bold;
+            color: #64748b;
+            transition: 0.25s;
             white-space: nowrap;
+            border: none;
+            background: transparent;
+            font-family: inherit;
+            font-size: 0.95rem;
         }
-        
-        .tab-btn.active { 
-            background: var(--bg-light); 
-            color: var(--primary); 
-            box-shadow: inset 0 2px 4px rgba(0,0,0,0.05); 
+
+        .tab-btn.active {
+            background: var(--bg-light);
+            color: var(--primary-dark);
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.05);
         }
-        
-        .tab-content { 
-            display: none; 
-            animation: fadeIn 0.4s ease; 
-        }
-        
-        .tab-content.active { 
-            display: block; 
-        }
-        
-        @keyframes fadeIn { 
-            from { opacity: 0; transform: translateY(10px); } 
-            to { opacity: 1; transform: translateY(0); } 
-        }
+
+        .tab-content { display: none; animation: fadeIn 0.35s ease; }
+        .tab-content.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 
         /* FORMULARIOS Y TARJETAS */
         .card-modulo {
             background: white;
             border-radius: 20px;
-            padding: 25px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            padding: 24px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.04);
+            border: 1px solid var(--border);
             margin-bottom: 20px;
         }
 
         .card-modulo h3 {
-            margin: 0 0 20px 0;
+            margin: 0 0 18px 0;
             color: var(--dark);
             border-bottom: 2px solid var(--bg-light);
             padding-bottom: 10px;
             display: flex;
             align-items: center;
             gap: 10px;
+            font-size: 1.15rem;
         }
 
         .grid-form {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 15px;
-        }
-        
-        @media (max-width: 600px) {
-            .grid-form { grid-template-columns: 1fr; }
+            gap: 14px;
         }
 
-        .input-group { margin-bottom: 15px; }
-        .input-group label { display: block; margin-bottom: 6px; font-size: 0.85rem; font-weight: bold; color: #475569; }
-        .input-form { width: 100%; padding: 12px; border: 2px solid #e2e8f0; border-radius: 10px; font-size: 1rem; box-sizing: border-box; outline: none; transition: 0.2s; }
+        .input-group { margin-bottom: 14px; }
+        .input-group label { display: block; margin-bottom: 6px; font-size: 0.84rem; font-weight: bold; color: #475569; }
+        .input-form {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            font-size: 0.96rem;
+            outline: none;
+            font-family: inherit;
+            background: white;
+            transition: 0.2s;
+        }
         .input-form:focus { border-color: var(--primary); }
 
-        .btn-accion { 
-            width: 100%; 
-            background: var(--primary); 
-            color: white; 
-            border: none; 
-            padding: 14px; 
-            border-radius: 12px; 
-            font-size: 1rem; 
-            font-weight: bold; 
-            cursor: pointer; 
-            transition: 0.3s; 
+        .btn-accion {
+            width: 100%;
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.25s;
             display: flex;
             justify-content: center;
             align-items: center;
@@ -199,83 +249,161 @@
         .btn-accion.rosa { background: #db2777; }
         .btn-accion.rosa:hover { background: #be185d; }
 
-        /* LISTADOS DE TURNOS Y PUBLICACIONES */
+        .feedback-msg {
+            margin: 12px 0 0 0;
+            font-weight: bold;
+            font-size: 0.9rem;
+            text-align: center;
+        }
+
+        /* LISTADOS */
         .item-listado {
             background: #f8fafc;
-            border: 1px solid #e2e8f0;
+            border: 1px solid var(--border);
             border-radius: 12px;
             padding: 15px;
             margin-bottom: 10px;
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
         }
 
-        .item-info h4 { margin: 0 0 5px 0; color: var(--dark); font-size: 1.1rem; }
-        .item-info p { margin: 0; color: #64748b; font-size: 0.85rem; }
-        
-        .item-stats {
-            text-align: right;
-        }
+        .item-info { flex: 1; min-width: 220px; }
+        .item-info h4 { margin: 0 0 5px 0; color: var(--dark); font-size: 1.05rem; }
+        .item-info p { margin: 2px 0; color: #64748b; font-size: 0.86rem; line-height: 1.4; }
+
+        .item-stats { text-align: right; }
+
         .cupo-badge {
             background: #e0f2fe;
             color: var(--primary-dark);
             padding: 5px 10px;
             border-radius: 8px;
-            font-size: 0.8rem;
+            font-size: 0.78rem;
             font-weight: bold;
             display: inline-block;
-            margin-bottom: 5px;
+            margin-bottom: 6px;
         }
-        .cupo-lleno {
+        .cupo-lleno { background: #fee2e2; color: var(--danger); }
+
+        .btn-mini-danger {
             background: #fee2e2;
             color: var(--danger);
+            border: none;
+            padding: 7px 11px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.82rem;
+            font-weight: bold;
+        }
+        .btn-mini-outline {
+            background: white;
+            color: var(--dark);
+            border: 1px solid #cbd5e1;
+            padding: 7px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.82rem;
+            font-weight: bold;
+        }
+
+        /* MODAL PERFIL COMERCIO */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.7);
+            backdrop-filter: blur(4px);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            padding: 20px;
+        }
+        .modal-content {
+            background: white;
+            padding: 26px;
+            border-radius: 20px;
+            width: 100%;
+            max-width: 450px;
+            position: relative;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+        .btn-cerrar-modal {
+            position: absolute;
+            top: 14px;
+            right: 16px;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #94a3b8;
+        }
+
+        @media (max-width: 640px) {
+            .panel-contenedor { padding: 12px; }
+            .grid-form { grid-template-columns: 1fr; }
+            .item-stats { text-align: left; width: 100%; }
         }
     </style>
 </head>
 <body>
 
-    <div class="panel-contenedor">
-        
+    <!-- PANTALLA DE VERIFICACIÓN -->
+    <div id="pantalla-verificacion">
+        <i class="fa-solid fa-store fa-beat" style="font-size: 3.4rem; color: var(--gold); margin-bottom: 16px;"></i>
+        <h2 style="margin: 0 0 8px 0;">Verificando acceso de comercio...</h2>
+        <p id="texto-verificacion" style="color: #94a3b8; margin: 0;">Conectando con bepy-data</p>
+    </div>
+
+    <div class="panel-contenedor" id="panel-contenedor">
+
         <!-- CABECERA -->
         <div class="cabecera">
             <div class="cabecera-info">
-                <h2><i class="fa-solid fa-store" style="color: var(--gold);"></i> <span id="nombre-comercio">Cargando...</span></h2>
-                <p><i class="fa-solid fa-map-pin"></i> <span id="localidad-comercio">--</span> <span id="tipo-comercio" class="badge-tipo">--</span></p>
+                <h2><i class="fa-solid fa-store" style="color: var(--gold);"></i> <span id="nombre-comercio">Mi Comercio</span></h2>
+                <p>
+                    <i class="fa-solid fa-location-dot" style="color: var(--primary);"></i>
+                    <span id="localidad-comercio">Costa Atlántica</span>
+                    <span id="tipo-comercio" class="badge-tipo">Prestador</span>
+                </p>
             </div>
-            <button id="btn-salir" class="btn-salir">Cerrar Sesión</button>
+            <div class="cabecera-acciones">
+                <a href="panel-admin.html" id="btn-ceo-atajo" class="btn-ceo-atajo"><i class="fa-solid fa-chess-king"></i> Panel CEO</a>
+                <button id="btn-editar-perfil" class="btn-config"><i class="fa-solid fa-gear"></i> Mi Comercio</button>
+                <button id="btn-salir" class="btn-salir">Salir</button>
+            </div>
         </div>
 
         <!-- TABS DE NAVEGACIÓN -->
         <div class="tabs">
-            <div class="tab-btn active" onclick="switchTab('turnos')"><i class="fa-solid fa-calendar-check"></i> Agenda y Turnos</div>
-            <div class="tab-btn" onclick="switchTab('promos')"><i class="fa-solid fa-tags"></i> Promociones</div>
-            <div class="tab-btn" id="tab-adopciones-btn" onclick="switchTab('adopciones')" style="display: none;"><i class="fa-solid fa-heart"></i> Adopciones</div>
+            <button class="tab-btn active" onclick="switchTab('turnos', this)"><i class="fa-solid fa-calendar-check"></i> Agenda y Turnos</button>
+            <button class="tab-btn" onclick="switchTab('promos', this)"><i class="fa-solid fa-tags"></i> Promociones</button>
+            <button class="tab-btn" id="tab-adopciones-btn" onclick="switchTab('adopciones', this)" style="display: none;"><i class="fa-solid fa-heart"></i> Adopciones</button>
         </div>
 
-        <!-- =========================================
-             MÓDULO 1: AGENDA Y TURNOS (PASEADORES / PELUQUERÍA)
-             ========================================= -->
+        <!-- MÓDULO 1: AGENDA Y TURNOS -->
         <div id="tab-turnos" class="tab-content active">
             <div class="card-modulo">
-                <h3><i class="fa-solid fa-clock"></i> Publicar Disponibilidad</h3>
-                <p style="color:#64748b; font-size:0.9rem; margin-bottom: 20px;">Definí tus horarios, precios y el link de pago para que los dueños reserven automáticamente.</p>
-                
+                <h3><i class="fa-solid fa-clock" style="color: var(--success);"></i> Publicar Disponibilidad</h3>
+                <p style="color:#64748b; font-size:0.9rem; margin: -6px 0 18px 0;">Definí tus horarios, cupos y precio para que los dueños reserven en tu comercio o servicio.</p>
+
                 <div class="grid-form">
                     <div class="input-group">
-                        <label>Servicio Ofrecido</label>
+                        <label>Servicio Ofrecido *</label>
                         <input type="text" id="turno-servicio" class="input-form" placeholder="Ej: Paseo Grupal, Baño y Corte...">
                     </div>
                     <div class="input-group">
-                        <label>Fecha del Servicio</label>
+                        <label>Fecha del Servicio *</label>
                         <input type="date" id="turno-fecha" class="input-form">
                     </div>
                     <div class="input-group">
-                        <label>Hora de Inicio</label>
+                        <label>Hora de Inicio *</label>
                         <input type="time" id="turno-hora" class="input-form">
                     </div>
                     <div class="input-group">
-                        <label>Cupo Máximo (Cantidad de mascotas)</label>
+                        <label>Cupo Máximo (Mascotas)</label>
                         <input type="number" id="turno-cupo" class="input-form" min="1" value="1">
                     </div>
                     <div class="input-group">
@@ -287,66 +415,63 @@
                         </select>
                     </div>
                     <div class="input-group">
-                        <label>Precio Final ($)</label>
-                        <input type="number" id="turno-precio" class="input-form" placeholder="Ej: 5000">
+                        <label>Precio Final ($) *</label>
+                        <input type="number" id="turno-precio" class="input-form" min="0" placeholder="Ej: 15000">
                     </div>
                 </div>
-                
+
                 <div class="input-group">
-                    <label>Link de Pago (MercadoPago / Transferencia)</label>
-                    <input type="url" id="turno-link" class="input-form" placeholder="https://link.mercadopago.com.ar/...">
+                    <label>Link de Pago (Mercado Pago / Alias - Opcional)</label>
+                    <input type="text" id="turno-link" class="input-form" placeholder="https://link.mercadopago.com.ar/... o tu Alias">
                 </div>
 
                 <button id="btn-crear-turno" class="btn-accion verde"><i class="fa-solid fa-plus"></i> Publicar Turno en la Red</button>
+                <p id="msj-turno" class="feedback-msg"></p>
             </div>
 
-            <!-- Listado de Turnos Activos -->
             <div class="card-modulo">
-                <h3><i class="fa-solid fa-list-check"></i> Mis Turnos Activos</h3>
+                <h3><i class="fa-solid fa-list-check" style="color: var(--primary);"></i> Mis Turnos Activos</h3>
                 <div id="lista-turnos">
                     <p style="text-align:center; color:#94a3b8;"><i class="fa-solid fa-circle-notch fa-spin"></i> Cargando agenda...</p>
                 </div>
             </div>
         </div>
 
-        <!-- =========================================
-             MÓDULO 2: PROMOCIONES ZONALES
-             ========================================= -->
+        <!-- MÓDULO 2: PROMOCIONES ZONALES -->
         <div id="tab-promos" class="tab-content">
             <div class="card-modulo">
-                <h3><i class="fa-solid fa-bullhorn"></i> Crear Promoción Bepy</h3>
-                <p style="color:#64748b; font-size:0.9rem; margin-bottom: 20px;">Llegá a los dueños de mascotas de tu zona ofreciendo descuentos exclusivos.</p>
-                
+                <h3><i class="fa-solid fa-bullhorn" style="color: var(--primary);"></i> Crear Promoción Bepy</h3>
+                <p style="color:#64748b; font-size:0.9rem; margin: -6px 0 18px 0;">Llegá a los dueños de mascotas de tu zona ofreciendo descuentos exclusivos.</p>
+
                 <div class="input-group">
-                    <label>Título de la Promo</label>
-                    <input type="text" id="promo-titulo" class="input-form" placeholder="Ej: 15% OFF en Alimento Premium">
+                    <label>Título de la Promo *</label>
+                    <input type="text" id="promo-titulo" class="input-form" placeholder="Ej: 15% OFF en Alimento Balanceado">
                 </div>
                 <div class="input-group">
-                    <label>Descripción y Condiciones</label>
-                    <textarea id="promo-desc" class="input-form" rows="3" placeholder="Válido mostrando la credencial Bepy los días Jueves..."></textarea>
+                    <label>Descripción y Condiciones *</label>
+                    <textarea id="promo-desc" class="input-form" rows="3" placeholder="Válido mostrando tu credencial Bepy de lunes a jueves..."></textarea>
                 </div>
 
-                <button id="btn-crear-promo" class="btn-accion"><i class="fa-solid fa-paper-plane"></i> Publicar en el Radar</button>
+                <button id="btn-crear-promo" class="btn-accion"><i class="fa-solid fa-paper-plane"></i> Publicar Promoción</button>
+                <p id="msj-promo" class="feedback-msg"></p>
             </div>
-            
+
             <div class="card-modulo">
-                <h3><i class="fa-solid fa-tags"></i> Promociones Activas</h3>
+                <h3><i class="fa-solid fa-tags" style="color: var(--primary);"></i> Promociones Activas</h3>
                 <div id="lista-promos"></div>
             </div>
         </div>
 
-        <!-- =========================================
-             MÓDULO 3: RED DE ADOPCIÓN (SOLO REFUGIOS)
-             ========================================= -->
+        <!-- MÓDULO 3: RED DE ADOPCIÓN (REFUGIOS / ADMIN) -->
         <div id="tab-adopciones" class="tab-content">
             <div class="card-modulo">
-                <h3 style="color:#db2777;"><i class="fa-solid fa-house-chimney-crack"></i> Publicar Mascota en Adopción</h3>
-                <p style="color:#64748b; font-size:0.9rem; margin-bottom: 20px;">Buscale un hogar a los rescatados conectando con dueños responsables.</p>
-                
+                <h3 style="color:#db2777;"><i class="fa-solid fa-heart"></i> Publicar Mascota en Adopción</h3>
+                <p style="color:#64748b; font-size:0.9rem; margin: -6px 0 18px 0;">Buscale un hogar a los rescatados conectando con dueños responsables de la red.</p>
+
                 <div class="grid-form">
                     <div class="input-group">
-                        <label>Nombre del Animal</label>
-                        <input type="text" id="adopcion-nombre" class="input-form" placeholder="Ej: Firulais">
+                        <label>Nombre del Animal *</label>
+                        <input type="text" id="adopcion-nombre" class="input-form" placeholder="Ej: Luna">
                     </div>
                     <div class="input-group">
                         <label>Especie</label>
@@ -358,273 +483,430 @@
                 </div>
                 <div class="input-group">
                     <label>Breve Historia / Descripción</label>
-                    <textarea id="adopcion-desc" class="input-form" rows="2" placeholder="Fue rescatado en la ruta. Es muy cariñoso y se lleva bien con chicos."></textarea>
+                    <textarea id="adopcion-desc" class="input-form" rows="2" placeholder="Muy cariñosa, desparasitada y acostumbrada a chicos."></textarea>
                 </div>
 
                 <button id="btn-crear-adopcion" class="btn-accion rosa"><i class="fa-solid fa-heart"></i> Subir a la Red de Adopción</button>
+                <p id="msj-adopcion" class="feedback-msg"></p>
             </div>
-            
+
             <div class="card-modulo">
-                <h3><i class="fa-solid fa-paw"></i> Mis Animales en Búsqueda</h3>
+                <h3><i class="fa-solid fa-paw" style="color: #db2777;"></i> Mis Animales en Búsqueda</h3>
                 <div id="lista-adopciones"></div>
             </div>
         </div>
 
     </div>
 
-    <!-- CEREBRO FIREBASE GLOBAL -->
+    <!-- MODAL CONFIGURACIÓN DE COMERCIO -->
+    <div id="modal-perfil" class="modal-overlay">
+        <div class="modal-content">
+            <button class="btn-cerrar-modal" onclick="document.getElementById('modal-perfil').style.display='none'"><i class="fa-solid fa-xmark"></i></button>
+            <h3 style="margin-top:0; color: var(--dark);"><i class="fa-solid fa-store" style="color: var(--gold);"></i> Datos de tu Comercio / Refugio</h3>
+
+            <div class="input-group">
+                <label>Nombre comercial *</label>
+                <input type="text" id="perfil-nombre" class="input-form" placeholder="Ej: Pet Shop La Costa">
+            </div>
+            <div class="input-group">
+                <label>Rubro</label>
+                <select id="perfil-tipo" class="input-form">
+                    <option value="Pet Shop">Pet Shop</option>
+                    <option value="Peluquería">Peluquería Canina</option>
+                    <option value="Paseador">Paseador / Adiestrador</option>
+                    <option value="Guardería">Guardería / Hotel</option>
+                    <option value="Refugio">Refugio / Rescatista (Habilita Adopciones)</option>
+                </select>
+            </div>
+            <div class="input-group">
+                <label>Localidad *</label>
+                <input type="text" id="perfil-localidad" class="input-form" placeholder="Ej: Santa Teresita">
+            </div>
+
+            <button id="btn-guardar-perfil" class="btn-accion verde"><i class="fa-solid fa-floppy-disk"></i> Guardar Datos</button>
+            <p id="msj-perfil" class="feedback-msg"></p>
+        </div>
+    </div>
+
+    <!-- CEREBRO FIREBASE UNIFICADO -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
         import { getAuth, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
-        import { getFirestore, collection, addDoc, query, where, doc, getDoc, onSnapshot, updateDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+        import {
+            getFirestore,
+            collection,
+            addDoc,
+            query,
+            where,
+            doc,
+            getDoc,
+            setDoc,
+            onSnapshot,
+            updateDoc,
+            deleteDoc
+        } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
-        // ==========================================
-        // CONFIGURACIÓN
-        // ==========================================
-        const firebaseConfig = { 
-            apiKey: "AIzaSyBoTDAAebxyRcg0-qneHllYHC7IE-wI68Y", 
-            authDomain: "bepy-salud-mascota.firebaseapp.com", 
-            projectId: "bepy-salud-mascota" 
+        const firebaseConfig = {
+            apiKey: "AIzaSyBoTDAAebxyRcg0-qneHllYHC7IE-wI68Y",
+            authDomain: "bepy-salud-mascota.firebaseapp.com",
+            projectId: "bepy-salud-mascota"
         };
         const app = initializeApp(firebaseConfig);
         const auth = getAuth(app);
         const db = getFirestore(app, "bepy-data");
 
         let usuarioActual = null;
-        let datosComercio = null;
+        let esAdmin = false;
+        let datosComercio = {
+            nombre_comercio: 'Mi Comercio',
+            localidad: 'Costa Atlántica',
+            tipo: 'Pet Shop'
+        };
+
+        function esc(texto) {
+            return String(texto ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function mostrarFeedback(id, texto, esError = false) {
+            const el = document.getElementById(id);
+            el.style.color = esError ? 'var(--danger)' : 'var(--success)';
+            el.innerText = texto;
+            setTimeout(() => { if (el.innerText === texto) el.innerText = ''; }, 3500);
+        }
 
         // ==========================================
-        // CONTROL DE SESIÓN Y CARGA DE PERFIL
+        // GUARDIA DE SEGURIDAD Y PERFIL
         // ==========================================
         onAuthStateChanged(auth, async (user) => {
             if (!user) {
-                window.location.href = "index.html"; 
-            } else { 
-                usuarioActual = user; 
-                await cargarPerfilPrestador(user.uid);
+                window.location.href = "index.html";
+                return;
+            }
+
+            try {
+                const userSnap = await getDoc(doc(db, "usuarios", user.uid));
+                const userData = userSnap.exists() ? userSnap.data() : {};
+                const rol = (userData.rol || 'usuario').toString().toLowerCase().trim();
+
+                if (!['prestador', 'comercio', 'refugio', 'admin', 'ceo'].includes(rol)) {
+                    document.getElementById('texto-verificacion').innerText = "Acceso exclusivo para comercios y prestadores. Redirigiendo...";
+                    setTimeout(() => { window.location.href = "panel-usuario.html"; }, 1200);
+                    return;
+                }
+
+                usuarioActual = user;
+                esAdmin = (rol === 'admin' || rol === 'ceo');
+                if (esAdmin) {
+                    document.getElementById('btn-ceo-atajo').style.display = 'inline-block';
+                }
+
+                await cargarPerfilPrestador(user.uid, userData);
+
+                document.getElementById('pantalla-verificacion').style.display = 'none';
+                document.getElementById('panel-contenedor').style.display = 'block';
                 iniciarEscuchas(user.uid);
+            } catch (err) {
+                console.error("Error validando prestador:", err);
+                window.location.href = "index.html";
             }
         });
 
-        document.getElementById('btn-salir').addEventListener('click', () => {
-            signOut(auth);
+        document.getElementById('btn-salir').addEventListener('click', async () => {
+            await signOut(auth);
+            window.location.href = "index.html";
+        });
+
+        async function cargarPerfilPrestador(uid, userData) {
+            try {
+                const docSnap = await getDoc(doc(db, "prestadores", uid));
+                if (docSnap.exists()) {
+                    datosComercio = { ...datosComercio, ...docSnap.data() };
+                } else {
+                    datosComercio = {
+                        nombre_comercio: userData.nombre || usuarioActual.email.split('@')[0],
+                        localidad: userData.localidad || 'Costa Atlántica',
+                        tipo: (userData.rol || '').toLowerCase() === 'refugio' ? 'Refugio' : 'Pet Shop'
+                    };
+                }
+                pintarCabeceraComercio();
+            } catch (error) {
+                console.error("Error cargando perfil prestador:", error);
+                pintarCabeceraComercio();
+            }
+        }
+
+        function pintarCabeceraComercio() {
+            document.getElementById('nombre-comercio').innerText = datosComercio.nombre_comercio || 'Mi Comercio';
+            document.getElementById('localidad-comercio').innerText = datosComercio.localidad || 'Costa Atlántica';
+            document.getElementById('tipo-comercio').innerText = datosComercio.tipo || 'Prestador';
+
+            const mostrarAdop = (datosComercio.tipo || '').toLowerCase() === 'refugio' || esAdmin;
+            document.getElementById('tab-adopciones-btn').style.display = mostrarAdop ? 'block' : 'none';
+        }
+
+        // MODAL EDITAR COMERCIO
+        document.getElementById('btn-editar-perfil').addEventListener('click', () => {
+            document.getElementById('perfil-nombre').value = datosComercio.nombre_comercio || '';
+            document.getElementById('perfil-tipo').value = datosComercio.tipo || 'Pet Shop';
+            document.getElementById('perfil-localidad').value = datosComercio.localidad || '';
+            document.getElementById('modal-perfil').style.display = 'flex';
+        });
+
+        document.getElementById('modal-perfil').addEventListener('click', (e) => {
+            if (e.target.id === 'modal-perfil') e.target.style.display = 'none';
+        });
+
+        document.getElementById('btn-guardar-perfil').addEventListener('click', async () => {
+            const nombre_comercio = document.getElementById('perfil-nombre').value.trim();
+            const tipo = document.getElementById('perfil-tipo').value;
+            const localidad = document.getElementById('perfil-localidad').value.trim();
+
+            if (!nombre_comercio || !localidad) {
+                mostrarFeedback('msj-perfil', 'Completá el nombre y la localidad.', true);
+                return;
+            }
+
+            const btn = document.getElementById('btn-guardar-perfil');
+            btn.disabled = true;
+
+            try {
+                const nuevosDatos = {
+                    nombre_comercio,
+                    tipo,
+                    localidad,
+                    email: usuarioActual.email,
+                    actualizado_en: new Date().toISOString()
+                };
+                await setDoc(doc(db, "prestadores", usuarioActual.uid), nuevosDatos, { merge: true });
+                datosComercio = nuevosDatos;
+                pintarCabeceraComercio();
+                document.getElementById('modal-perfil').style.display = 'none';
+            } catch (e) {
+                console.error(e);
+                mostrarFeedback('msj-perfil', 'Error al guardar datos.', true);
+            } finally {
+                btn.disabled = false;
+            }
         });
 
         // ==========================================
-        // UI: CONTROL DE TABS
+        // UI: TABS
         // ==========================================
-        window.switchTab = function(tab) {
+        window.switchTab = function(tab, btnEl) {
             document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
             document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
-            
-            // Buscar el botón clickeado
-            const btns = document.querySelectorAll('.tab-btn');
-            if(tab === 'turnos') btns[0].classList.add('active');
-            else if(tab === 'promos') btns[1].classList.add('active');
-            else if(tab === 'adopciones') document.getElementById('tab-adopciones-btn').classList.add('active');
-
+            if (btnEl) btnEl.classList.add('active');
             document.getElementById('tab-' + tab).classList.add('active');
         };
 
         // ==========================================
-        // LÓGICA DE DATOS
-        // ==========================================
-        async function cargarPerfilPrestador(uid) {
-            try {
-                const docRef = doc(db, "prestadores", uid);
-                const docSnap = await getDoc(docRef);
-
-                if (docSnap.exists()) {
-                    datosComercio = docSnap.data();
-                    document.getElementById('nombre-comercio').innerText = datosComercio.nombre_comercio;
-                    document.getElementById('localidad-comercio').innerText = datosComercio.localidad;
-                    document.getElementById('tipo-comercio').innerText = datosComercio.tipo;
-
-                    // Si es un refugio, le habilitamos la pestaña de adopciones
-                    if (datosComercio.tipo.toLowerCase() === 'refugio') {
-                        document.getElementById('tab-adopciones-btn').style.display = 'block';
-                    }
-                } else {
-                    alert("Error: No se encontró el perfil de prestador.");
-                }
-            } catch (error) {
-                console.error("Error obteniendo datos del comercio:", error);
-            }
-        }
-
-        // ==========================================
-        // ESCUCHAS EN TIEMPO REAL (ONSNAPSHOT)
+        // ESCUCHAS EN TIEMPO REAL
         // ==========================================
         function iniciarEscuchas(uid) {
-            
-            // 1. Escuchar Agenda / Turnos
+            // 1. Agenda / Turnos
             const qTurnos = query(collection(db, "turnos_prestador"), where("prestador_uid", "==", uid));
             onSnapshot(qTurnos, (snapshot) => {
                 const lista = document.getElementById('lista-turnos');
                 lista.innerHTML = "";
-                
-                if(snapshot.empty) {
+
+                if (snapshot.empty) {
                     lista.innerHTML = `<p style="text-align:center; color:#94a3b8;">Aún no publicaste disponibilidad.</p>`;
                     return;
                 }
 
-                snapshot.forEach(doc => {
-                    const t = doc.data();
-                    const id = doc.id;
-                    const estaLleno = t.reservas_actuales >= t.cupo_maximo;
+                const turnos = [];
+                snapshot.forEach(d => turnos.push({ id: d.id, ...d.data() }));
+                turnos.sort((a, b) => (a.fecha || '').localeCompare(b.fecha || ''));
+
+                turnos.forEach(t => {
+                    const reservas = Number(t.reservas_actuales || 0);
+                    const cupo = Number(t.cupo_maximo || 1);
+                    const estaLleno = reservas >= cupo;
                     const claseBadge = estaLleno ? "cupo-badge cupo-lleno" : "cupo-badge";
-                    const textoBadge = estaLleno ? "¡Cupo Lleno!" : `${t.reservas_actuales} / ${t.cupo_maximo} Reservados`;
+                    const textoBadge = estaLleno ? "¡Cupo Lleno!" : `${reservas} / ${cupo} Reservados`;
+                    const fechaFmt = t.fecha ? new Date(t.fecha + 'T12:00:00').toLocaleDateString('es-AR') : '-';
 
                     lista.innerHTML += `
                         <div class="item-listado">
                             <div class="item-info">
-                                <h4>${t.servicio}</h4>
-                                <p><i class="fa-regular fa-calendar"></i> ${t.fecha} a las ${t.hora}hs</p>
-                                <p><i class="fa-solid fa-dog"></i> Tamaño: ${t.tamaños} | <i class="fa-solid fa-money-bill"></i> Precio: $${t.precio}</p>
+                                <h4>${esc(t.servicio)}</h4>
+                                <p><i class="fa-regular fa-calendar"></i> ${esc(fechaFmt)} a las ${esc(t.hora || '--')}hs</p>
+                                <p><i class="fa-solid fa-dog"></i> Tamaño: ${esc(t.tamaños || 'Todos')} | <i class="fa-solid fa-money-bill-wave"></i> $${esc(t.precio ?? 0)}</p>
                             </div>
                             <div class="item-stats">
                                 <span class="${claseBadge}">${textoBadge}</span><br>
-                                <button onclick="window.borrarTurno('${id}')" style="background:transparent; border:none; color:var(--danger); cursor:pointer; font-size:0.8rem; margin-top:5px; text-decoration:underline;">Eliminar Turno</button>
+                                <button class="btn-mini-danger" onclick="window.borrarDoc('turnos_prestador', '${esc(t.id)}')">
+                                    <i class="fa-solid fa-trash-can"></i> Eliminar
+                                </button>
                             </div>
-                        </div>
-                    `;
+                        </div>`;
                 });
-            });
+            }, (err) => console.error("Error turnos:", err));
 
-            // 2. Escuchar Promociones
+            // 2. Promociones
             const qPromos = query(collection(db, "promociones"), where("prestador_uid", "==", uid));
             onSnapshot(qPromos, (snapshot) => {
                 const lista = document.getElementById('lista-promos');
                 lista.innerHTML = "";
-                
-                if(snapshot.empty) {
-                    lista.innerHTML = `<p style="text-align:center; color:#94a3b8;">No tenés promos activas.</p>`;
+
+                if (snapshot.empty) {
+                    lista.innerHTML = `<p style="text-align:center; color:#94a3b8;">No tenés promociones activas.</p>`;
                     return;
                 }
 
-                snapshot.forEach(doc => {
-                    const p = doc.data();
+                snapshot.forEach(d => {
+                    const p = d.data();
                     lista.innerHTML += `
                         <div class="item-listado" style="border-left: 4px solid var(--primary);">
                             <div class="item-info">
-                                <h4>${p.titulo}</h4>
-                                <p>${p.descripcion}</p>
+                                <h4>${esc(p.titulo)}</h4>
+                                <p>${esc(p.descripcion)}</p>
                             </div>
-                            <button onclick="window.borrarDoc('promociones', '${doc.id}')" style="background:transparent; border:none; color:var(--danger); cursor:pointer;"><i class="fa-solid fa-trash"></i></button>
-                        </div>
-                    `;
+                            <button class="btn-mini-danger" title="Eliminar" onclick="window.borrarDoc('promociones', '${esc(d.id)}')">
+                                <i class="fa-solid fa-trash-can"></i>
+                            </button>
+                        </div>`;
                 });
-            });
+            }, (err) => console.error("Error promos:", err));
 
-            // 3. Escuchar Adopciones (Si es refugio)
+            // 3. Adopciones
             const qAdopciones = query(collection(db, "adopciones"), where("refugio_id", "==", uid));
             onSnapshot(qAdopciones, (snapshot) => {
                 const lista = document.getElementById('lista-adopciones');
                 lista.innerHTML = "";
-                
-                if(snapshot.empty) {
-                    lista.innerHTML = `<p style="text-align:center; color:#94a3b8;">No publicaste adopciones.</p>`;
+
+                if (snapshot.empty) {
+                    lista.innerHTML = `<p style="text-align:center; color:#94a3b8;">Todavía no publicaste animales en adopción.</p>`;
                     return;
                 }
 
-                snapshot.forEach(doc => {
-                    const a = doc.data();
-                    const estado = a.estado === 'disponible' ? '<span style="color:var(--success); font-weight:bold;">Disponible</span>' : '<span style="color:#64748b;">Adoptado</span>';
-                    
+                snapshot.forEach(d => {
+                    const a = d.data();
+                    const disponible = a.estado === 'disponible';
+                    const estadoHtml = disponible
+                        ? '<span style="color:var(--success); font-weight:bold;">Disponible</span>'
+                        : '<span style="color:#64748b; font-weight:bold;">Adoptado</span>';
+
                     lista.innerHTML += `
-                        <div class="item-listado">
+                        <div class="item-listado" style="border-left: 4px solid #db2777;">
                             <div class="item-info">
-                                <h4>${a.mascota_nombre} (${a.especie})</h4>
-                                <p>Estado: ${estado}</p>
+                                <h4 style="text-transform:capitalize;">${esc(a.mascota_nombre)} (${esc(a.especie || 'Mascota')})</h4>
+                                <p>${esc(a.descripcion || 'Sin descripción')}</p>
+                                <p>Estado: ${estadoHtml}</p>
                             </div>
-                            <button onclick="window.cambiarEstadoAdopcion('${doc.id}', '${a.estado}')" style="background:transparent; border:1px solid #cbd5e1; padding:5px 10px; border-radius:8px; cursor:pointer; font-size:0.8rem;">Cambiar Estado</button>
-                        </div>
-                    `;
+                            <div style="display:flex; gap:8px;">
+                                <button class="btn-mini-outline" onclick="window.cambiarEstadoAdopcion('${esc(d.id)}', '${esc(a.estado)}')">
+                                    ${disponible ? 'Marcar Adoptado' : 'Volver a Disponible'}
+                                </button>
+                                <button class="btn-mini-danger" onclick="window.borrarDoc('adopciones', '${esc(d.id)}')">
+                                    <i class="fa-solid fa-trash-can"></i>
+                                </button>
+                            </div>
+                        </div>`;
                 });
-            });
+            }, (err) => console.error("Error adopciones:", err));
         }
 
         // ==========================================
-        // CREACIÓN DE DATOS (TURNOS, PROMOS, ADOPCIONES)
+        // CREACIÓN DE DATOS
         // ==========================================
-
-        // 1. Crear Turno
         document.getElementById('btn-crear-turno').addEventListener('click', async () => {
             const btn = document.getElementById('btn-crear-turno');
-            const servicio = document.getElementById('turno-servicio').value;
+            const servicio = document.getElementById('turno-servicio').value.trim();
             const fecha = document.getElementById('turno-fecha').value;
             const hora = document.getElementById('turno-hora').value;
-            const cupo = parseInt(document.getElementById('turno-cupo').value);
-            const precio = parseInt(document.getElementById('turno-precio').value);
+            const cupo = Math.max(1, parseInt(document.getElementById('turno-cupo').value, 10) || 1);
+            const precio = parseInt(document.getElementById('turno-precio').value, 10);
             const tamaños = document.getElementById('turno-tamaño').value;
-            const link = document.getElementById('turno-link').value;
+            const link = document.getElementById('turno-link').value.trim();
 
-            if(!servicio || !fecha || !hora || !precio || !link) {
-                alert("Por favor, completá todos los campos y pegá tu link de cobro.");
+            if (!servicio || !fecha || !hora || isNaN(precio)) {
+                mostrarFeedback('msj-turno', 'Completá servicio, fecha, hora y precio.', true);
                 return;
             }
 
-            btn.disabled = true; btn.innerHTML = "Publicando...";
+            btn.disabled = true;
+            btn.innerHTML = "<i class='fa-solid fa-spinner fa-spin'></i> Publicando...";
 
             try {
                 await addDoc(collection(db, "turnos_prestador"), {
                     prestador_uid: usuarioActual.uid,
                     comercio_nombre: datosComercio.nombre_comercio,
                     localidad: datosComercio.localidad,
-                    servicio: servicio,
-                    fecha: fecha,
-                    hora: hora,
+                    servicio,
+                    fecha,
+                    hora,
                     cupo_maximo: cupo,
-                    reservas_actuales: 0, // Arranca en cero
-                    precio: precio,
-                    tamaños: tamaños,
+                    reservas_actuales: 0,
+                    precio,
+                    tamaños,
                     link_pago: link,
                     estado: 'activo',
-                    fecha_creacion: new Date()
+                    fecha_creacion: new Date().toISOString()
                 });
-                
-                // Limpiar campos
+
                 document.getElementById('turno-servicio').value = "";
                 document.getElementById('turno-precio').value = "";
                 document.getElementById('turno-link').value = "";
-                
-            } catch(e) {
-                console.error("Error al crear turno", e);
-                alert("Error de conexión.");
+                mostrarFeedback('msj-turno', '¡Turno publicado en la red!');
+            } catch (e) {
+                console.error("Error al crear turno:", e);
+                mostrarFeedback('msj-turno', 'Error al publicar turno.', true);
             } finally {
-                btn.disabled = false; btn.innerHTML = `<i class="fa-solid fa-plus"></i> Publicar Turno en la Red`;
+                btn.disabled = false;
+                btn.innerHTML = `<i class="fa-solid fa-plus"></i> Publicar Turno en la Red`;
             }
         });
 
-        // 2. Crear Promo
         document.getElementById('btn-crear-promo').addEventListener('click', async () => {
-            const titulo = document.getElementById('promo-titulo').value;
-            const desc = document.getElementById('promo-desc').value;
+            const titulo = document.getElementById('promo-titulo').value.trim();
+            const desc = document.getElementById('promo-desc').value.trim();
+            if (!titulo || !desc) {
+                mostrarFeedback('msj-promo', 'Completá título y descripción.', true);
+                return;
+            }
 
-            if(!titulo || !desc) { alert("Completá título y descripción."); return; }
+            const btn = document.getElementById('btn-crear-promo');
+            btn.disabled = true;
 
             try {
                 await addDoc(collection(db, "promociones"), {
                     prestador_uid: usuarioActual.uid,
                     comercio_nombre: datosComercio.nombre_comercio,
                     localidad: datosComercio.localidad,
-                    titulo: titulo,
+                    titulo,
                     descripcion: desc,
+                    activa: true,
                     estado: 'activa',
-                    fecha_creacion: new Date()
+                    fecha_creacion: new Date().toISOString()
                 });
                 document.getElementById('promo-titulo').value = "";
                 document.getElementById('promo-desc').value = "";
-            } catch(e) { console.error(e); }
+                mostrarFeedback('msj-promo', '¡Promoción publicada!');
+            } catch (e) {
+                console.error(e);
+                mostrarFeedback('msj-promo', 'Error al publicar promoción.', true);
+            } finally {
+                btn.disabled = false;
+            }
         });
 
-        // 3. Crear Adopción
         document.getElementById('btn-crear-adopcion').addEventListener('click', async () => {
-            const nombre = document.getElementById('adopcion-nombre').value;
+            const nombre = document.getElementById('adopcion-nombre').value.trim();
             const especie = document.getElementById('adopcion-especie').value;
-            const desc = document.getElementById('adopcion-desc').value;
+            const desc = document.getElementById('adopcion-desc').value.trim();
 
-            if(!nombre) { alert("El nombre es obligatorio."); return; }
+            if (!nombre) {
+                mostrarFeedback('msj-adopcion', 'El nombre es obligatorio.', true);
+                return;
+            }
+
+            const btn = document.getElementById('btn-crear-adopcion');
+            btn.disabled = true;
 
             try {
                 await addDoc(collection(db, "adopciones"), {
@@ -632,46 +914,40 @@
                     refugio_nombre: datosComercio.nombre_comercio,
                     localidad: datosComercio.localidad,
                     mascota_nombre: nombre,
-                    especie: especie,
+                    especie,
                     descripcion: desc,
                     estado: 'disponible',
                     fecha_publicacion: new Date().toISOString()
                 });
                 document.getElementById('adopcion-nombre').value = "";
                 document.getElementById('adopcion-desc').value = "";
-            } catch(e) { console.error(e); }
+                mostrarFeedback('msj-adopcion', '¡Publicado en la Red de Adopción!');
+            } catch (e) {
+                console.error(e);
+                mostrarFeedback('msj-adopcion', 'Error al publicar adopción.', true);
+            } finally {
+                btn.disabled = false;
+            }
         });
 
-        // ==========================================
-        // FUNCIONES DE EDICIÓN Y BORRADO RÁPIDO
-        // ==========================================
-        window.borrarTurno = async function(id) {
-            if(confirm("¿Eliminar este turno? Los dueños ya no podrán reservarlo.")) {
-                await deleteDoc(doc(db, "turnos_prestador", id));
-            }
-        };
-
+        // BORRADO Y CAMBIO DE ESTADO
         window.borrarDoc = async function(coleccion, id) {
-            if(confirm("¿Eliminar publicación?")) {
+            if (!confirm("¿Seguro que querés eliminar esta publicación?")) return;
+            try {
                 await deleteDoc(doc(db, coleccion, id));
+            } catch (e) {
+                alert("Error al eliminar: " + e.message);
             }
         };
 
         window.cambiarEstadoAdopcion = async function(id, estadoActual) {
             const nuevoEstado = estadoActual === 'disponible' ? 'adoptado' : 'disponible';
-            await updateDoc(doc(db, "adopciones", id), { estado: nuevoEstado });
+            try {
+                await updateDoc(doc(db, "adopciones", id), { estado: nuevoEstado });
+            } catch (e) {
+                alert("Error al actualizar estado.");
+            }
         };
-    </script>
-    
-    <!-- SCRIPT DE PWA / MODO OFFLINE -->
-    <script>
-        if ('serviceWorker' in navigator) {
-            window.addEventListener('load', () => {
-                navigator.serviceWorker.register('sw.js')
-                    .then(reg => console.log('Motor PWA Prestador Activado', reg.scope))
-                    .catch(err => console.error('Error al iniciar PWA', err));
-            });
-        }
     </script>
 </body>
 </html>

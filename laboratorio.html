@@ -3,244 +3,695 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bepy | Laboratorio de Datos (Costa Atlántica)</title>
+    <title>Bepy | Laboratorio de Datos (Solo CEO)</title>
+    <meta name="theme-color" content="#0f172a">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-        :root { --bg: #0f172a; --panel: #1e293b; --text: #f8fafc; --primary: #38bdf8; --success: #10b981; --warning: #f59e0b; --danger: #ef4444; }
-        body { font-family: 'Courier New', Courier, monospace; background-color: var(--bg); color: var(--text); padding: 20px; margin: 0; display: flex; flex-direction: column; align-items: center; min-height: 100vh; }
-        
-        .header { text-align: center; margin-bottom: 30px; }
-        .header h1 { color: var(--primary); margin: 0; font-size: 2.5rem; text-transform: uppercase; letter-spacing: 2px; }
-        .header p { color: #94a3b8; font-size: 0.9rem; margin-top: 5px; }
+        :root {
+            --bg: #0f172a;
+            --panel: #1e293b;
+            --text: #f8fafc;
+            --primary: #38bdf8;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --gold: #fbbf24;
+        }
 
-        .sandbox-container { display: flex; gap: 20px; width: 100%; max-width: 1200px; height: 75vh; }
-        
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: 'Courier New', Courier, monospace;
+            background-color: var(--bg);
+            color: var(--text);
+            padding: 20px;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* PANTALLA DE VERIFICACIÓN CEO */
+        #pantalla-verificacion {
+            position: fixed;
+            inset: 0;
+            background: #020617;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            text-align: center;
+            padding: 20px;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+        }
+
+        #app-sandbox {
+            display: none;
+            width: 100%;
+            max-width: 1200px;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 24px;
+            background: var(--panel);
+            padding: 18px 24px;
+            border-radius: 14px;
+            border: 1px solid #334155;
+            border-left: 5px solid var(--gold);
+        }
+
+        .header h1 {
+            color: var(--primary);
+            margin: 0;
+            font-size: 1.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        .header p {
+            color: #94a3b8;
+            font-size: 0.85rem;
+            margin: 5px 0 0 0;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .btn-nav {
+            padding: 9px 14px;
+            border-radius: 8px;
+            font-family: inherit;
+            font-weight: bold;
+            font-size: 0.82rem;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            transition: 0.2s;
+        }
+
+        .btn-ceo {
+            background: rgba(251, 191, 36, 0.14);
+            color: var(--gold);
+            border: 1px solid var(--gold);
+        }
+        .btn-ceo:hover { background: var(--gold); color: #020617; }
+
+        .btn-salir {
+            background: transparent;
+            color: var(--danger);
+            border: 1px solid var(--danger);
+        }
+        .btn-salir:hover { background: var(--danger); color: white; }
+
+        .sandbox-container {
+            display: flex;
+            gap: 20px;
+            width: 100%;
+            min-height: 70vh;
+        }
+
         /* Panel de Controles */
-        .controls { flex: 1; background: var(--panel); padding: 25px; border-radius: 12px; border: 1px solid #334155; display: flex; flex-direction: column; gap: 15px; overflow-y: auto; }
-        .controls h3 { margin-top: 0; border-bottom: 1px dashed #475569; padding-bottom: 10px; color: var(--warning); display: flex; align-items: center; gap: 10px; }
-        
-        .control-row { display: flex; gap: 10px; align-items: center; }
-        .input-cant { width: 60px; background: #0f172a; border: 1px solid #475569; color: white; padding: 10px; border-radius: 8px; font-family: inherit; font-size: 1rem; text-align: center; }
-        
-        .btn-seed { flex-grow: 1; background: #334155; color: var(--text); border: 1px solid #475569; padding: 12px 15px; border-radius: 8px; font-family: inherit; font-size: 0.9rem; font-weight: bold; cursor: pointer; transition: 0.2s; display: flex; align-items: center; gap: 10px; text-align: left; }
-        .btn-seed:hover { background: var(--primary); color: #0f172a; border-color: var(--primary); }
-        .btn-seed i { font-size: 1.2rem; width: 25px; text-align: center; }
+        .controls {
+            flex: 1;
+            background: var(--panel);
+            padding: 22px;
+            border-radius: 12px;
+            border: 1px solid #334155;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .controls h3 {
+            margin: 10px 0 0 0;
+            border-bottom: 1px dashed #475569;
+            padding-bottom: 8px;
+            color: var(--warning);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.95rem;
+        }
+        .controls h3:first-child { margin-top: 0; }
+
+        .control-row {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .input-cant {
+            width: 64px;
+            background: #0f172a;
+            border: 1px solid #475569;
+            color: white;
+            padding: 10px 6px;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            text-align: center;
+        }
+
+        .btn-seed {
+            flex-grow: 1;
+            background: #334155;
+            color: var(--text);
+            border: 1px solid #475569;
+            padding: 11px 14px;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 0.86rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-align: left;
+        }
+
+        .btn-seed:hover:not(:disabled) {
+            background: var(--primary);
+            color: #0f172a;
+            border-color: var(--primary);
+        }
+
+        .btn-seed:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .btn-seed i {
+            font-size: 1.1rem;
+            width: 22px;
+            text-align: center;
+        }
+
+        .btn-limpiar-db {
+            width: 100%;
+            justify-content: center;
+            background: rgba(239, 68, 68, 0.14);
+            color: #fca5a5;
+            border-color: var(--danger);
+        }
+        .btn-limpiar-db:hover:not(:disabled) {
+            background: var(--danger);
+            color: white;
+            border-color: var(--danger);
+        }
 
         /* Consola de Salida */
-        .terminal { flex: 2; background: #000; padding: 20px; border-radius: 12px; border: 1px solid #334155; box-shadow: inset 0 0 20px rgba(0,0,0,0.8); overflow-y: auto; display: flex; flex-direction: column; }
-        .terminal-header { border-bottom: 1px solid #333; padding-bottom: 10px; margin-bottom: 15px; display: flex; justify-content: space-between; align-items: center; }
-        .terminal-header span { color: #64748b; font-size: 0.8rem; text-transform: uppercase; }
-        .log-line { margin: 2px 0; font-size: 0.9rem; line-height: 1.4; }
+        .terminal {
+            flex: 1.8;
+            background: #020617;
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid #334155;
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.8);
+            display: flex;
+            flex-direction: column;
+            min-height: 420px;
+            max-height: 75vh;
+        }
+
+        .terminal-header {
+            border-bottom: 1px solid #1e293b;
+            padding-bottom: 10px;
+            margin-bottom: 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .terminal-header span {
+            color: #64748b;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+        }
+
+        #pantalla-terminal {
+            flex-grow: 1;
+            overflow-y: auto;
+            padding-right: 4px;
+        }
+
+        .log-line {
+            margin: 3px 0;
+            font-size: 0.86rem;
+            line-height: 1.45;
+            word-break: break-word;
+        }
         .log-success { color: var(--success); }
         .log-info { color: var(--primary); }
         .log-warn { color: var(--warning); }
         .log-error { color: var(--danger); }
         .log-system { color: #94a3b8; }
-        
-        #btn-limpiar-terminal { background: transparent; color: #64748b; border: 1px solid #64748b; padding: 5px 10px; border-radius: 5px; cursor: pointer; font-family: inherit; font-size: 0.7rem; }
-        #btn-limpiar-terminal:hover { background: #64748b; color: #000; }
+
+        #btn-limpiar-terminal {
+            background: transparent;
+            color: #94a3b8;
+            border: 1px solid #475569;
+            padding: 5px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.72rem;
+        }
+        #btn-limpiar-terminal:hover { background: #475569; color: #fff; }
+
+        @media (max-width: 860px) {
+            body { padding: 12px; }
+            .sandbox-container { flex-direction: column; }
+            .terminal { max-height: 360px; }
+        }
     </style>
 </head>
 <body>
 
-    <div class="header">
-        <h1><i class="fa-solid fa-flask-vial"></i> Bepy Sandbox</h1>
-        <p>Entorno de Pruebas • Focalizado en la Costa Atlántica</p>
+    <!-- ESCUDO DE SEGURIDAD SOLO CEO -->
+    <div id="pantalla-verificacion">
+        <i class="fa-solid fa-flask-vial fa-beat" style="font-size: 3.4rem; color: var(--gold); margin-bottom: 16px;"></i>
+        <h2 style="margin: 0 0 8px 0;">Verificando acceso CEO al Sandbox...</h2>
+        <p id="texto-verificacion" style="color: #94a3b8; margin: 0;">Validando permisos en bepy-data</p>
     </div>
 
-    <div class="sandbox-container">
-        <!-- CONTROLES CON CONTADORES -->
-        <div class="controls">
-            <h3><i class="fa-solid fa-users"></i> Dueños y Mascotas</h3>
-            <div class="control-row">
-                <input type="number" id="cant-usuarios" class="input-cant" value="1" min="1" max="50">
-                <button class="btn-seed" id="btn-seed-usuarios"><i class="fa-solid fa-user-plus"></i> Generar Usuarios</button>
+    <div id="app-sandbox">
+        <div class="header">
+            <div>
+                <h1><i class="fa-solid fa-flask-vial"></i> Bepy Sandbox</h1>
+                <p>Laboratorio Seguro (Costa Atlántica) • Todos los datos llevan etiqueta <strong>es_sandbox: true</strong></p>
             </div>
-            
-            <h3 style="margin-top: 15px;"><i class="fa-solid fa-store"></i> Red Comercial</h3>
-            <div class="control-row">
-                <input type="number" id="cant-comercios" class="input-cant" value="1" min="1" max="20">
-                <button class="btn-seed" id="btn-seed-comercios"><i class="fa-solid fa-shop"></i> Generar Comercios/Vetes</button>
+            <div class="header-actions">
+                <a href="panel-admin.html" class="btn-nav btn-ceo"><i class="fa-solid fa-chess-king"></i> Panel CEO</a>
+                <button id="btn-salir" class="btn-nav btn-salir"><i class="fa-solid fa-power-off"></i> Salir</button>
             </div>
-            
-            <h3 style="margin-top: 15px;"><i class="fa-solid fa-heart" style="color:#f472b6;"></i> Adopciones</h3>
-            <div class="control-row">
-                <input type="number" id="cant-adopciones" class="input-cant" value="1" min="1" max="20">
-                <button class="btn-seed" id="btn-seed-adopciones"><i class="fa-solid fa-paw"></i> Publicar Mascotas</button>
-            </div>
-            
-            <h3 style="margin-top: 15px;"><i class="fa-solid fa-triangle-exclamation" style="color:var(--danger);"></i> Emergencias</h3>
-            <div class="control-row">
-                <input type="number" id="cant-sos" class="input-cant" value="1" min="1" max="5">
-                <button class="btn-seed" id="btn-seed-sos" style="border-color: var(--danger);"><i class="fa-solid fa-satellite-dish" style="color:var(--danger);"></i> Simular Alertas S.O.S</button>
-            </div>
-            
-            <h3 style="margin-top: 15px; color:var(--primary);"><i class="fa-solid fa-rocket"></i> Inyección Controlada</h3>
-            <button class="btn-seed" id="btn-seed-masivo" style="width: 100%; justify-content: center; background: var(--primary); color: var(--bg);"><i class="fa-solid fa-bolt"></i> Inyectar Exactamente 5 de Todo</button>
         </div>
 
-        <!-- TERMINAL DE LOGS -->
-        <div class="terminal">
-            <div class="terminal-header">
-                <span><i class="fa-solid fa-terminal"></i> Terminal_Bepy_Costa_v2.1</span>
-                <button id="btn-limpiar-terminal">Limpiar</button>
+        <div class="sandbox-container">
+            <!-- CONTROLES -->
+            <div class="controls">
+                <h3><i class="fa-solid fa-users"></i> Dueños y Mascotas</h3>
+                <div class="control-row">
+                    <input type="number" id="cant-usuarios" class="input-cant" value="1" min="1" max="50">
+                    <button class="btn-seed" id="btn-seed-usuarios"><i class="fa-solid fa-user-plus"></i> Generar Usuarios + Mascota</button>
+                </div>
+
+                <h3><i class="fa-solid fa-store"></i> Red Comercial y Vets</h3>
+                <div class="control-row">
+                    <input type="number" id="cant-comercios" class="input-cant" value="1" min="1" max="20">
+                    <button class="btn-seed" id="btn-seed-comercios"><i class="fa-solid fa-shop"></i> Generar Comercios / Vetes</button>
+                </div>
+
+                <h3><i class="fa-solid fa-heart" style="color:#f472b6;"></i> Adopciones</h3>
+                <div class="control-row">
+                    <input type="number" id="cant-adopciones" class="input-cant" value="1" min="1" max="20">
+                    <button class="btn-seed" id="btn-seed-adopciones"><i class="fa-solid fa-paw"></i> Publicar Adopciones</button>
+                </div>
+
+                <h3><i class="fa-solid fa-triangle-exclamation" style="color:var(--danger);"></i> Emergencias (Solo Sandbox)</h3>
+                <div class="control-row">
+                    <input type="number" id="cant-sos" class="input-cant" value="1" min="1" max="5">
+                    <button class="btn-seed" id="btn-seed-sos" style="border-color: var(--danger);"><i class="fa-solid fa-satellite-dish" style="color:var(--danger);"></i> Simular Alertas S.O.S.</button>
+                </div>
+
+                <h3 style="color:var(--primary);"><i class="fa-solid fa-rocket"></i> Lote Rápido</h3>
+                <button class="btn-seed" id="btn-seed-masivo" style="width: 100%; justify-content: center; background: var(--primary); color: #020617;">
+                    <i class="fa-solid fa-bolt"></i> Inyectar 5 de Cada Uno
+                </button>
+
+                <h3 style="color:var(--danger);"><i class="fa-solid fa-broom"></i> Limpieza Segura</h3>
+                <button class="btn-seed btn-limpiar-db" id="btn-limpiar-sandbox">
+                    <i class="fa-solid fa-trash-can"></i> Borrar Todos los Datos Sandbox
+                </button>
             </div>
-            <div id="pantalla-terminal" style="flex-grow: 1; overflow-y: auto;">
-                <div class="log-line log-system">Bepy Sandbox Inicializado. Operando solo en Costa Atlántica...</div>
+
+            <!-- TERMINAL DE LOGS -->
+            <div class="terminal">
+                <div class="terminal-header">
+                    <span><i class="fa-solid fa-terminal"></i> Terminal_Bepy_Costa_v3.0</span>
+                    <button id="btn-limpiar-terminal">Limpiar Pantalla</button>
+                </div>
+                <div id="pantalla-terminal">
+                    <div class="log-line log-system">Bepy Sandbox v3.0 listo. Los datos reales están protegidos.</div>
+                </div>
             </div>
         </div>
     </div>
 
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-        import { getFirestore, collection, addDoc, doc, setDoc, getDocs, updateDoc, query, limit } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+        import { getAuth, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+        import {
+            getFirestore,
+            collection,
+            addDoc,
+            doc,
+            setDoc,
+            getDoc,
+            getDocs,
+            updateDoc,
+            deleteDoc,
+            query,
+            where,
+            limit
+        } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
-        const firebaseConfig = { apiKey: "AIzaSyBoTDAAebxyRcg0-qneHllYHC7IE-wI68Y", authDomain: "bepy-salud-mascota.firebaseapp.com", projectId: "bepy-salud-mascota" };
+        const firebaseConfig = {
+            apiKey: "AIzaSyBoTDAAebxyRcg0-qneHllYHC7IE-wI68Y",
+            authDomain: "bepy-salud-mascota.firebaseapp.com",
+            projectId: "bepy-salud-mascota"
+        };
         const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
         const db = getFirestore(app, "bepy-data");
 
         const terminal = document.getElementById('pantalla-terminal');
+
         function log(mensaje, tipo = 'info') {
             const hora = new Date().toLocaleTimeString('es-AR');
             const div = document.createElement('div');
-            div.className = `log-line log-${tipo}`; div.innerHTML = `[${hora}] > ${mensaje}`;
-            terminal.appendChild(div); terminal.scrollTop = terminal.scrollHeight;
+            div.className = `log-line log-${tipo}`;
+            div.textContent = `[${hora}] > ${mensaje}`;
+            terminal.appendChild(div);
+            terminal.scrollTop = terminal.scrollHeight;
         }
-        document.getElementById('btn-limpiar-terminal').addEventListener('click', () => terminal.innerHTML = '');
 
+        function setBotonesBloqueados(bloqueado) {
+            document.querySelectorAll('.btn-seed').forEach(btn => btn.disabled = bloqueado);
+        }
+
+        function limpiarSlug(texto) {
+            return String(texto)
+                .normalize("NFD")
+                .replace(/[\u0300-\u036f]/g, "")
+                .toLowerCase()
+                .replace(/[^a-z0-9]/g, "");
+        }
+
+        function leerCantidad(inputId, max) {
+            const val = parseInt(document.getElementById(inputId).value, 10) || 1;
+            return Math.min(max, Math.max(1, val));
+        }
+
+        // ==========================================
+        // GUARDIA DE SEGURIDAD ESTRICTA (SOLO ADMIN)
+        // ==========================================
+        onAuthStateChanged(auth, async (user) => {
+            if (!user) {
+                window.location.href = "index.html";
+                return;
+            }
+
+            try {
+                const snap = await getDoc(doc(db, "usuarios", user.uid));
+                const rol = snap.exists() ? (snap.data().rol || '').toString().toLowerCase().trim() : '';
+
+                if (rol !== 'admin' && rol !== 'ceo') {
+                    document.getElementById('texto-verificacion').innerText = "Acceso denegado. Área exclusiva del Administrador.";
+                    setTimeout(() => { window.location.href = "index.html"; }, 1200);
+                    return;
+                }
+
+                document.getElementById('pantalla-verificacion').style.display = 'none';
+                document.getElementById('app-sandbox').style.display = 'block';
+                log(`Sesión CEO validada (${user.email}).`, 'success');
+            } catch (err) {
+                console.error(err);
+                window.location.href = "index.html";
+            }
+        });
+
+        document.getElementById('btn-salir').addEventListener('click', async () => {
+            await signOut(auth);
+            window.location.href = "index.html";
+        });
+
+        document.getElementById('btn-limpiar-terminal').addEventListener('click', () => {
+            terminal.innerHTML = '';
+        });
+
+        // ==========================================
+        // CATÁLOGOS DE PRUEBA (COSTA ATLÁNTICA)
+        // ==========================================
         const ubicacionesCosta = [
-            { nombre: "Mar Azul", lat: -37.3333, lng: -57.0333 },
-            { nombre: "Mar de las Pampas", lat: -37.3236, lng: -57.0125 },
-            { nombre: "Santa Teresita", lat: -36.5414, lng: -56.7214 },
+            { nombre: "Santa Teresita", lat: -36.5414, lng: -56.6975 },
             { nombre: "Mar del Tuyú", lat: -36.5744, lng: -56.6917 },
             { nombre: "San Bernardo", lat: -36.6833, lng: -56.6833 },
-            { nombre: "Pinamar", lat: -37.1097, lng: -56.8614 }
+            { nombre: "Pinamar", lat: -37.1097, lng: -56.8614 },
+            { nombre: "Mar de las Pampas", lat: -37.3236, lng: -57.0125 },
+            { nombre: "Mar Azul", lat: -37.3333, lng: -57.0333 }
         ];
 
         const nombresPersonas = ["Martina", "Lucas", "Camila", "Joaquín", "Sofía", "Mateo", "Valentina", "Facundo"];
         const apellidos = ["García", "Rodríguez", "López", "Fernández", "González", "Pérez"];
-        const nombresPerros = ["Simón", "Milo", "Coco", "Rocco", "Toby", "Luna", "Nala"];
-        const comercios = ["PetShop El Ancla", "Veterinaria Costa Vet", "Peluquería Playa", "Refugio Mar", "Alimentos La Costa", "Clínica del Tuyú", "Paseos San Bernardo"];
+        const nombresMascotas = ["Simón", "Milo", "Coco", "Rocco", "Toby", "Luna", "Nala", "Olivia"];
+        const razasPerro = ["Mestizo", "Labrador", "Caniche", "Golden", "Galgo"];
+        const razasGato = ["Común Europeo", "Siamés", "Atigrado", "Carey"];
+        const comercios = [
+            { nombre: "PetShop El Ancla", rol: "prestador", rubro: "Pet Shop" },
+            { nombre: "Veterinaria Costa Vet", rol: "profesional", rubro: "Veterinaria" },
+            { nombre: "Peluquería Playa", rol: "prestador", rubro: "Peluquería" },
+            { nombre: "Refugio del Mar", rol: "prestador", rubro: "Refugio" },
+            { nombre: "Alimentos La Costa", rol: "prestador", rubro: "Pet Shop" },
+            { nombre: "Clínica del Tuyú", rol: "profesional", rubro: "Veterinaria" },
+            { nombre: "Paseos San Bernardo", rol: "prestador", rubro: "Paseador" }
+        ];
 
         const random = (arr) => arr[Math.floor(Math.random() * arr.length)];
         const randomNum = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
-        const generarIdUnico = () => "UID-" + Math.random().toString(36).substring(2, 12).toUpperCase();
+        const generarIdUnico = () => "SANDBOX-" + Math.random().toString(36).substring(2, 10).toUpperCase();
 
-        // 1. GENERAR USUARIOS
+        // 1. GENERAR USUARIOS + MASCOTA
         async function seedUsuarios(cantidad) {
-            log(`Generando ${cantidad} usuarios costeros...`, 'warn');
+            log(`Generando ${cantidad} dueños con mascota en la Costa...`, 'warn');
             for (let i = 0; i < cantidad; i++) {
-                const nombre = random(nombresPersonas); const apellido = random(apellidos);
+                const nombre = random(nombresPersonas);
+                const apellido = random(apellidos);
                 const locData = random(ubicacionesCosta);
                 const latVariacion = locData.lat + (Math.random() - 0.5) * 0.01;
                 const lngVariacion = locData.lng + (Math.random() - 0.5) * 0.01;
                 const uid = generarIdUnico();
+                const especie = Math.random() > 0.35 ? "perro" : "gato";
+                const nombreMascota = random(nombresMascotas);
+                const codigoBepy = "BEPY-" + Math.random().toString(36).substring(2, 6).toUpperCase();
 
                 try {
                     await setDoc(doc(db, "usuarios", uid), {
-                        email: `${nombre.toLowerCase()}${randomNum(1,99)}@costa.com`, 
-                        nombre: `${nombre} ${apellido}`, rol: "usuario", 
-                        localidad: locData.nombre, lat: latVariacion, lng: lngVariacion, 
-                        plan: "gratis", fecha_registro: new Date()
+                        email: `${limpiarSlug(nombre)}${randomNum(10, 999)}@sandbox.bepy.ar`,
+                        nombre: `${nombre} ${apellido}`,
+                        rol: "usuario",
+                        localidad: locData.nombre,
+                        lat: latVariacion,
+                        lng: lngVariacion,
+                        plan: Math.random() > 0.7 ? "premium" : "gratis",
+                        fecha_registro: new Date().toISOString(),
+                        es_sandbox: true
                     });
-                    
+
                     await addDoc(collection(db, "mascotas"), {
-                        dueño_uid: uid, nombre: random(nombresPerros), especie: "perro", raza: "Mestizo", 
-                        edad: randomNum(1, 12), codigo_bepy: "BEPY-" + randomNum(1000,9999), estado_sos: false
+                        dueño_uid: uid,
+                        nombre: nombreMascota,
+                        especie,
+                        raza: especie === "perro" ? random(razasPerro) : random(razasGato),
+                        edad: String(randomNum(1, 12)),
+                        peso: String(especie === "perro" ? randomNum(5, 32) : randomNum(3, 7)),
+                        reproduccion: Math.random() > 0.3 ? "castrado" : "entero",
+                        alerta_medica: "",
+                        codigo_bepy: codigoBepy,
+                        estado_sos: false,
+                        fecha_creacion: new Date().toISOString(),
+                        es_sandbox: true
                     });
-                    log(`Usuario en ${locData.nombre} creado.`, 'success');
-                } catch (e) { log(`Error: ${e.message}`, 'error'); }
+
+                    log(`OK: ${nombre} ${apellido} (${locData.nombre}) + ${nombreMascota} [${codigoBepy}]`, 'success');
+                } catch (e) {
+                    log(`Error creando usuario: ${e.message}`, 'error');
+                }
             }
         }
 
-        // 2. GENERAR COMERCIOS (¡CORREGIDO!)
+        // 2. GENERAR COMERCIOS / VETERINARIAS
         async function seedComercios(cantidad) {
-            log(`Generando ${cantidad} comercios/veterinarias costeros...`, 'warn');
+            log(`Generando ${cantidad} comercios/veterinarias...`, 'warn');
             for (let i = 0; i < cantidad; i++) {
-                const nombreComercio = random(comercios) + " " + randomNum(1,10);
-                
-                // Lógica de separación corregida
-                const esVeterinaria = nombreComercio.includes("Vet") || nombreComercio.includes("Clínica");
-                const rolAsignado = esVeterinaria ? "profesional" : "prestador";
-                const rubroAsignado = esVeterinaria ? "veterinaria" : random(["petshop", "paseador", "guarderia"]);
-                const prefijoEmail = esVeterinaria ? "vet" : "comercio";
-
+                const plantilla = random(comercios);
+                const nombreComercio = `${plantilla.nombre} #${randomNum(1, 99)}`;
                 const locData = random(ubicacionesCosta);
                 const latVariacion = locData.lat + (Math.random() - 0.5) * 0.01;
                 const lngVariacion = locData.lng + (Math.random() - 0.5) * 0.01;
                 const uid = generarIdUnico();
+                const email = `${plantilla.rol === 'profesional' ? 'vet' : 'comercio'}.${limpiarSlug(nombreComercio)}@sandbox.bepy.ar`;
 
                 try {
-                    // Guardamos en la base de usuarios principal con el ROL CORRECTO
-                    await setDoc(doc(db, "usuarios", uid), { 
-                        email: `${prefijoEmail}@${nombreComercio.replace(/\s+/g, '').toLowerCase()}.com`, 
-                        rol: rolAsignado, localidad: locData.nombre, 
-                        lat: latVariacion, lng: lngVariacion 
+                    await setDoc(doc(db, "usuarios", uid), {
+                        email,
+                        nombre: nombreComercio,
+                        rol: plantilla.rol,
+                        plan: "gratis",
+                        localidad: locData.nombre,
+                        lat: latVariacion,
+                        lng: lngVariacion,
+                        fecha_registro: new Date().toISOString(),
+                        es_sandbox: true
                     });
 
-                    // Guardamos en la colección que corresponde (profesionales o prestadores)
-                    const coleccionDestino = esVeterinaria ? "profesionales" : "prestadores";
-                    await setDoc(doc(db, coleccionDestino, uid), { 
-                        email: `${prefijoEmail}@${nombreComercio.replace(/\s+/g, '').toLowerCase()}.com`, 
-                        nombre_comercio: nombreComercio, tipo: rubroAsignado, localidad: locData.nombre 
+                    const coleccionDestino = plantilla.rol === "profesional" ? "profesionales" : "prestadores";
+                    await setDoc(doc(db, coleccionDestino, uid), {
+                        email,
+                        nombre_comercio: nombreComercio,
+                        tipo: plantilla.rubro,
+                        localidad: locData.nombre,
+                        es_sandbox: true
                     });
 
-                    log(`${rolAsignado.toUpperCase()} ${nombreComercio} en ${locData.nombre} creado.`, 'success');
-                } catch (e) { log(`Error: ${e.message}`, 'error'); }
+                    log(`OK [${plantilla.rol.toUpperCase()}]: ${nombreComercio} (${locData.nombre})`, 'success');
+                } catch (e) {
+                    log(`Error creando comercio: ${e.message}`, 'error');
+                }
             }
         }
 
         // 3. GENERAR ADOPCIONES
         async function seedAdopciones(cantidad) {
-            log(`Publicando ${cantidad} adopciones...`, 'warn');
+            log(`Publicando ${cantidad} adopciones de prueba...`, 'warn');
             for (let i = 0; i < cantidad; i++) {
+                const loc = random(ubicacionesCosta).nombre;
+                const nombreAnimal = random(nombresMascotas);
+                const especie = Math.random() > 0.4 ? "perro" : "gato";
                 try {
                     await addDoc(collection(db, "adopciones"), {
-                        mascota_nombre: random(nombresPerros), refugio_nombre: "Refugio " + random(ubicacionesCosta).nombre, 
-                        estado: "disponible", fecha_publicacion: new Date().toISOString()
+                        mascota_nombre: nombreAnimal,
+                        especie,
+                        refugio_nombre: `Refugio ${loc}`,
+                        localidad: loc,
+                        descripcion: "Mascota de prueba generada desde Bepy Sandbox.",
+                        estado: "disponible",
+                        fecha_publicacion: new Date().toISOString(),
+                        es_sandbox: true
                     });
-                    log(`Adopción publicada con éxito.`, 'success');
-                } catch (e) { log(`Error: ${e.message}`, 'error'); }
+                    log(`OK Adopción: ${nombreAnimal} (${loc})`, 'success');
+                } catch (e) {
+                    log(`Error adopción: ${e.message}`, 'error');
+                }
             }
         }
 
-        // 4. SIMULAR S.O.S
+        // 4. SIMULAR S.O.S. (SOLO SOBRE MASCOTAS SANDBOX)
         async function simularSOS(cantidad) {
-            log(`Activando ${cantidad} Alertas S.O.S...`, 'warn');
+            log(`Buscando mascotas SANDBOX para simular ${cantidad} alertas S.O.S...`, 'warn');
             try {
-                const snapshot = await getDocs(query(collection(db, "mascotas"), limit(20)));
-                if(snapshot.empty) { log("No hay mascotas para perder. Generá usuarios.", "error"); return; }
-                
+                const q = query(collection(db, "mascotas"), where("es_sandbox", "==", true), limit(30));
+                const snapshot = await getDocs(q);
+
+                if (snapshot.empty) {
+                    log("No hay mascotas sandbox disponibles. Generá usuarios de prueba primero.", "error");
+                    return;
+                }
+
                 let afectadas = 0;
                 for (let i = 0; i < snapshot.docs.length && afectadas < cantidad; i++) {
                     const docMascota = snapshot.docs[i];
-                    if (!docMascota.data().estado_sos) {
+                    const data = docMascota.data();
+                    if (!data.estado_sos) {
                         const locData = random(ubicacionesCosta);
+                        const lat = locData.lat + (Math.random() - 0.5) * 0.01;
+                        const lng = locData.lng + (Math.random() - 0.5) * 0.01;
+
                         await updateDoc(doc(db, "mascotas", docMascota.id), { estado_sos: true });
-                        await addDoc(collection(db, "alertas_sos"), { 
-                            mascota_id: docMascota.id, mascota_nombre: docMascota.data().nombre,
-                            ubicacion: locData.nombre, lat: locData.lat, lng: locData.lng, 
-                            fecha_activacion: new Date(), estado: "Activa" 
+                        await addDoc(collection(db, "alertas_sos"), {
+                            mascota_id: docMascota.id,
+                            mascota_nombre: data.nombre,
+                            codigo_bepy: data.codigo_bepy || '',
+                            ubicacion: locData.nombre,
+                            lat,
+                            lng,
+                            fecha_activacion: new Date().toISOString(),
+                            estado: "Activa",
+                            es_sandbox: true
                         });
-                        log(`¡S.O.S! ${docMascota.data().nombre} reportado en ${locData.nombre}`, 'error');
+                        log(`¡S.O.S.! ${data.nombre} [${data.codigo_bepy}] reportado en ${locData.nombre}`, 'error');
                         afectadas++;
                     }
                 }
-            } catch (e) { log(`Error SOS: ${e.message}`, 'error'); }
+
+                if (afectadas === 0) {
+                    log("Todas las mascotas sandbox ya tenían S.O.S. activo.", "warn");
+                }
+            } catch (e) {
+                log(`Error S.O.S.: ${e.message}`, 'error');
+            }
         }
 
-        // ASIGNACIÓN DE BOTONES LEYENDO LOS INPUTS
-        document.getElementById('btn-seed-usuarios').addEventListener('click', () => seedUsuarios(parseInt(document.getElementById('cant-usuarios').value)));
-        document.getElementById('btn-seed-comercios').addEventListener('click', () => seedComercios(parseInt(document.getElementById('cant-comercios').value)));
-        document.getElementById('btn-seed-adopciones').addEventListener('click', () => seedAdopciones(parseInt(document.getElementById('cant-adopciones').value)));
-        document.getElementById('btn-seed-sos').addEventListener('click', () => simularSOS(parseInt(document.getElementById('cant-sos').value)));
-        
-        // BOTÓN 5 EXACTOS
-        document.getElementById('btn-seed-masivo').addEventListener('click', async () => {
-            log("--- INYECTANDO EXACTAMENTE 5 DE CADA UNO ---", "warn");
-            await seedUsuarios(5); await seedComercios(5); await seedAdopciones(5); await simularSOS(5);
-            log("--- PROCESO FINALIZADO ---", "success");
-        });
+        // 5. LIMPIEZA TOTAL DE DATOS SANDBOX (PROTEGE DATOS REALES)
+        async function limpiarDatosSandbox() {
+            if (!confirm("¿Borrar TODOS los documentos generados por el Laboratorio (es_sandbox: true)? Los datos reales NO se verán afectados.")) return;
+
+            const colecciones = ["usuarios", "mascotas", "profesionales", "prestadores", "adopciones", "alertas_sos"];
+            let totalEliminados = 0;
+            log("--- INICIANDO LIMPIEZA DE DATOS SANDBOX ---", "warn");
+
+            for (const col of colecciones) {
+                try {
+                    const snap = await getDocs(query(collection(db, col), where("es_sandbox", "==", true)));
+                    for (const d of snap.docs) {
+                        await deleteDoc(doc(db, col, d.id));
+                        totalEliminados++;
+                    }
+                    if (snap.size > 0) {
+                        log(`Eliminados ${snap.size} registros de prueba en '${col}'.`, 'info');
+                    }
+                } catch (e) {
+                    log(`Error limpiando '${col}': ${e.message}`, 'error');
+                }
+            }
+
+            log(`--- LIMPIEZA FINALIZADA (${totalEliminados} registros borrados) ---`, "success");
+        }
+
+        // EVENTOS CON BLOQUEO ANTI DOBLE CLIC
+        async function ejecutarSeguro(fn) {
+            setBotonesBloqueados(true);
+            try { await fn(); }
+            finally { setBotonesBloqueados(false); }
+        }
+
+        document.getElementById('btn-seed-usuarios').addEventListener('click', () =>
+            ejecutarSeguro(() => seedUsuarios(leerCantidad('cant-usuarios', 50)))
+        );
+        document.getElementById('btn-seed-comercios').addEventListener('click', () =>
+            ejecutarSeguro(() => seedComercios(leerCantidad('cant-comercios', 20)))
+        );
+        document.getElementById('btn-seed-adopciones').addEventListener('click', () =>
+            ejecutarSeguro(() => seedAdopciones(leerCantidad('cant-adopciones', 20)))
+        );
+        document.getElementById('btn-seed-sos').addEventListener('click', () =>
+            ejecutarSeguro(() => simularSOS(leerCantidad('cant-sos', 5)))
+        );
+        document.getElementById('btn-seed-masivo').addEventListener('click', () =>
+            ejecutarSeguro(async () => {
+                log("--- INYECTANDO 5 DE CADA UNO ---", "warn");
+                await seedUsuarios(5);
+                await seedComercios(5);
+                await seedAdopciones(5);
+                await simularSOS(5);
+                log("--- LOTE COMPLETADO ---", "success");
+            })
+        );
+        document.getElementById('btn-limpiar-sandbox').addEventListener('click', () =>
+            ejecutarSeguro(limpiarDatosSandbox)
+        );
     </script>
 </body>
 </html>
