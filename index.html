@@ -18,6 +18,7 @@
             --bg: #f8fafc;
             --accent: #f59e0b;
             --danger: #ef4444;
+            --danger-dark: #b91c1c;
             --success: #10b981;
             --border: #e2e8f0;
         }
@@ -62,11 +63,11 @@
 
         .nav-links {
             display: flex;
-            gap: 24px;
+            gap: 20px;
             align-items: center;
         }
 
-        .nav-links a {
+        .nav-links a.nav-item {
             text-decoration: none;
             color: var(--slate);
             font-weight: 600;
@@ -74,7 +75,64 @@
             transition: 0.2s;
         }
 
-        .nav-links a:hover { color: var(--primary); }
+        .nav-links a.nav-item:hover { color: var(--primary); }
+
+        .btn-radar-nav {
+            text-decoration: none;
+            background: #fef2f2;
+            color: var(--danger-dark) !important;
+            border: 1.5px solid #fecaca;
+            padding: 8px 14px;
+            border-radius: 10px;
+            font-weight: 800;
+            font-size: 0.88rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: 0.25s;
+        }
+
+        .btn-radar-nav:hover {
+            background: var(--danger);
+            color: white !important;
+            border-color: var(--danger);
+            transform: translateY(-2px);
+        }
+
+        .dot-live-sos {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--danger);
+            display: inline-block;
+            animation: latidoSos 1.4s infinite;
+        }
+
+        .btn-radar-nav:hover .dot-live-sos { background: white; }
+
+        .badge-sos-count {
+            background: var(--danger);
+            color: white;
+            font-size: 0.72rem;
+            font-weight: 800;
+            min-width: 20px;
+            height: 20px;
+            padding: 0 6px;
+            border-radius: 99px;
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-radar-nav:hover .badge-sos-count {
+            background: white;
+            color: var(--danger-dark);
+        }
+
+        @keyframes latidoSos {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.35); opacity: 0.65; }
+        }
 
         .btn-ingresar {
             background: var(--dark);
@@ -148,9 +206,9 @@
         }
 
         .btn-main {
-            padding: 15px 28px;
+            padding: 15px 26px;
             border-radius: 14px;
-            font-size: 1.05rem;
+            font-size: 1.02rem;
             font-weight: 700;
             cursor: pointer;
             text-decoration: none;
@@ -172,15 +230,22 @@
             transform: translateY(-2px);
         }
 
-        .btn-secundario {
-            background: white;
-            color: var(--dark);
-            border-color: var(--border);
+        .btn-sos-hero {
+            background: #fef2f2;
+            color: var(--danger-dark);
+            border-color: #fecaca;
         }
 
-        .btn-secundario:hover {
-            border-color: var(--primary);
-            color: var(--primary);
+        .btn-sos-hero:hover {
+            background: var(--danger);
+            color: white;
+            border-color: var(--danger);
+            transform: translateY(-2px);
+        }
+
+        .btn-sos-hero:hover .badge-sos-count {
+            background: white;
+            color: var(--danger-dark);
         }
 
         .hero-checks {
@@ -370,7 +435,7 @@
             font-weight: 800;
         }
 
-        /* PANTALLA 2: RADAR SOS (100% CSS, SIN APIS EXTERNAS) */
+        /* PANTALLA 2: RADAR SOS */
         .slide-sos {
             background: #0f172a;
             color: white;
@@ -891,7 +956,10 @@
 
         /* ================= RESPONSIVE ================= */
         @media (max-width: 900px) {
-            .nav-links a { display: none; }
+            .nav-links a.nav-item { display: none; }
+            .nav-links { gap: 10px; }
+            .btn-radar-nav { padding: 8px 11px; font-size: 0.82rem; }
+            .btn-ingresar { padding: 9px 14px; font-size: 0.85rem; }
             .hero {
                 flex-direction: column;
                 text-align: center;
@@ -911,12 +979,17 @@
     <nav>
         <a href="#" class="logo"><i class="fa-solid fa-paw"></i> Bepy</a>
         <div class="nav-links">
-            <a href="#servicios">Servicios</a>
-            <a href="#red">Costa Atlántica</a>
-            <a href="#faq">Preguntas</a>
-            <a href="#contacto">Contacto</a>
+            <a href="#servicios" class="nav-item">Servicios</a>
+            <a href="#red" class="nav-item">Costa Atlántica</a>
+            <a href="#faq" class="nav-item">Preguntas</a>
+            <a href="#contacto" class="nav-item">Contacto</a>
+            <a href="perdidos.html" class="btn-radar-nav">
+                <span class="dot-live-sos"></span>
+                <span>Radar S.O.S.</span>
+                <span class="badge-sos-count" id="badge-sos-nav">0</span>
+            </a>
             <button class="btn-ingresar" onclick="abrirModalAuth('login')">
-                <i class="fa-solid fa-right-to-bracket"></i> Iniciar Sesión
+                <i class="fa-solid fa-right-to-bracket"></i> Ingresar
             </button>
         </div>
     </nav>
@@ -933,8 +1006,9 @@
                 <button class="btn-main btn-primario" onclick="abrirModalAuth('registro')">
                     Unite a Bepy Gratis <i class="fa-solid fa-arrow-right"></i>
                 </button>
-                <a href="#servicios" class="btn-main btn-secundario">
-                    Ver servicios
+                <a href="perdidos.html" class="btn-main btn-sos-hero">
+                    <i class="fa-solid fa-satellite-dish"></i> Mascotas Perdidas
+                    <span class="badge-sos-count" id="badge-sos-hero">0</span>
                 </a>
             </div>
             <div class="hero-checks">
@@ -1308,7 +1382,7 @@
         });
     </script>
 
-    <!-- ================= SCRIPT 2: FIREBASE AUTH + REDIRECCIÓN POR ROL ================= -->
+    <!-- ================= SCRIPT 2: FIREBASE AUTH + RADAR EN VIVO ================= -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
         import {
@@ -1324,6 +1398,9 @@
             setDoc,
             collection,
             addDoc,
+            query,
+            where,
+            onSnapshot,
             serverTimestamp
         } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
@@ -1336,6 +1413,22 @@
         const app = initializeApp(firebaseConfig);
         const auth = getAuth(app);
         const db = getFirestore(app, "bepy-data");
+
+        // CONTADOR EN VIVO DE MASCOTAS PERDIDAS (RADAR S.O.S.)
+        const qSos = query(collection(db, "mascotas"), where("estado_sos", "==", true));
+        onSnapshot(qSos, (snapshot) => {
+            const total = snapshot.size;
+            ['badge-sos-nav', 'badge-sos-hero'].forEach(id => {
+                const el = document.getElementById(id);
+                if (!el) return;
+                if (total > 0) {
+                    el.textContent = total;
+                    el.style.display = 'inline-flex';
+                } else {
+                    el.style.display = 'none';
+                }
+            });
+        }, (err) => console.warn("Radar S.O.S. contador:", err.code));
 
         function redirigirSegunRol(rolRaw) {
             const rol = (rolRaw || 'usuario').toString().toLowerCase().trim();
