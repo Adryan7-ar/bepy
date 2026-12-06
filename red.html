@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bepy | Red Comercial, Veterinarias y Adopciones</title>
+    <meta name="theme-color" content="#0f172a">
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #0ea5e9;
+            --primary-dark: #0284c7;
+            --bepy-cyan: #54b2cc;
+            --bg: #e2f4f2;
+            --dark: #0f172a;
+            --slate: #475569;
+            --muted: #64748b;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --border: #e2e8f0;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--dark);
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* BARRA SUPERIOR */
+        .navbar {
+            background: var(--dark);
+            color: white;
+            padding: 15px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.2);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: white;
+            font-weight: 900;
+            font-size: 1.35rem;
+        }
+        .brand i { color: var(--primary); }
+
+        .nav-actions {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .btn-nav {
+            background: rgba(255, 255, 255, 0.12);
+            color: white;
+            text-decoration: none;
+            padding: 9px 14px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 0.86rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            transition: 0.2s;
+        }
+        .btn-nav:hover { background: var(--primary); }
+        .btn-nav.primario { background: var(--primary); }
+        .btn-nav.primario:hover { background: var(--primary-dark); }
+
+        /* CABECERA Y PESTAÑAS */
+        .hero {
+            max-width: 1120px;
+            width: 100%;
+            margin: 24px auto 0 auto;
+            padding: 0 20px;
+        }
+
+        .hero-card {
+            background: white;
+            border-radius: 22px;
+            padding: 24px;
+            box-shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
+            border-top: 5px solid var(--primary);
+        }
+
+        .hero-card h1 {
+            margin: 0 0 6px 0;
+            font-size: 1.7rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .hero-card p {
+            margin: 0 0 20px 0;
+            color: var(--muted);
+            font-size: 0.95rem;
+        }
+
+        .tabs-red {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        .tab-btn {
+            background: #f1f5f9;
+            border: 2px solid transparent;
+            color: var(--slate);
+            padding: 13px 12px;
+            border-radius: 14px;
+            font-weight: 800;
+            font-size: 0.92rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            font-family: inherit;
+            transition: 0.2s;
+        }
+        .tab-btn:hover { background: #e2e8f0; }
+        .tab-btn.activo {
+            background: #e0f2fe;
+            color: var(--primary-dark);
+            border-color: var(--primary);
+        }
+        .tab-count {
+            background: white;
+            color: var(--dark);
+            font-size: 0.74rem;
+            padding: 2px 8px;
+            border-radius: 99px;
+        }
+
+        .buscador-wrap {
+            position: relative;
+        }
+        .buscador-wrap i {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #94a3b8;
+        }
+        .buscador-wrap input {
+            width: 100%;
+            padding: 12px 14px 12px 42px;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            font-size: 0.95rem;
+            font-family: inherit;
+            outline: none;
+        }
+        .buscador-wrap input:focus { border-color: var(--primary); }
+
+        /* GRILLA DE TARJETAS */
+        .contenedor-red {
+            max-width: 1120px;
+            width: 100%;
+            margin: 24px auto 40px auto;
+            padding: 0 20px;
+            flex: 1;
+        }
+
+        .grid-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .card-red {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            box-shadow: 0 8px 22px rgba(15, 23, 42, 0.06);
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.2s;
+        }
+        .card-red:hover { transform: translateY(-4px); }
+
+        .card-media {
+            height: 180px;
+            background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--primary-dark);
+            font-size: 3.4rem;
+            position: relative;
+            overflow: hidden;
+        }
+        .card-media img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .pill-cat {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: rgba(15, 23, 42, 0.82);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 8px;
+            font-size: 0.74rem;
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+
+        .pill-promo {
+            position: absolute;
+            bottom: 12px;
+            right: 12px;
+            background: #fef3c7;
+            color: #92400e;
+            border: 1px solid #fde68a;
+            padding: 5px 10px;
+            border-radius: 8px;
+            font-size: 0.76rem;
+            font-weight: 800;
+        }
+
+        .card-body {
+            padding: 18px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .card-body h3 {
+            margin: 0;
+            font-size: 1.22rem;
+            color: var(--dark);
+            text-transform: capitalize;
+        }
+
+        .card-sub {
+            font-size: 0.84rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin: 0;
+        }
+
+        .card-desc {
+            font-size: 0.88rem;
+            color: var(--slate);
+            line-height: 1.45;
+            margin: 4px 0 0 0;
+        }
+
+        .meta-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            font-size: 0.85rem;
+            color: var(--muted);
+            margin-top: 2px;
+        }
+        .meta-row i {
+            color: var(--bepy-cyan);
+            width: 16px;
+            text-align: center;
+            margin-top: 3px;
+            flex-shrink: 0;
+        }
+
+        .card-footer {
+            padding: 0 18px 18px 18px;
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn-contacto {
+            flex: 1;
+            background: var(--success);
+            color: white;
+            text-decoration: none;
+            padding: 11px 14px;
+            border-radius: 12px;
+            font-weight: 800;
+            font-size: 0.88rem;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            transition: 0.2s;
+        }
+        .btn-contacto:hover { background: #059669; }
+        .btn-contacto.secundario {
+            background: var(--dark);
+        }
+        .btn-contacto.secundario:hover { background: #1e293b; }
+
+        .estado-centro {
+            background: white;
+            border-radius: 20px;
+            padding: 46px 24px;
+            text-align: center;
+            box-shadow: 0 8px 20px rgba(15, 23, 42, 0.05);
+        }
+        .estado-centro i { font-size: 3rem; margin-bottom: 12px; color: var(--primary); }
+        .estado-centro h3 { margin: 0 0 6px 0; }
+        .estado-centro p { margin: 0; color: var(--muted); font-size: 0.94rem; }
+
+        footer {
+            text-align: center;
+            padding: 18px;
+            color: var(--muted);
+            font-size: 0.82rem;
+        }
+
+        @media (max-width: 680px) {
+            .tabs-red { grid-template-columns: 1fr; }
+            .hero, .contenedor-red { padding: 0 14px; }
+            .hero-card { padding: 18px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="index.html" class="brand"><i class="fa-solid fa-paw"></i> Bepy Red</a>
+        <div class="nav-actions">
+            <a href="perdidos.html" class="btn-nav"><i class="fa-solid fa-satellite-dish"></i> Radar S.O.S.</a>
+            <a href="panel-usuario.html" class="btn-nav primario"><i class="fa-solid fa-id-card"></i> Mi Panel</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-card">
+            <h1><i class="fa-solid fa-store" style="color: var(--primary);"></i> Red Comercial y Adopciones</h1>
+            <p>Encontrá veterinarias adheridas, petshops con beneficios Bepy y mascotas buscando familia en tu zona.</p>
+
+            <div class="tabs-red">
+                <button type="button" class="tab-btn activo" data-tab="profesionales">
+                    <i class="fa-solid fa-user-doctor"></i> Veterinarias
+                    <span class="tab-count" id="count-profesionales">0</span>
+                </button>
+                <button type="button" class="tab-btn" data-tab="prestadores">
+                    <i class="fa-solid fa-bag-shopping"></i> Comercios
+                    <span class="tab-count" id="count-prestadores">0</span>
+                </button>
+                <button type="button" class="tab-btn" data-tab="adopciones">
+                    <i class="fa-solid fa-heart"></i> Adopciones
+                    <span class="tab-count" id="count-adopciones">0</span>
+                </button>
+            </div>
+
+            <div class="buscador-wrap">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="input-busqueda" placeholder="Buscar por nombre, localidad, especialidad o rubro...">
+            </div>
+        </div>
+    </section>
+
+    <main class="contenedor-red">
+        <div id="contenedor-resultados">
+            <div class="estado-centro">
+                <i class="fa-solid fa-circle-notch fa-spin"></i>
+                <h3>Cargando la Red Bepy...</h3>
+                <p>Consultando profesionales, comercios y adopciones en vivo.</p>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        Red Comunitaria y Comercial Bepy • www.bepy.com.ar
+    </footer>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import {
+            getFirestore,
+            collection,
+            onSnapshot
+        } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyBoTDAAebxyRcg0-qneHllYHC7IE-wI68Y",
+            authDomain: "bepy-salud-mascota.firebaseapp.com",
+            projectId: "bepy-salud-mascota"
+        };
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app, "bepy-data");
+
+        const datosRed = {
+            profesionales: [],
+            prestadores: [],
+            adopciones: []
+        };
+
+        let tabActual = 'profesionales';
+        let textoBusqueda = '';
+
+        function esc(texto) {
+            return String(texto ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function limpiarTelefono(tel) {
+            return String(tel || '').replace(/[^\d]/g, '');
+        }
+
+        function escucharColeccion(nombre) {
+            onSnapshot(collection(db, nombre), (snapshot) => {
+                const items = [];
+                snapshot.forEach(d => items.push({ id: d.id, ...d.data() }));
+                datosRed[nombre] = items;
+                const badge = document.getElementById(`count-${nombre}`);
+                if (badge) badge.textContent = items.length;
+                if (tabActual === nombre) renderizarTab();
+            }, (err) => console.error(`Error leyendo ${nombre}:`, err));
+        }
+
+        escucharColeccion('profesionales');
+        escucharColeccion('prestadores');
+        escucharColeccion('adopciones');
+
+        function renderizarTab() {
+            const cont = document.getElementById('contenedor-resultados');
+            const lista = datosRed[tabActual] || [];
+
+            const filtrados = lista.filter(item => {
+                if (!textoBusqueda) return true;
+                const bolsa = JSON.stringify(item).toLowerCase();
+                return bolsa.includes(textoBusqueda);
+            });
+
+            if (filtrados.length === 0) {
+                const textosVacios = {
+                    profesionales: {
+                        titulo: "Aún no hay veterinarias publicadas",
+                        desc: "Cuando las clínicas se registren desde su panel profesional, aparecerán automáticamente acá."
+                    },
+                    prestadores: {
+                        titulo: "Aún no hay comercios publicados",
+                        desc: "Petshops, peluquerías y guarderías adheridas aparecerán acá con sus beneficios Bepy."
+                    },
+                    adopciones: {
+                        titulo: "No hay mascotas en adopción cargadas",
+                        desc: "Cuando un refugio o usuario publique una mascota en adopción, la vas a ver acá en tiempo real."
+                    }
+                };
+                const v = textosVacios[tabActual];
+                cont.innerHTML = `
+                    <div class="estado-centro">
+                        <i class="fa-solid fa-paw"></i>
+                        <h3>${textoBusqueda ? 'Sin resultados para tu búsqueda' : v.titulo}</h3>
+                        <p>${textoBusqueda ? 'Probá con otra palabra o localidad.' : v.desc}</p>
+                    </div>`;
+                return;
+            }
+
+            cont.innerHTML = `<div class="grid-cards">${filtrados.map(item => {
+                if (tabActual === 'profesionales') return cardProfesional(item);
+                if (tabActual === 'prestadores') return cardPrestador(item);
+                return cardAdopcion(item);
+            }).join('')}</div>`;
+        }
+
+        function cardProfesional(p) {
+            const nombre = p.clinica || p.nombre || 'Veterinaria Adherida';
+            const esp = p.especialidad || (p.matricula ? `Mat. ${p.matricula}` : 'Clínica Veterinaria');
+            const loc = p.direccion || p.localidad || 'Costa Atlántica';
+            const horario = p.horarios || p.horario || 'Consultar turnos';
+            const tel = limpiarTelefono(p.whatsapp || p.telefono);
+            const foto = p.fotoBase64 || p.logoUrl || '';
+
+            const btnAccion = tel
+                ? `<a class="btn-contacto" href="https://wa.me/${tel}?text=${encodeURIComponent('Hola! Te contacto desde la Red Bepy.')}" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp"></i> Consultar turno</a>`
+                : `<a class="btn-contacto secundario" href="index.html#contacto"><i class="fa-solid fa-envelope"></i> Contactar vía Bepy</a>`;
+
+            return `
+                <article class="card-red">
+                    <div class="card-media">
+                        ${foto ? `<img src="${foto}" alt="${esc(nombre)}">` : `<i class="fa-solid fa-user-doctor"></i>`}
+                        <span class="pill-cat">Veterinaria</span>
+                    </div>
+                    <div class="card-body">
+                        <h3>${esc(nombre)}</h3>
+                        <p class="card-sub">${esc(esp)}</p>
+                        <div class="meta-row"><i class="fa-solid fa-location-dot"></i><span>${esc(loc)}</span></div>
+                        <div class="meta-row"><i class="fa-solid fa-clock"></i><span>${esc(horario)}</span></div>
+                        ${p.guardia ? `<div class="meta-row"><i class="fa-solid fa-truck-medical" style="color:var(--danger);"></i><span><strong>Guardia 24 hs</strong></span></div>` : ''}
+                    </div>
+                    <div class="card-footer">${btnAccion}</div>
+                </article>`;
+        }
+
+        function cardPrestador(c) {
+            const nombre = c.nombre_comercio || c.nombre || 'Comercio Adherido';
+            const rubro = c.rubro || c.categoria || 'Petshop / Servicios';
+            const loc = c.direccion || c.localidad || 'Costa Atlántica';
+            const promo = c.beneficio || c.descuento || c.promo || '';
+            const desc = c.descripcion || '';
+            const tel = limpiarTelefono(c.whatsapp || c.telefono);
+            const foto = c.fotoBase64 || c.logoUrl || '';
+
+            const btnAccion = tel
+                ? `<a class="btn-contacto" href="https://wa.me/${tel}?text=${encodeURIComponent('Hola! Vi tu comercio en Bepy.')}" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp"></i> Escribir por WhatsApp</a>`
+                : `<a class="btn-contacto secundario" href="index.html#contacto"><i class="fa-solid fa-store"></i> Ver en Bepy</a>`;
+
+            return `
+                <article class="card-red">
+                    <div class="card-media">
+                        ${foto ? `<img src="${foto}" alt="${esc(nombre)}">` : `<i class="fa-solid fa-store"></i>`}
+                        <span class="pill-cat">${esc(rubro)}</span>
+                        ${promo ? `<span class="pill-promo"><i class="fa-solid fa-tag"></i> ${esc(promo)}</span>` : ''}
+                    </div>
+                    <div class="card-body">
+                        <h3>${esc(nombre)}</h3>
+                        <div class="meta-row"><i class="fa-solid fa-location-dot"></i><span>${esc(loc)}</span></div>
+                        ${desc ? `<p class="card-desc">${esc(desc)}</p>` : ''}
+                    </div>
+                    <div class="card-footer">${btnAccion}</div>
+                </article>`;
+        }
+
+        function cardAdopcion(a) {
+            const nombre = a.nombre || 'En Adopción';
+            const especie = a.especie || 'Mascota';
+            const edad = a.edad ? `${a.edad}` : 'Edad a consultar';
+            const loc = a.localidad || a.ubicacion || 'Costa Atlántica';
+            const desc = a.descripcion || a.historia || 'Busca una familia responsable.';
+            const tel = limpiarTelefono(a.whatsapp || a.telefono || a.contacto);
+            const foto = a.fotoBase64 || a.fotoUrl || '';
+
+            const btnAccion = tel
+                ? `<a class="btn-contacto" href="https://wa.me/${tel}?text=${encodeURIComponent(`Hola! Vi a ${nombre} en Adopciones de Bepy y me gustaría conocer más.`)}" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp"></i> Quiero adoptar</a>`
+                : `<a class="btn-contacto secundario" href="index.html#contacto"><i class="fa-solid fa-heart"></i> Consultar adopción</a>`;
+
+            return `
+                <article class="card-red">
+                    <div class="card-media">
+                        ${foto ? `<img src="${foto}" alt="${esc(nombre)}">` : `<i class="fa-solid ${especie.toLowerCase() === 'gato' ? 'fa-cat' : 'fa-dog'}"></i>`}
+                        <span class="pill-cat" style="background: var(--success);">En Adopción</span>
+                    </div>
+                    <div class="card-body">
+                        <h3>${esc(nombre)}</h3>
+                        <p class="card-sub">${esc(especie)} • ${esc(edad)}</p>
+                        <div class="meta-row"><i class="fa-solid fa-location-dot"></i><span>${esc(loc)}</span></div>
+                        <p class="card-desc">${esc(desc)}</p>
+                    </div>
+                    <div class="card-footer">${btnAccion}</div>
+                </article>`;
+        }
+
+        // Eventos de pestañas y buscador
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('activo'));
+                btn.classList.add('activo');
+                tabActual = btn.getAttribute('data-tab');
+                renderizarTab();
+            });
+        });
+
+        document.getElementById('input-busqueda').addEventListener('input', (e) => {
+            textoBusqueda = e.target.value.trim().toLowerCase();
+            renderizarTab();
+        });
+    </script>
+</body>
+</html>
