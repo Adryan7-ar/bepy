@@ -109,6 +109,19 @@
             flex-wrap: wrap;
         }
 
+        .btn-red-link {
+            background: #f0f9ff;
+            color: var(--primary-dark);
+            border: 1px solid #bae6fd;
+            padding: 8px 13px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 0.85rem;
+            transition: 0.2s;
+        }
+        .btn-red-link:hover { background: var(--primary); color: white; border-color: var(--primary); }
+
         .btn-ceo-atajo {
             display: none;
             background: var(--dark);
@@ -309,6 +322,30 @@
             font-weight: bold;
         }
 
+        /* PREVIEW DE FOTOS */
+        .preview-row {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 14px;
+            flex-wrap: wrap;
+        }
+        .preview-thumb {
+            width: 72px;
+            height: 72px;
+            border-radius: 12px;
+            background: #e2e8f0;
+            border: 2px solid var(--border);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #64748b;
+            font-size: 1.7rem;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+        .preview-thumb img { width: 100%; height: 100%; object-fit: cover; }
+
         /* MODAL PERFIL COMERCIO */
         .modal-overlay {
             display: none;
@@ -326,7 +363,9 @@
             padding: 26px;
             border-radius: 20px;
             width: 100%;
-            max-width: 450px;
+            max-width: 500px;
+            max-height: 90vh;
+            overflow-y: auto;
             position: relative;
             box-shadow: 0 20px 40px rgba(0,0,0,0.2);
         }
@@ -370,6 +409,7 @@
                 </p>
             </div>
             <div class="cabecera-acciones">
+                <a href="red.html" target="_blank" class="btn-red-link"><i class="fa-solid fa-arrow-up-right-from-square"></i> Ver en Red</a>
                 <a href="panel-admin.html" id="btn-ceo-atajo" class="btn-ceo-atajo"><i class="fa-solid fa-chess-king"></i> Panel CEO</a>
                 <button id="btn-editar-perfil" class="btn-config"><i class="fa-solid fa-gear"></i> Mi Comercio</button>
                 <button id="btn-salir" class="btn-salir">Salir</button>
@@ -466,7 +506,15 @@
         <div id="tab-adopciones" class="tab-content">
             <div class="card-modulo">
                 <h3 style="color:#db2777;"><i class="fa-solid fa-heart"></i> Publicar Mascota en Adopción</h3>
-                <p style="color:#64748b; font-size:0.9rem; margin: -6px 0 18px 0;">Buscale un hogar a los rescatados conectando con dueños responsables de la red.</p>
+                <p style="color:#64748b; font-size:0.9rem; margin: -6px 0 18px 0;">Se publica automáticamente en la pestaña <strong>Adopciones</strong> de <strong>red.html</strong>.</p>
+
+                <div class="preview-row">
+                    <div class="preview-thumb" id="adop-foto-preview"><i class="fa-solid fa-paw"></i></div>
+                    <div>
+                        <label style="font-size:0.84rem; font-weight:bold; color:#475569; display:block; margin-bottom:4px;">Foto de la mascota (opcional)</label>
+                        <input type="file" id="adop-foto-input" accept="image/*">
+                    </div>
+                </div>
 
                 <div class="grid-form">
                     <div class="input-group">
@@ -476,10 +524,14 @@
                     <div class="input-group">
                         <label>Especie</label>
                         <select id="adopcion-especie" class="input-form">
-                            <option value="perro">Perro</option>
-                            <option value="gato">Gato</option>
+                            <option value="Perro">Perro</option>
+                            <option value="Gato">Gato</option>
                         </select>
                     </div>
+                </div>
+                <div class="input-group">
+                    <label>Edad aproximada</label>
+                    <input type="text" id="adopcion-edad" class="input-form" placeholder="Ej: 6 meses / 2 años">
                 </div>
                 <div class="input-group">
                     <label>Breve Historia / Descripción</label>
@@ -498,32 +550,61 @@
 
     </div>
 
-    <!-- MODAL CONFIGURACIÓN DE COMERCIO -->
+    <!-- MODAL CONFIGURACIÓN DE COMERCIO (CONECTADO A red.html) -->
     <div id="modal-perfil" class="modal-overlay">
         <div class="modal-content">
             <button class="btn-cerrar-modal" onclick="document.getElementById('modal-perfil').style.display='none'"><i class="fa-solid fa-xmark"></i></button>
             <h3 style="margin-top:0; color: var(--dark);"><i class="fa-solid fa-store" style="color: var(--gold);"></i> Datos de tu Comercio / Refugio</h3>
+            <p style="color:#64748b; font-size:0.86rem; margin-top:-6px; margin-bottom:16px;">Esta ficha es la que ven los vecinos en <strong>red.html</strong>.</p>
+
+            <div class="preview-row">
+                <div class="preview-thumb" id="comercio-foto-preview"><i class="fa-solid fa-store"></i></div>
+                <div>
+                    <label style="font-size:0.84rem; font-weight:bold; color:#475569; display:block; margin-bottom:4px;">Logo o foto del local (opcional)</label>
+                    <input type="file" id="comercio-foto-input" accept="image/*">
+                </div>
+            </div>
 
             <div class="input-group">
                 <label>Nombre comercial *</label>
                 <input type="text" id="perfil-nombre" class="input-form" placeholder="Ej: Pet Shop La Costa">
             </div>
-            <div class="input-group">
-                <label>Rubro</label>
-                <select id="perfil-tipo" class="input-form">
-                    <option value="Pet Shop">Pet Shop</option>
-                    <option value="Peluquería">Peluquería Canina</option>
-                    <option value="Paseador">Paseador / Adiestrador</option>
-                    <option value="Guardería">Guardería / Hotel</option>
-                    <option value="Refugio">Refugio / Rescatista (Habilita Adopciones)</option>
-                </select>
+            <div class="grid-form">
+                <div class="input-group">
+                    <label>Rubro</label>
+                    <select id="perfil-tipo" class="input-form">
+                        <option value="Pet Shop">Pet Shop</option>
+                        <option value="Peluquería">Peluquería Canina</option>
+                        <option value="Paseador">Paseador / Adiestrador</option>
+                        <option value="Guardería">Guardería / Hotel</option>
+                        <option value="Refugio">Refugio / Rescatista (Habilita Adopciones)</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>Localidad *</label>
+                    <input type="text" id="perfil-localidad" class="input-form" placeholder="Ej: Santa Teresita">
+                </div>
+            </div>
+            <div class="grid-form">
+                <div class="input-group">
+                    <label>Dirección</label>
+                    <input type="text" id="perfil-direccion" class="input-form" placeholder="Ej: Calle 32 N° 450">
+                </div>
+                <div class="input-group">
+                    <label>WhatsApp (con código país)</label>
+                    <input type="text" id="perfil-whatsapp" class="input-form" placeholder="Ej: 5492246123456">
+                </div>
             </div>
             <div class="input-group">
-                <label>Localidad *</label>
-                <input type="text" id="perfil-localidad" class="input-form" placeholder="Ej: Santa Teresita">
+                <label>Beneficio / Descuento Bepy (etiqueta destacada)</label>
+                <input type="text" id="perfil-beneficio" class="input-form" placeholder="Ej: 15% OFF con Bepy">
+            </div>
+            <div class="input-group">
+                <label>Descripción breve</label>
+                <textarea id="perfil-descripcion" class="input-form" rows="2" placeholder="Alimentos balanceados, accesorios y envíos en la zona..."></textarea>
             </div>
 
-            <button id="btn-guardar-perfil" class="btn-accion verde"><i class="fa-solid fa-floppy-disk"></i> Guardar Datos</button>
+            <button id="btn-guardar-perfil" class="btn-accion verde"><i class="fa-solid fa-floppy-disk"></i> Guardar y Publicar en la Red</button>
             <p id="msj-perfil" class="feedback-msg"></p>
         </div>
     </div>
@@ -557,10 +638,17 @@
 
         let usuarioActual = null;
         let esAdmin = false;
+        let fotoComercioBase64 = null;
+        let fotoAdopcionBase64 = null;
         let datosComercio = {
             nombre_comercio: 'Mi Comercio',
             localidad: 'Costa Atlántica',
-            tipo: 'Pet Shop'
+            tipo: 'Pet Shop',
+            rubro: 'Pet Shop',
+            direccion: '',
+            whatsapp: '',
+            beneficio: '',
+            descripcion: ''
         };
 
         function esc(texto) {
@@ -576,6 +664,22 @@
             el.style.color = esError ? 'var(--danger)' : 'var(--success)';
             el.innerText = texto;
             setTimeout(() => { if (el.innerText === texto) el.innerText = ''; }, 3500);
+        }
+
+        function comprimirImagen(file, maxW, callback) {
+            const reader = new FileReader();
+            reader.onload = function(ev) {
+                const img = new Image();
+                img.onload = function() {
+                    const canvas = document.createElement('canvas');
+                    canvas.width = maxW;
+                    canvas.height = img.height * (maxW / img.width);
+                    canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+                    callback(canvas.toDataURL('image/jpeg', 0.8));
+                };
+                img.src = ev.target.result;
+            };
+            reader.readAsDataURL(file);
         }
 
         // ==========================================
@@ -625,11 +729,14 @@
                 const docSnap = await getDoc(doc(db, "prestadores", uid));
                 if (docSnap.exists()) {
                     datosComercio = { ...datosComercio, ...docSnap.data() };
+                    if (datosComercio.fotoBase64) fotoComercioBase64 = datosComercio.fotoBase64;
                 } else {
                     datosComercio = {
+                        ...datosComercio,
                         nombre_comercio: userData.nombre || usuarioActual.email.split('@')[0],
                         localidad: userData.localidad || 'Costa Atlántica',
-                        tipo: (userData.rol || '').toLowerCase() === 'refugio' ? 'Refugio' : 'Pet Shop'
+                        tipo: (userData.rol || '').toLowerCase() === 'refugio' ? 'Refugio' : 'Pet Shop',
+                        rubro: (userData.rol || '').toLowerCase() === 'refugio' ? 'Refugio' : 'Pet Shop'
                     };
                 }
                 pintarCabeceraComercio();
@@ -642,17 +749,45 @@
         function pintarCabeceraComercio() {
             document.getElementById('nombre-comercio').innerText = datosComercio.nombre_comercio || 'Mi Comercio';
             document.getElementById('localidad-comercio').innerText = datosComercio.localidad || 'Costa Atlántica';
-            document.getElementById('tipo-comercio').innerText = datosComercio.tipo || 'Prestador';
+            document.getElementById('tipo-comercio').innerText = datosComercio.tipo || datosComercio.rubro || 'Prestador';
 
             const mostrarAdop = (datosComercio.tipo || '').toLowerCase() === 'refugio' || esAdmin;
             document.getElementById('tab-adopciones-btn').style.display = mostrarAdop ? 'block' : 'none';
         }
 
+        // FOTOS
+        document.getElementById('comercio-foto-input').addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            comprimirImagen(file, 320, (base64) => {
+                fotoComercioBase64 = base64;
+                document.getElementById('comercio-foto-preview').innerHTML = `<img src="${base64}" alt="Comercio">`;
+            });
+        });
+
+        document.getElementById('adop-foto-input').addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            comprimirImagen(file, 320, (base64) => {
+                fotoAdopcionBase64 = base64;
+                document.getElementById('adop-foto-preview').innerHTML = `<img src="${base64}" alt="Adopción">`;
+            });
+        });
+
         // MODAL EDITAR COMERCIO
         document.getElementById('btn-editar-perfil').addEventListener('click', () => {
             document.getElementById('perfil-nombre').value = datosComercio.nombre_comercio || '';
-            document.getElementById('perfil-tipo').value = datosComercio.tipo || 'Pet Shop';
+            document.getElementById('perfil-tipo').value = datosComercio.tipo || datosComercio.rubro || 'Pet Shop';
             document.getElementById('perfil-localidad').value = datosComercio.localidad || '';
+            document.getElementById('perfil-direccion').value = datosComercio.direccion || '';
+            document.getElementById('perfil-whatsapp').value = datosComercio.whatsapp || '';
+            document.getElementById('perfil-beneficio').value = datosComercio.beneficio || '';
+            document.getElementById('perfil-descripcion').value = datosComercio.descripcion || '';
+
+            document.getElementById('comercio-foto-preview').innerHTML = fotoComercioBase64
+                ? `<img src="${fotoComercioBase64}" alt="Comercio">`
+                : `<i class="fa-solid fa-store"></i>`;
+
             document.getElementById('modal-perfil').style.display = 'flex';
         });
 
@@ -675,9 +810,16 @@
 
             try {
                 const nuevosDatos = {
+                    uid: usuarioActual.uid,
                     nombre_comercio,
                     tipo,
+                    rubro: tipo,
                     localidad,
+                    direccion: document.getElementById('perfil-direccion').value.trim(),
+                    whatsapp: document.getElementById('perfil-whatsapp').value.trim(),
+                    beneficio: document.getElementById('perfil-beneficio').value.trim(),
+                    descripcion: document.getElementById('perfil-descripcion').value.trim(),
+                    fotoBase64: fotoComercioBase64 || null,
                     email: usuarioActual.email,
                     actualizado_en: new Date().toISOString()
                 };
@@ -794,7 +936,7 @@
                     lista.innerHTML += `
                         <div class="item-listado" style="border-left: 4px solid #db2777;">
                             <div class="item-info">
-                                <h4 style="text-transform:capitalize;">${esc(a.mascota_nombre)} (${esc(a.especie || 'Mascota')})</h4>
+                                <h4 style="text-transform:capitalize;">${esc(a.nombre || a.mascota_nombre)} (${esc(a.especie || 'Mascota')})</h4>
                                 <p>${esc(a.descripcion || 'Sin descripción')}</p>
                                 <p>Estado: ${estadoHtml}</p>
                             </div>
@@ -898,6 +1040,7 @@
         document.getElementById('btn-crear-adopcion').addEventListener('click', async () => {
             const nombre = document.getElementById('adopcion-nombre').value.trim();
             const especie = document.getElementById('adopcion-especie').value;
+            const edad = document.getElementById('adopcion-edad').value.trim();
             const desc = document.getElementById('adopcion-desc').value.trim();
 
             if (!nombre) {
@@ -913,15 +1056,23 @@
                     refugio_id: usuarioActual.uid,
                     refugio_nombre: datosComercio.nombre_comercio,
                     localidad: datosComercio.localidad,
+                    whatsapp: datosComercio.whatsapp || '',
+                    nombre,
                     mascota_nombre: nombre,
                     especie,
+                    edad: edad || 'A consultar',
                     descripcion: desc,
+                    fotoBase64: fotoAdopcionBase64 || null,
                     estado: 'disponible',
                     fecha_publicacion: new Date().toISOString()
                 });
                 document.getElementById('adopcion-nombre').value = "";
+                document.getElementById('adopcion-edad').value = "";
                 document.getElementById('adopcion-desc').value = "";
-                mostrarFeedback('msj-adopcion', '¡Publicado en la Red de Adopción!');
+                document.getElementById('adop-foto-input').value = "";
+                fotoAdopcionBase64 = null;
+                document.getElementById('adop-foto-preview').innerHTML = `<i class="fa-solid fa-paw"></i>`;
+                mostrarFeedback('msj-adopcion', '¡Publicado en la Red de Adopción (red.html)!');
             } catch (e) {
                 console.error(e);
                 mostrarFeedback('msj-adopcion', 'Error al publicar adopción.', true);

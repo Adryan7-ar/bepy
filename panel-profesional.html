@@ -188,6 +188,49 @@
         .stat-card h4 { margin: 0 0 8px 0; color: #64748b; font-size: 0.82rem; text-transform: uppercase; }
         .stat-card .numero { font-size: 2.1rem; font-weight: 900; color: var(--dark); margin: 0; }
 
+        .form-grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        .check-guardia {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            padding: 12px 14px;
+            border-radius: 10px;
+            margin: 6px 0 16px 0;
+            font-weight: 700;
+            color: #991b1b;
+            cursor: pointer;
+        }
+        .check-guardia input { width: 18px; height: 18px; accent-color: var(--danger); }
+
+        .preview-clinica-wrap {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+        }
+        .preview-clinica-img {
+            width: 80px;
+            height: 80px;
+            border-radius: 14px;
+            background: #e2e8f0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            color: #64748b;
+            font-size: 2rem;
+            border: 2px solid var(--border);
+        }
+        .preview-clinica-img img { width: 100%; height: 100%; object-fit: cover; }
+
         /* BUSCADOR CLÍNICO */
         .buscador-box {
             background: white;
@@ -513,8 +556,7 @@
             .nav-link { width: auto; white-space: nowrap; padding: 10px 14px; font-size: 0.88rem; }
             .sidebar-footer { flex-direction: row; margin-top: 12px; }
             main { padding: 18px; }
-            .ficha-body { grid-template-columns: 1fr; }
-            .acciones-medicas { grid-template-columns: 1fr; }
+            .ficha-body, .acciones-medicas, .form-grid-2 { grid-template-columns: 1fr; }
         }
     </style>
 </head>
@@ -535,6 +577,7 @@
             <div class="nav-menu">
                 <button class="nav-link active" id="nav-dashboard" onclick="showSection('dashboard', this)"><i class="fa-solid fa-house"></i> Dashboard</button>
                 <button class="nav-link" id="nav-pacientes" onclick="showSection('pacientes', this)"><i class="fa-solid fa-stethoscope"></i> Fichas Clínicas</button>
+                <button class="nav-link" id="nav-clinica" onclick="showSection('clinica', this)"><i class="fa-solid fa-hospital"></i> Mi Clínica (Red)</button>
                 <button class="nav-link" id="nav-comunidad" onclick="showSection('comunidad', this)"><i class="fa-solid fa-comments"></i> Comunidad</button>
                 <button class="nav-link" id="nav-promos" onclick="showSection('promos', this)"><i class="fa-solid fa-tags"></i> Promociones</button>
             </div>
@@ -566,10 +609,15 @@
 
                 <div class="card">
                     <h3 style="margin-top: 0;"><i class="fa-solid fa-lightbulb" style="color:var(--warning);"></i> Consejos para el Profesional Bepy</h3>
-                    <p style="color: #475569; line-height: 1.6; margin-bottom: 16px;">Mantené actualizados los registros de vacunación y peso. Cada vacuna o consulta que firmás actualiza automáticamente la Libreta Digital y las alertas preventivas en el teléfono del tutor.</p>
-                    <button class="btn-guardar" style="width: auto; background: var(--primary);" onclick="showSection('pacientes', document.getElementById('nav-pacientes'))">
-                        <i class="fa-solid fa-magnifying-glass"></i> Buscar un paciente por Código Bepy
-                    </button>
+                    <p style="color: #475569; line-height: 1.6; margin-bottom: 16px;">Mantené actualizados los registros de vacunación y tu perfil público en <strong>Mi Clínica (Red)</strong> para que los dueños de tu zona te encuentren y saquen turno directo por WhatsApp.</p>
+                    <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                        <button class="btn-guardar" style="width: auto; background: var(--primary);" onclick="showSection('pacientes', document.getElementById('nav-pacientes'))">
+                            <i class="fa-solid fa-magnifying-glass"></i> Buscar paciente por Código Bepy
+                        </button>
+                        <button class="btn-guardar" style="width: auto; background: var(--dark);" onclick="showSection('clinica', document.getElementById('nav-clinica'))">
+                            <i class="fa-solid fa-hospital"></i> Configurar Mi Clínica en la Red
+                        </button>
+                    </div>
                 </div>
             </section>
 
@@ -641,7 +689,85 @@
                 </div>
             </section>
 
-            <!-- SECCIÓN 3: COMUNIDAD BEPY -->
+            <!-- SECCIÓN 3: MI CLÍNICA EN LA RED (CONECTADA A red.html) -->
+            <section id="clinica" class="section">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:16px;">
+                    <h1 style="margin: 0;">Mi Clínica en la Red Bepy 🏥</h1>
+                    <a href="red.html" target="_blank" style="background:var(--dark); color:white; text-decoration:none; padding:10px 15px; border-radius:10px; font-weight:bold; font-size:0.86rem;">
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i> Ver en red.html
+                    </a>
+                </div>
+
+                <div class="card">
+                    <p style="color:#64748b; margin-top:0;">Completá estos datos para aparecer en la guía pública de Veterinarias Adheridas en <strong>bepy.com.ar/red.html</strong>.</p>
+
+                    <div class="preview-clinica-wrap">
+                        <div class="preview-clinica-img" id="clinica-foto-preview">
+                            <i class="fa-solid fa-user-doctor"></i>
+                        </div>
+                        <div>
+                            <label class="input-label">Logo o foto del consultorio (opcional)</label>
+                            <input type="file" id="clinica-foto-input" accept="image/*" style="margin-top:6px;">
+                        </div>
+                    </div>
+
+                    <div class="form-grid-2">
+                        <div>
+                            <label class="input-label">Nombre de la Clínica / Consultorio *</label>
+                            <input type="text" id="cli-clinica" class="input-form" placeholder="Ej: Veterinaria de la Costa">
+                        </div>
+                        <div>
+                            <label class="input-label">Nombre del Profesional *</label>
+                            <input type="text" id="cli-nombre" class="input-form" placeholder="Ej: Dr. Juan Pérez">
+                        </div>
+                    </div>
+
+                    <div class="form-grid-2">
+                        <div>
+                            <label class="input-label">Matrícula Profesional</label>
+                            <input type="text" id="cli-matricula" class="input-form" placeholder="Ej: MP 12345">
+                        </div>
+                        <div>
+                            <label class="input-label">Especialidad</label>
+                            <input type="text" id="cli-especialidad" class="input-form" placeholder="Ej: Clínica General y Cirugía">
+                        </div>
+                    </div>
+
+                    <div class="form-grid-2">
+                        <div>
+                            <label class="input-label">Localidad *</label>
+                            <input type="text" id="cli-localidad" class="input-form" placeholder="Ej: Santa Teresita">
+                        </div>
+                        <div>
+                            <label class="input-label">Dirección</label>
+                            <input type="text" id="cli-direccion" class="input-form" placeholder="Ej: Calle 32 N° 450">
+                        </div>
+                    </div>
+
+                    <div class="form-grid-2">
+                        <div>
+                            <label class="input-label">Horarios de Atención</label>
+                            <input type="text" id="cli-horarios" class="input-form" placeholder="Ej: Lun a Sáb 9 a 19 hs">
+                        </div>
+                        <div>
+                            <label class="input-label">WhatsApp para Turnos (con código país)</label>
+                            <input type="text" id="cli-whatsapp" class="input-form" placeholder="Ej: 5492246123456">
+                        </div>
+                    </div>
+
+                    <label class="check-guardia">
+                        <input type="checkbox" id="cli-guardia">
+                        <span>Ofrecemos Guardia Veterinaria 24 hs</span>
+                    </label>
+
+                    <button id="btn-guardar-clinica" class="btn-guardar" style="background: var(--primary);">
+                        <i class="fa-solid fa-floppy-disk"></i> Publicar / Actualizar Mi Ficha en la Red
+                    </button>
+                    <p id="msj-clinica" style="font-weight: bold; margin: 12px 0 0 0; text-align: center;"></p>
+                </div>
+            </section>
+
+            <!-- SECCIÓN 4: COMUNIDAD BEPY -->
             <section id="comunidad" class="section">
                 <h1 style="margin-top: 0;">Comunidad Bepy 📢</h1>
                 <div class="card">
@@ -654,7 +780,7 @@
                 </div>
             </section>
 
-            <!-- SECCIÓN 4: PROMOCIONES (CONECTADO A FIRESTORE) -->
+            <!-- SECCIÓN 5: PROMOCIONES -->
             <section id="promos" class="section">
                 <h1 style="margin-top: 0;">Promociones de la Clínica 🏷️</h1>
                 <div class="card">
@@ -788,6 +914,7 @@
             getDocs,
             getDoc,
             addDoc,
+            setDoc,
             doc,
             updateDoc,
             deleteDoc
@@ -804,6 +931,7 @@
 
         let profesionalActual = null;
         let perfilProfesional = null;
+        let fotoClinicaBase64 = null;
         let mascotaActualId = null;
         let consultasLocales = [];
 
@@ -846,6 +974,7 @@
                 document.getElementById('pantalla-verificacion').style.display = 'none';
                 document.getElementById('app-shell').style.display = 'flex';
 
+                cargarMiClinica();
                 cargarEstadisticasRed();
                 cargarBlogComunidad();
                 cargarMisPromociones();
@@ -868,7 +997,6 @@
             window.location.href = "index.html";
         });
 
-        // CONTROL DE SECCIONES
         window.showSection = function(id, el) {
             document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
             document.querySelectorAll('.nav-link').forEach(n => n.classList.remove('active'));
@@ -876,11 +1004,107 @@
             if (el) el.classList.add('active');
         };
 
-        // Cerrar modales al hacer clic afuera
         document.querySelectorAll('.modal-overlay').forEach(overlay => {
             overlay.addEventListener('click', (e) => {
                 if (e.target === overlay) overlay.style.display = 'none';
             });
+        });
+
+        // =====================================
+        // 0. MI CLÍNICA EN LA RED (profesionales/{uid})
+        // =====================================
+        async function cargarMiClinica() {
+            try {
+                const snap = await getDoc(doc(db, "profesionales", profesionalActual.uid));
+                if (snap.exists()) {
+                    const p = snap.data();
+                    document.getElementById('cli-clinica').value = p.clinica || '';
+                    document.getElementById('cli-nombre').value = p.nombre || perfilProfesional?.nombre || '';
+                    document.getElementById('cli-matricula').value = p.matricula || '';
+                    document.getElementById('cli-especialidad').value = p.especialidad || '';
+                    document.getElementById('cli-localidad').value = p.localidad || perfilProfesional?.localidad || '';
+                    document.getElementById('cli-direccion').value = p.direccion || '';
+                    document.getElementById('cli-horarios').value = p.horarios || '';
+                    document.getElementById('cli-whatsapp').value = p.whatsapp || '';
+                    document.getElementById('cli-guardia').checked = p.guardia === true;
+                    if (p.matricula) perfilProfesional.matricula = p.matricula;
+                    if (p.fotoBase64) {
+                        fotoClinicaBase64 = p.fotoBase64;
+                        document.getElementById('clinica-foto-preview').innerHTML = `<img src="${p.fotoBase64}" alt="Clínica">`;
+                    }
+                } else {
+                    document.getElementById('cli-nombre').value = perfilProfesional?.nombre || '';
+                    document.getElementById('cli-localidad').value = perfilProfesional?.localidad || '';
+                }
+            } catch (e) {
+                console.warn("No se pudo cargar perfil de clínica:", e);
+            }
+        }
+
+        document.getElementById('clinica-foto-input').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(ev) {
+                const img = new Image();
+                img.onload = function() {
+                    const canvas = document.createElement('canvas');
+                    canvas.width = 320;
+                    canvas.height = img.height * (320 / img.width);
+                    canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+                    fotoClinicaBase64 = canvas.toDataURL('image/jpeg', 0.8);
+                    document.getElementById('clinica-foto-preview').innerHTML = `<img src="${fotoClinicaBase64}" alt="Clínica">`;
+                };
+                img.src = ev.target.result;
+            };
+            reader.readAsDataURL(file);
+        });
+
+        document.getElementById('btn-guardar-clinica').addEventListener('click', async () => {
+            const clinica = document.getElementById('cli-clinica').value.trim();
+            const nombre = document.getElementById('cli-nombre').value.trim();
+            const localidad = document.getElementById('cli-localidad').value.trim();
+            const msj = document.getElementById('msj-clinica');
+
+            if (!clinica || !nombre || !localidad) {
+                msj.style.color = "var(--danger)";
+                msj.innerText = "Completá al menos Nombre de la Clínica, Profesional y Localidad.";
+                return;
+            }
+
+            const btn = document.getElementById('btn-guardar-clinica');
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Guardando...';
+
+            const matricula = document.getElementById('cli-matricula').value.trim();
+            try {
+                await setDoc(doc(db, "profesionales", profesionalActual.uid), {
+                    uid: profesionalActual.uid,
+                    email: profesionalActual.email,
+                    clinica,
+                    nombre,
+                    matricula,
+                    especialidad: document.getElementById('cli-especialidad').value.trim() || 'Clínica Veterinaria',
+                    localidad,
+                    direccion: document.getElementById('cli-direccion').value.trim(),
+                    horarios: document.getElementById('cli-horarios').value.trim(),
+                    whatsapp: document.getElementById('cli-whatsapp').value.trim(),
+                    guardia: document.getElementById('cli-guardia').checked,
+                    fotoBase64: fotoClinicaBase64 || null,
+                    actualizado_en: new Date().toISOString()
+                }, { merge: true });
+
+                if (matricula) perfilProfesional.matricula = matricula;
+                msj.style.color = "var(--success)";
+                msj.innerText = "¡Listo! Tu clínica ya está publicada y visible en red.html.";
+            } catch (e) {
+                console.error(e);
+                msj.style.color = "var(--danger)";
+                msj.innerText = "Error al guardar la ficha de tu clínica.";
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fa-solid fa-floppy-disk"></i> Publicar / Actualizar Mi Ficha en la Red';
+            }
         });
 
         // =====================================
@@ -934,7 +1158,6 @@
             document.getElementById('ficha-reproduccion').innerText = datos.reproduccion || 'Sin definir';
             document.getElementById('link-perfil-publico').href = `perfil-publico.html?id=${encodeURIComponent(datos.codigo_bepy || '')}`;
 
-            // Alerta si el paciente está reportado como PERDIDO (S.O.S.)
             const bannerSos = document.getElementById('banner-sos-container');
             if (datos.estado_sos === true) {
                 bannerSos.innerHTML = `<div class="banner-sos-vet"><i class="fa-solid fa-triangle-exclamation"></i> ATENCIÓN: ESTA MASCOTA TIENE ALERTA S.O.S. ACTIVA (PERDIDA)</div>`;
@@ -1008,10 +1231,12 @@
                     peso: peso || "--"
                 });
 
-                // Si cargó peso actual, actualiza la ficha de la mascota también
+                // Intenta actualizar peso en ficha de mascota sin bloquear si las reglas restringen edición
                 if (peso) {
-                    await updateDoc(doc(db, "mascotas", mascotaActualId), { peso });
-                    document.getElementById('ficha-peso').innerText = `${peso} kg`;
+                    try {
+                        await updateDoc(doc(db, "mascotas", mascotaActualId), { peso });
+                        document.getElementById('ficha-peso').innerText = `${peso} kg`;
+                    } catch (e) { console.warn("Peso registrado solo en consulta:", e.code); }
                 }
 
                 msj.innerText = "¡Consulta guardada y sellada!";
