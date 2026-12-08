@@ -503,11 +503,12 @@
     // ==========================================
     // ANALÍTICA REAL Y ANÓNIMA DE BEPY-DATA
     // ==========================================
-    async function cargarAnaliticaAnonima() {
+   async function cargarAnaliticaAnonima() {
         try {
-            const [snapMascotas, snapUsuarios, snapVacunas] = await Promise.all([
+            const [snapMascotas, snapVets, snapComercios, snapVacunas] = await Promise.all([
                 getDocs(collection(db, "mascotas")),
-                getDocs(collection(db, "usuarios")),
+                getDocs(collection(db, "profesionales")),
+                getDocs(collection(db, "prestadores")),
                 getDocs(collection(db, "vacunas"))
             ]);
 
@@ -518,16 +519,12 @@
                 else perros++;
             });
 
-            let vets = 0, comercios = 0;
+            const vets = snapVets.size;
+            const comercios = snapComercios.size;
             const conteoZonas = {};
 
-            snapUsuarios.forEach(d => {
-                const u = d.data();
-                const r = (u.rol || '').toLowerCase().trim();
-                if (r === 'profesional' || r === 'veterinario') vets++;
-                if (r === 'prestador' || r === 'comercio') comercios++;
-
-                const loc = (u.localidad || '').trim();
+            [...snapVets.docs, ...snapComercios.docs].forEach(d => {
+                const loc = (d.data().localidad || '').trim();
                 if (loc) {
                     const clave = loc.charAt(0).toUpperCase() + loc.slice(1).toLowerCase();
                     conteoZonas[clave] = (conteoZonas[clave] || 0) + 1;
@@ -549,7 +546,7 @@
                 listaZonas.innerHTML = zonasOrdenadas.map(([ciudad, cant]) => `
                     <div class="zona-item">
                         <strong><i class="fa-solid fa-location-dot" style="color: var(--primary); margin-right: 6px;"></i>${esc(ciudad)}</strong>
-                        <span>${cant} ${cant === 1 ? 'cuenta' : 'cuentas'}</span>
+                        <span>${cant} ${cant === 1 ? 'nodo' : 'nodos'}</span>
                     </div>
                 `).join('');
             }
@@ -558,7 +555,7 @@
             const especieLider = perros >= gatos ? 'perros' : 'gatos';
             const zonaTop = zonasOrdenadas.length > 0 ? zonasOrdenadas[0][0] : 'la Costa Atlántica';
             document.getElementById('texto-insight').innerText =
-                `Actualmente predominan los ${especieLider} en la red, con mayor concentración en ${zonaTop} y ${snapVacunas.size} registros de vacunación activos.`;
+                `Actualmente predominan los ${especieLider} en la red, con mayor presencia comercial en ${zonaTop} y ${snapVacunas.size} registros de vacunación activos.`;
 
             // Gráfico Chart.js con datos reales
             const ctx = document.getElementById('graficoSponsors').getContext('2d');
