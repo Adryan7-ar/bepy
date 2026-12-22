@@ -3,9 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin CEO - Bepy Global</title>
+    <title>Centro de Comando | Bepy Global</title>
+    <meta name="theme-color" content="#020617">
 
-    <meta name="theme-color" content="#0f172a">
+    <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+    <link rel="apple-touch-icon" sizes="192x192" href="icon-192.png">
     <link rel="manifest" href="manifest.json">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
@@ -18,427 +20,772 @@
     <style>
         :root {
             --bg-dark: #020617;
+            --sidebar: #0b1120;
             --panel: #0f172a;
             --panel-light: #1e293b;
+            --border: rgba(148, 163, 184, 0.14);
             --text: #f8fafc;
+            --muted: #94a3b8;
             --gold: #fbbf24;
             --accent: #38bdf8;
             --danger: #ef4444;
             --success: #22c55e;
-            --ia: #a855f7;
-            --crm: #f43f5e;
+            --purple: #a855f7;
+            --pink: #f472b6;
         }
 
         * { box-sizing: border-box; }
 
         body {
             font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-            background-color: var(--bg-dark);
+            background: var(--bg-dark);
             color: var(--text);
-            padding: 20px;
             margin: 0;
-            display: flex;
-            justify-content: center;
             min-height: 100vh;
+            overflow-x: hidden;
         }
 
-        /* PANTALLA DE VERIFICACIÓN DE SEGURIDAD */
+        /* ================= PANTALLA DE SEGURIDAD ================= */
         #pantalla-verificacion {
             position: fixed;
             inset: 0;
-            background: var(--bg-dark);
+            background: radial-gradient(circle at top, #0f172a 0%, #020617 75%);
             display: flex;
             flex-direction: column;
             justify-content: center;
             align-items: center;
             z-index: 9999;
             text-align: center;
-            padding: 20px;
+            padding: 24px;
+            transition: opacity 0.35s ease;
         }
 
-        .dashboard {
-            max-width: 1300px;
-            width: 100%;
+        /* ================= LAYOUT PRINCIPAL ================= */
+        .app-shell {
             display: none;
+            min-height: 100vh;
+        }
+        .app-shell.visible {
+            display: flex;
+            animation: fadeIn 0.4s ease;
         }
 
-        .header {
+        /* SIDEBAR */
+        .sidebar {
+            width: 270px;
+            background: var(--sidebar);
+            border-right: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            inset: 0 auto 0 0;
+            z-index: 200;
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .sidebar-brand {
+            padding: 22px 20px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .brand-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 900;
+            font-size: 1.25rem;
+            letter-spacing: -0.4px;
+        }
+
+        .role-pill {
+            display: inline-block;
+            margin: 12px 20px 6px 20px;
+            padding: 6px 12px;
+            border-radius: 99px;
+            font-size: 0.72rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            background: rgba(251, 191, 36, 0.14);
+            color: var(--gold);
+            border: 1px solid rgba(251, 191, 36, 0.35);
+            text-align: center;
+        }
+        .role-pill.staff {
+            background: rgba(56, 189, 248, 0.14);
+            color: var(--accent);
+            border-color: rgba(56, 189, 248, 0.35);
+        }
+
+        .sidebar-nav {
+            flex: 1;
+            overflow-y: auto;
+            padding: 10px 12px 20px 12px;
+        }
+
+        .nav-group-label {
+            font-size: 0.7rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1.4px;
+            color: #64748b;
+            padding: 14px 12px 6px 12px;
+        }
+
+        .nav-btn {
+            width: 100%;
+            background: transparent;
+            border: 1px solid transparent;
+            color: #cbd5e1;
+            padding: 11px 14px;
+            border-radius: 12px;
+            margin-bottom: 4px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            font-weight: 600;
+            font-family: inherit;
+            transition: all 0.2s ease;
+        }
+
+        .nav-btn .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+        }
+
+        .nav-btn i { width: 18px; text-align: center; font-size: 1rem; }
+
+        .nav-btn:hover {
+            background: rgba(255, 255, 255, 0.05);
+            color: white;
+            transform: translateX(3px);
+        }
+
+        .nav-btn.activo {
+            background: linear-gradient(90deg, rgba(56, 189, 248, 0.16), rgba(56, 189, 248, 0.04));
+            color: white;
+            border-color: rgba(56, 189, 248, 0.35);
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+        }
+
+        .nav-count {
+            font-size: 0.72rem;
+            font-weight: 800;
+            padding: 2px 8px;
+            border-radius: 99px;
+            background: rgba(255, 255, 255, 0.08);
+            color: #cbd5e1;
+        }
+        .nav-count.alerta {
+            background: rgba(239, 68, 68, 0.22);
+            color: #fca5a5;
+            animation: latido 1.6s infinite;
+        }
+
+        .sidebar-footer {
+            padding: 14px 16px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        /* ÁREA DE CONTENIDO */
+        .main-area {
+            flex: 1;
+            margin-left: 270px;
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+        }
+
+        .topbar {
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            padding: 14px 26px;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            gap: 20px;
-            flex-wrap: wrap;
-            background: linear-gradient(135deg, var(--panel) 0%, #172554 100%);
-            padding: 24px 30px;
-            border-radius: 20px;
-            border-left: 6px solid var(--gold);
-            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-            margin-bottom: 30px;
-            border-top: 1px solid rgba(255,255,255,0.05);
+            gap: 14px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
         }
 
-        .header h1 { margin: 0; font-size: 1.9rem; letter-spacing: -0.8px; display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
-
-        .badge-ceo {
-            background: rgba(251, 191, 36, 0.15);
-            color: var(--gold);
-            padding: 5px 12px;
-            border-radius: 20px;
-            font-size: 0.78rem;
-            border: 1px solid rgba(251, 191, 36, 0.4);
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-
-        .header-actions {
+        .topbar-left {
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 14px;
+        }
+
+        .btn-menu-mobile {
+            display: none;
+            background: var(--panel-light);
+            border: 1px solid var(--border);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1.1rem;
+        }
+
+        .topbar-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
             flex-wrap: wrap;
         }
 
-        .btn-inicio {
+        .status-sync {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            color: var(--success);
+            font-weight: 700;
+            font-size: 0.8rem;
+            background: rgba(34, 197, 94, 0.12);
+            padding: 7px 12px;
+            border-radius: 99px;
+            border: 1px solid rgba(34, 197, 94, 0.28);
+        }
+
+        .btn-top {
             background: rgba(56, 189, 248, 0.12);
             color: var(--accent);
-            border: 1px solid rgba(56, 189, 248, 0.35);
-            padding: 10px 16px;
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            padding: 8px 14px;
             border-radius: 10px;
-            font-weight: bold;
+            font-weight: 700;
+            font-size: 0.84rem;
             cursor: pointer;
             text-decoration: none;
-            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
             transition: 0.2s;
+            font-family: inherit;
         }
-        .btn-inicio:hover { background: var(--accent); color: var(--bg-dark); }
+        .btn-top:hover { background: var(--accent); color: var(--bg-dark); }
+        .btn-top.gold {
+            background: rgba(251, 191, 36, 0.12);
+            color: var(--gold);
+            border-color: rgba(251, 191, 36, 0.35);
+        }
+        .btn-top.gold:hover { background: var(--gold); color: var(--bg-dark); }
+        .btn-top.danger {
+            background: transparent;
+            color: #fca5a5;
+            border-color: rgba(239, 68, 68, 0.45);
+        }
+        .btn-top.danger:hover { background: var(--danger); color: white; }
 
-        .seccion-titulo {
-            font-size: 1rem;
-            color: #94a3b8;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            margin: 30px 0 14px 0;
+        .content-wrap {
+            padding: 26px;
+            max-width: 1320px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        /* KPI CARDS */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+            gap: 14px;
+            margin-bottom: 24px;
+        }
+
+        .kpi-card {
+            background: linear-gradient(145deg, var(--panel), #131f38);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 18px;
             display: flex;
             align-items: center;
-            gap: 12px;
-            font-weight: bold;
-        }
-
-        .seccion-titulo::after {
-            content: "";
-            flex-grow: 1;
-            height: 1px;
-            background: rgba(255,255,255,0.1);
-        }
-
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
             gap: 14px;
-            margin-bottom: 14px;
+            transition: transform 0.25s ease, border-color 0.25s ease;
         }
+        .kpi-card:hover {
+            transform: translateY(-3px);
+            border-color: rgba(56, 189, 248, 0.35);
+        }
+        .kpi-icon {
+            width: 46px;
+            height: 46px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            flex-shrink: 0;
+        }
+        .kpi-card h3 { margin: 0; font-size: 1.65rem; line-height: 1.1; }
+        .kpi-card p { margin: 4px 0 0 0; font-size: 0.76rem; color: var(--muted); text-transform: uppercase; font-weight: 700; letter-spacing: 0.7px; }
 
-        .stat-card {
-            position: relative;
+        /* PANEL DINÁMICO CON TRANSICIÓN */
+        .module-card {
             background: var(--panel);
-            padding: 18px 14px;
-            border-radius: 16px;
-            text-align: center;
-            cursor: pointer;
-            transition: all 0.25s ease;
-            border: 1px solid rgba(255,255,255,0.06);
-            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
-        }
-
-        .stat-card:hover {
-            transform: translateY(-4px);
-            border-color: rgba(255,255,255,0.2);
-            box-shadow: 0 10px 25px rgba(0,0,0,0.4);
-        }
-
-        .stat-card.activa {
-            border-color: var(--gold);
-            background: #1e293b;
-            box-shadow: 0 0 20px rgba(251, 191, 36, 0.15);
-        }
-
-        .stat-card h3 { margin: 10px 0 0 0; font-size: 1.7rem; color: var(--text); }
-        .stat-card p { margin: 5px 0 0 0; color: #94a3b8; font-weight: bold; font-size: 0.74rem; text-transform: uppercase; letter-spacing: 1px; }
-
-        /* PUNTOS DE NOTIFICACIÓN */
-        .notif-dot {
-            position: absolute;
-            top: -5px;
-            right: -5px;
-            width: 18px;
-            height: 18px;
-            border-radius: 50%;
-            border: 3px solid var(--bg-dark);
-            display: none;
-            z-index: 10;
-        }
-        .dot-danger { background-color: var(--danger); animation: latido 1.5s infinite; box-shadow: 0 0 15px var(--danger); }
-        .dot-info { background-color: var(--accent); box-shadow: 0 0 15px var(--accent); }
-        @keyframes latido { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.2); } }
-
-        .admin-tools {
-            background: var(--panel);
-            padding: 28px;
+            border: 1px solid var(--border);
+            border-top: 4px solid var(--accent);
             border-radius: 20px;
-            border-top: 5px solid var(--accent);
-            overflow-x: auto;
-            min-height: 420px;
-            margin-top: 30px;
-            box-shadow: 0 10px 40px rgba(0,0,0,0.4);
-            border-left: 1px solid rgba(255,255,255,0.05);
-            border-right: 1px solid rgba(255,255,255,0.05);
+            padding: 24px;
+            box-shadow: 0 12px 34px rgba(0, 0, 0, 0.35);
+            animation: fadeSlideIn 0.32s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
-        .tools-header {
+        @keyframes fadeSlideIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes latido { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.12); } }
+
+        .module-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            gap: 15px;
+            gap: 14px;
             flex-wrap: wrap;
-            border-bottom: 1px solid rgba(255,255,255,0.08);
-            padding-bottom: 18px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 18px;
+        }
+        .module-header h2 {
+            margin: 0;
+            font-size: 1.35rem;
+            color: var(--gold);
+            display: flex;
+            align-items: center;
+            gap: 10px;
         }
 
-        .filtros-secundarios { display: flex; gap: 10px; margin: 20px 0; flex-wrap: wrap; }
-        .btn-filtro { background: var(--panel-light); color: #cbd5e1; border: 1px solid rgba(255,255,255,0.1); padding: 9px 18px; border-radius: 10px; cursor: pointer; font-size: 0.88rem; font-weight: bold; transition: 0.2s; }
-        .btn-filtro:hover { background: #334155; color: white; }
-        .btn-filtro.activo { background: rgba(251, 191, 36, 0.15); color: var(--gold); border-color: var(--gold); }
+        .toolbar {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            align-items: center;
+            margin-bottom: 16px;
+        }
 
-        /* Mapa y Tablas */
-        #contenedor-mapa { display: none; margin: 20px 0; }
-        #mapa-admin { height: 440px; width: 100%; border-radius: 16px; border: 2px solid var(--panel-light); z-index: 1; }
+        .search-input {
+            flex: 1;
+            min-width: 220px;
+            background: var(--bg-dark);
+            border: 1px solid var(--border);
+            color: white;
+            padding: 10px 14px;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            outline: none;
+            font-family: inherit;
+        }
+        .search-input:focus { border-color: var(--accent); }
 
+        .btn-chip {
+            background: var(--panel-light);
+            color: #cbd5e1;
+            border: 1px solid var(--border);
+            padding: 8px 14px;
+            border-radius: 10px;
+            font-size: 0.84rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+            font-family: inherit;
+        }
+        .btn-chip.activo {
+            background: rgba(251, 191, 36, 0.16);
+            color: var(--gold);
+            border-color: var(--gold);
+        }
+
+        /* TABLAS */
         .tabla-scroll { width: 100%; overflow-x: auto; }
-        table { width: 100%; border-collapse: collapse; margin-top: 15px; text-align: left; min-width: 600px; }
-        th, td { padding: 15px 16px; border-bottom: 1px solid rgba(255,255,255,0.06); font-size: 0.94rem; }
-        th { color: var(--accent); text-transform: uppercase; font-size: 0.78rem; letter-spacing: 1px; background: rgba(255,255,255,0.02); }
-        tr:hover { background-color: rgba(255, 255, 255, 0.03); }
+        table { width: 100%; border-collapse: collapse; min-width: 640px; }
+        th, td {
+            padding: 13px 14px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            font-size: 0.9rem;
+            text-align: left;
+        }
+        th {
+            color: var(--accent);
+            font-size: 0.74rem;
+            text-transform: uppercase;
+            letter-spacing: 0.9px;
+            background: rgba(255, 255, 255, 0.02);
+        }
+        tbody tr { transition: background 0.15s ease; }
+        tbody tr:hover { background: rgba(255, 255, 255, 0.035); }
 
-        .badge { display: inline-block; padding: 5px 11px; border-radius: 20px; font-size: 0.74rem; font-weight: bold; text-transform: uppercase; letter-spacing: 0.5px; }
-        .badge-gratis { background: rgba(255,255,255,0.1); color: #cbd5e1; }
-        .badge-premium { background: rgba(251, 191, 36, 0.15); color: var(--gold); border: 1px solid rgba(251,191,36,0.3); }
-        .badge-activa { background: rgba(239, 68, 68, 0.15); color: var(--danger); border: 1px solid rgba(239,68,68,0.3); }
-        .badge-ok { background: rgba(34, 197, 94, 0.15); color: var(--success); border: 1px solid rgba(34,197,94,0.3); }
-        .badge-warning { background: rgba(245, 158, 11, 0.15); color: #f59e0b; border: 1px solid rgba(245,158,11,0.3); }
-        .badge-admin { background: rgba(56, 189, 248, 0.15); color: var(--accent); border: 1px solid rgba(56,189,248,0.3); }
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 4px 10px;
+            border-radius: 99px;
+            font-size: 0.72rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+        .badge-gratis { background: rgba(148, 163, 184, 0.14); color: #cbd5e1; }
+        .badge-premium { background: rgba(251, 191, 36, 0.16); color: var(--gold); border: 1px solid rgba(251, 191, 36, 0.35); }
+        .badge-activa { background: rgba(239, 68, 68, 0.16); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.4); }
+        .badge-ok { background: rgba(34, 197, 94, 0.16); color: #86efac; border: 1px solid rgba(34, 197, 94, 0.35); }
+        .badge-info { background: rgba(56, 189, 248, 0.16); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.35); }
+        .badge-purple { background: rgba(168, 85, 247, 0.16); color: #d8b4fe; border: 1px solid rgba(168, 85, 247, 0.35); }
 
-        /* Botones */
-        .btn-accion { background: transparent; border: none; cursor: pointer; font-size: 1.15rem; padding: 7px 9px; transition: 0.2s; border-radius: 8px; text-decoration: none; display: inline-flex; align-items: center; }
-        .btn-editar { color: var(--accent); } .btn-editar:hover { background: rgba(56, 189, 248, 0.12); }
-        .btn-borrar { color: var(--danger); } .btn-borrar:hover { background: rgba(239, 68, 68, 0.12); }
-        .btn-salir { background: transparent; color: var(--danger); border: 1px solid var(--danger); padding: 10px 18px; border-radius: 10px; font-weight: bold; cursor: pointer; transition: 0.2s; font-size: 0.9rem; }
-        .btn-salir:hover { background: var(--danger); color: white; box-shadow: 0 0 15px rgba(239,68,68,0.3); }
+        .btn-icon {
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            padding: 7px 9px;
+            border-radius: 8px;
+            transition: 0.2s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+        }
+        .btn-icon.edit { color: var(--accent); }
+        .btn-icon.edit:hover { background: rgba(56, 189, 248, 0.14); }
+        .btn-icon.verify { color: var(--success); }
+        .btn-icon.verify:hover { background: rgba(34, 197, 94, 0.14); }
+        .btn-icon.del { color: var(--danger); }
+        .btn-icon.del:hover { background: rgba(239, 68, 68, 0.14); }
 
-        /* Módulos Específicos */
-        .crm-container { display: flex; gap: 20px; margin-top: 15px; flex-wrap: wrap; }
-        .crm-box { flex: 1; min-width: 240px; background: var(--bg-dark); padding: 22px; border-radius: 16px; border: 1px solid rgba(255,255,255,0.06); }
-        .input-crm { width: 100%; padding: 13px; margin-bottom: 16px; background: var(--panel); border: 1px solid rgba(255,255,255,0.12); color: white; border-radius: 10px; outline: none; font-family: inherit; }
-        .input-crm:focus { border-color: var(--crm); }
-        .chart-container { background: var(--bg-dark); padding: 20px; border-radius: 16px; border: 1px solid rgba(255,255,255,0.06); height: 360px; }
+        /* FORMULARIOS INTERNOS (NOVEDADES) */
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 12px;
+            background: var(--bg-dark);
+            padding: 18px;
+            border-radius: 14px;
+            border: 1px solid var(--border);
+            margin-bottom: 20px;
+        }
+        .input-dark {
+            width: 100%;
+            padding: 11px 13px;
+            background: var(--panel);
+            border: 1px solid var(--border);
+            color: white;
+            border-radius: 10px;
+            font-size: 0.92rem;
+            outline: none;
+            font-family: inherit;
+        }
+        .input-dark:focus { border-color: var(--gold); }
 
-        .header-dashboard { display: flex; justify-content: space-between; align-items: center; gap: 15px; flex-wrap: wrap; margin: 18px 0 22px 0; }
-        .btn-exportar { background: var(--danger); color: white; border: none; padding: 12px 22px; border-radius: 10px; font-weight: bold; cursor: pointer; display: flex; align-items: center; gap: 10px; transition: 0.2s; font-size: 0.95rem; }
-        .btn-exportar:hover { background: #b91c1c; }
+        .btn-primary {
+            background: var(--success);
+            color: white;
+            border: none;
+            padding: 11px 20px;
+            border-radius: 10px;
+            font-weight: 800;
+            font-size: 0.9rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: 0.2s;
+            font-family: inherit;
+        }
+        .btn-primary:hover { background: #16a34a; }
 
-        .barra-filtros { display: flex; gap: 12px; flex-wrap: wrap; background: var(--bg-dark); padding: 16px; border-radius: 16px; margin: 18px 0; border: 1px solid rgba(255,255,255,0.06); }
-        .input-filtro { flex: 1; min-width: 200px; padding: 11px 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.12); background: var(--panel); color: white; outline: none; }
-        .input-filtro:focus { border-color: var(--accent); }
+        /* MAPA Y GRÁFICOS */
+        #mapa-admin {
+            height: 450px;
+            width: 100%;
+            border-radius: 14px;
+            border: 1px solid var(--border);
+        }
+        .chart-box {
+            background: var(--bg-dark);
+            padding: 18px;
+            border-radius: 14px;
+            border: 1px solid var(--border);
+            height: 340px;
+        }
 
-        .kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 15px; margin-bottom: 22px; }
+        /* MODAL */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(2, 6, 23, 0.82);
+            backdrop-filter: blur(6px);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            padding: 16px;
+        }
+        .modal-overlay.abierto { display: flex; animation: fadeIn 0.2s ease; }
 
-        /* Modal Edición */
-        .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.85); backdrop-filter: blur(5px); justify-content: center; align-items: center; z-index: 1000; padding: 20px; }
-        .modal-content { background: var(--panel); padding: 30px; border-radius: 20px; width: 100%; max-width: 440px; position: relative; border: 1px solid rgba(255,255,255,0.12); box-shadow: 0 20px 50px rgba(0,0,0,0.5); }
-        .input-form { width: 100%; padding: 13px; margin: 8px 0 18px 0; background: var(--bg-dark); border: 1px solid rgba(255,255,255,0.12); color: white; border-radius: 10px; font-size: 0.98rem; outline: none; }
-        .input-form:focus { border-color: var(--gold); }
-        .btn-guardar { width: 100%; background: var(--success); color: white; border: none; padding: 14px; border-radius: 12px; font-size: 1rem; font-weight: bold; cursor: pointer; transition: 0.2s; }
-        .btn-guardar:hover { background: #16a34a; }
-        .btn-cerrar-modal { position: absolute; top: 14px; right: 18px; background: none; border: none; font-size: 1.5rem; cursor: pointer; color: #94a3b8; }
-        .btn-cerrar-modal:hover { color: var(--danger); }
+        .modal-content {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 26px;
+            width: 100%;
+            max-width: 450px;
+            position: relative;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.55);
+        }
+        .modal-close {
+            position: absolute;
+            top: 14px;
+            right: 16px;
+            background: none;
+            border: none;
+            color: var(--muted);
+            font-size: 1.4rem;
+            cursor: pointer;
+        }
+        .modal-close:hover { color: var(--danger); }
 
-        .status-sync { display: flex; align-items: center; gap: 8px; color: var(--success); font-weight: bold; font-size: 0.9rem; background: rgba(34, 197, 94, 0.1); padding: 8px 14px; border-radius: 20px; border: 1px solid rgba(34, 197, 94, 0.2); }
-        .status-sync i { animation: latido 2s infinite; }
+        .field-label {
+            display: block;
+            font-size: 0.75rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            color: #cbd5e1;
+            margin: 12px 0 6px 0;
+        }
 
-        @media (max-width: 700px) {
-            body { padding: 12px; }
-            .header { padding: 20px; }
-            .header h1 { font-size: 1.45rem; }
-            .admin-tools { padding: 18px; }
+        /* TOAST */
+        #toast {
+            position: fixed;
+            bottom: 22px;
+            right: 22px;
+            background: #1e293b;
+            color: white;
+            border: 1px solid rgba(56, 189, 248, 0.4);
+            padding: 12px 18px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 0.88rem;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+            transform: translateY(90px);
+            opacity: 0;
+            transition: all 0.28s ease;
+            z-index: 2000;
+        }
+        #toast.visible { transform: translateY(0); opacity: 1; }
+
+        /* OVERLAY MÓVIL */
+        .sidebar-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 150;
+        }
+        .sidebar-backdrop.visible { display: block; }
+
+        @media (max-width: 960px) {
+            .sidebar { transform: translateX(-100%); }
+            .sidebar.abierta { transform: translateX(0); }
+            .main-area { margin-left: 0; }
+            .btn-menu-mobile { display: inline-flex; align-items: center; justify-content: center; }
+            .content-wrap { padding: 16px; }
+            .topbar { padding: 12px 16px; }
+            .module-card { padding: 18px; }
         }
     </style>
 </head>
 <body>
 
-<!-- PANTALLA DE VERIFICACIÓN DE PERMISOS CEO -->
+<!-- PANTALLA DE VERIFICACIÓN DE SEGURIDAD -->
 <div id="pantalla-verificacion">
-    <i class="fa-solid fa-shield-halved fa-beat" style="font-size: 3.5rem; color: var(--gold); margin-bottom: 18px;"></i>
-    <h2 style="margin: 0 0 8px 0;">Verificando credenciales CEO...</h2>
-    <p id="texto-verificacion" style="color: #94a3b8; margin: 0;">Conectando con bepy-data</p>
+    <i class="fa-solid fa-shield-halved fa-beat" style="font-size: 3.4rem; color: var(--gold); margin-bottom: 16px;"></i>
+    <h2 style="margin: 0 0 8px 0;">Verificando credenciales de equipo...</h2>
+    <p id="texto-verificacion" style="color: var(--muted); margin: 0;">Conectando con bepy-data</p>
 </div>
 
-<div class="dashboard" id="dashboard-ceo">
-    <div class="header">
-        <div>
-            <h1>
+<div class="sidebar-backdrop" id="sidebar-backdrop" onclick="toggleSidebar(false)"></div>
+
+<div class="app-shell" id="app-shell">
+    <!-- SIDEBAR MODULAR POR ÁREAS -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+            <div class="brand-title">
                 <i class="fa-solid fa-chess-king" style="color: var(--gold);"></i>
-                Bepy Global
-                <span class="badge-ceo">Cuenta Master CEO</span>
-            </h1>
-            <p id="subtitulo-admin" style="margin: 8px 0 0 0; color: #94a3b8; font-size: 0.98rem;">Centro de Comando y Gestión Integral</p>
-        </div>
-        <div class="header-actions">
-            <a href="index.html" class="btn-inicio"><i class="fa-solid fa-globe"></i> Ver Web</a>
-            <button id="btn-salir" class="btn-salir"><i class="fa-solid fa-power-off"></i> Cerrar Sesión</button>
-        </div>
-    </div>
-
-    <!-- BLOQUE 1: COMUNIDAD ACTIVA (DATOS REALES EN VIVO) -->
-    <div class="seccion-titulo"><i class="fa-solid fa-layer-group"></i> 1. Comunidad Activa (En Vivo)</div>
-    <div class="stats-grid">
-        <div class="stat-card activa" id="btn-filtro-usuario" onclick="aplicarFiltroPrincipal('usuario')">
-            <i class="fa-solid fa-users" style="color: var(--accent); font-size: 1.5rem;"></i>
-            <h3 id="count-usuarios">0</h3>
-            <p>Dueños</p>
-        </div>
-        <div class="stat-card" id="btn-filtro-mascotas" onclick="aplicarFiltroPrincipal('mascotas')">
-            <div class="notif-dot dot-danger" id="dot-mascotas-sos"></div>
-            <i class="fa-solid fa-dog" style="color: #38bdf8; font-size: 1.5rem;"></i>
-            <h3 id="count-mascotas">0</h3>
-            <p>Mascotas</p>
-        </div>
-        <div class="stat-card" id="btn-filtro-profesional" onclick="aplicarFiltroPrincipal('profesional')">
-            <i class="fa-solid fa-user-doctor" style="color: var(--success); font-size: 1.5rem;"></i>
-            <h3 id="count-profesionales">0</h3>
-            <p>Veterinarios</p>
-        </div>
-        <div class="stat-card" id="btn-filtro-prestador" onclick="aplicarFiltroPrincipal('prestador')">
-            <i class="fa-solid fa-store" style="color: var(--gold); font-size: 1.5rem;"></i>
-            <h3 id="count-prestadores">0</h3>
-            <p>Comercios</p>
-        </div>
-        <div class="stat-card" id="btn-filtro-adopciones" onclick="aplicarFiltroPrincipal('adopciones')">
-            <div class="notif-dot dot-info" id="dot-adopciones"></div>
-            <i class="fa-solid fa-paw" style="color: #f472b6; font-size: 1.5rem;"></i>
-            <h3 id="count-adopciones">0</h3>
-            <p>Adopciones</p>
-        </div>
-        <div class="stat-card" id="btn-filtro-consultas" onclick="aplicarFiltroPrincipal('consultas')">
-            <div class="notif-dot dot-info" id="dot-consultas"></div>
-            <i class="fa-solid fa-envelope-open-text" style="color: #fb923c; font-size: 1.5rem;"></i>
-            <h3 id="count-consultas">0</h3>
-            <p>Consultas Web</p>
-        </div>
-        <div class="stat-card" id="btn-filtro-mapa" onclick="aplicarFiltroPrincipal('mapa')">
-            <div class="notif-dot dot-danger" id="dot-mapa"></div>
-            <i class="fa-solid fa-map-location-dot" style="color: #fca5a5; font-size: 1.5rem;"></i>
-            <h3>Mapa</h3>
-            <p>Radar S.O.S</p>
-        </div>
-    </div>
-
-    <!-- BLOQUE 2: OPERACIONES CEO -->
-    <div class="seccion-titulo"><i class="fa-solid fa-rocket"></i> 2. Módulos Operativos</div>
-    <div class="stats-grid">
-        <div class="stat-card" id="btn-filtro-iot" onclick="aplicarFiltroPrincipal('iot')">
-            <i class="fa-solid fa-microchip" style="color: #60a5fa; font-size: 1.5rem;"></i><h3>IoT</h3><p>Dispositivos</p>
-        </div>
-        <div class="stat-card" id="btn-filtro-ia" onclick="aplicarFiltroPrincipal('ia')">
-            <i class="fa-solid fa-brain" style="color: var(--ia); font-size: 1.5rem;"></i><h3>I.A.</h3><p>Predicciones</p>
-        </div>
-        <div class="stat-card" id="btn-filtro-b2b" onclick="aplicarFiltroPrincipal('b2b')">
-            <i class="fa-solid fa-handshake" style="color: #34d399; font-size: 1.5rem;"></i><h3>B2B</h3><p>Sponsors</p>
-        </div>
-        <div class="stat-card" id="btn-filtro-auditoria" onclick="aplicarFiltroPrincipal('auditoria')">
-            <i class="fa-solid fa-shield-halved" style="color: #94a3b8; font-size: 1.5rem;"></i><h3>Logs</h3><p>Auditoría</p>
-        </div>
-    </div>
-
-    <!-- BLOQUE 3: CRECIMIENTO Y CONTROL -->
-    <div class="seccion-titulo"><i class="fa-solid fa-chart-pie"></i> 3. Crecimiento y Marketing</div>
-    <div class="stats-grid">
-        <div class="stat-card" id="btn-filtro-kyc" onclick="aplicarFiltroPrincipal('kyc')">
-            <i class="fa-solid fa-id-card-clip" style="color: #fb7185; font-size: 1.5rem;"></i><h3>KYC</h3><p>Validación Vet</p>
-        </div>
-        <div class="stat-card" id="btn-filtro-crm" onclick="aplicarFiltroPrincipal('crm')">
-            <i class="fa-solid fa-bullhorn" style="color: var(--crm); font-size: 1.5rem;"></i><h3>CRM</h3><p>Push & Email</p>
-        </div>
-        <div class="stat-card" id="btn-filtro-tickets" onclick="aplicarFiltroPrincipal('tickets')">
-            <i class="fa-solid fa-headset" style="color: #2dd4bf; font-size: 1.5rem;"></i><h3>Ayuda</h3><p>Soporte</p>
-        </div>
-        <div class="stat-card" id="btn-filtro-graficos" onclick="aplicarFiltroPrincipal('graficos')">
-            <i class="fa-solid fa-chart-area" style="color: #fbbf24; font-size: 1.5rem;"></i><h3>PDF</h3><p>Reportes KPI</p>
-        </div>
-    </div>
-
-    <!-- BLOQUE 4: GOBIERNO CORPORATIVO -->
-    <div class="seccion-titulo"><i class="fa-solid fa-building-user"></i> 4. Directorio y Equipo</div>
-    <div class="stats-grid">
-        <div class="stat-card" id="btn-filtro-equipo" onclick="aplicarFiltroPrincipal('equipo')">
-            <i class="fa-solid fa-id-badge" style="color: var(--accent); font-size: 1.5rem;"></i>
-            <h3 id="count-equipo">0</h3>
-            <p>Admins / Otros</p>
-        </div>
-    </div>
-
-    <!-- PANEL VISUALIZADOR DE DATOS DINÁMICO -->
-    <div class="admin-tools">
-        <div class="tools-header">
-            <h2 id="titulo-seccion" style="margin: 0; color: var(--gold); font-size: 1.5rem;">
-                <i class="fa-solid fa-users"></i> Base de Datos: Dueños Registrados
-            </h2>
-            <div class="status-sync" id="msj-carga"><i class="fa-solid fa-satellite-dish"></i> Sincronizando...</div>
+                <span>Bepy Admin</span>
+            </div>
+            <button class="btn-icon del" style="display:none;" id="btn-close-sidebar" onclick="toggleSidebar(false)">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
         </div>
 
-        <div class="filtros-secundarios" id="filtros-planes">
-            <button class="btn-filtro activo" id="btn-todos" onclick="filtrarPorPlan('todos')">Todos</button>
-            <button class="btn-filtro" id="btn-premium" onclick="filtrarPorPlan('premium')">💎 Premium</button>
-            <button class="btn-filtro" id="btn-gratis" onclick="filtrarPorPlan('gratis')">Gratis</button>
-        </div>
+        <div class="role-pill" id="badge-rol-activo">Master CEO</div>
 
-        <div id="contenedor-mapa"><div id="mapa-admin"></div></div>
+        <nav class="sidebar-nav" id="sidebar-nav">
+            <div class="nav-group-label" data-group="comunidad">Comunidad y Radar</div>
+            <button class="nav-btn" data-mod="usuario" onclick="cambiarModulo('usuario')">
+                <span class="nav-left"><i class="fa-solid fa-users" style="color:var(--accent);"></i> Dueños</span>
+                <span class="nav-count" id="c-usuario">0</span>
+            </button>
+            <button class="nav-btn" data-mod="mascotas" onclick="cambiarModulo('mascotas')">
+                <span class="nav-left"><i class="fa-solid fa-dog" style="color:#38bdf8;"></i> Mascotas</span>
+                <span class="nav-count" id="c-mascotas">0</span>
+            </button>
+            <button class="nav-btn" data-mod="mapa" onclick="cambiarModulo('mapa')">
+                <span class="nav-left"><i class="fa-solid fa-map-location-dot" style="color:#fca5a5;"></i> Mapa S.O.S.</span>
+                <span class="nav-count" id="c-sos">0</span>
+            </button>
+            <button class="nav-btn" data-mod="consultas" onclick="cambiarModulo('consultas')">
+                <span class="nav-left"><i class="fa-solid fa-envelope-open-text" style="color:#fb923c;"></i> Consultas Web</span>
+                <span class="nav-count" id="c-consultas">0</span>
+            </button>
 
-        <div id="contenedor-contenido" class="tabla-scroll">
-            <table id="tabla-datos">
-                <thead id="tabla-head"></thead>
-                <tbody id="tabla-body"></tbody>
-            </table>
+            <div class="nav-group-label" data-group="red">Red y Adopciones</div>
+            <button class="nav-btn" data-mod="profesional" onclick="cambiarModulo('profesional')">
+                <span class="nav-left"><i class="fa-solid fa-user-doctor" style="color:var(--success);"></i> Veterinarios</span>
+                <span class="nav-count" id="c-profesional">0</span>
+            </button>
+            <button class="nav-btn" data-mod="prestador" onclick="cambiarModulo('prestador')">
+                <span class="nav-left"><i class="fa-solid fa-store" style="color:var(--gold);"></i> Comercios</span>
+                <span class="nav-count" id="c-prestador">0</span>
+            </button>
+            <button class="nav-btn" data-mod="adopciones" onclick="cambiarModulo('adopciones')">
+                <span class="nav-left"><i class="fa-solid fa-paw" style="color:var(--pink);"></i> Refugios y Tránsito</span>
+                <span class="nav-count" id="c-adopciones">0</span>
+            </button>
+
+            <div class="nav-group-label" data-group="contenido">Comunicación</div>
+            <button class="nav-btn" data-mod="novedades" onclick="cambiarModulo('novedades')">
+                <span class="nav-left"><i class="fa-solid fa-bullhorn" style="color:#f43f5e;"></i> Novedades y Avisos</span>
+                <span class="nav-count" id="c-novedades">0</span>
+            </button>
+
+            <div class="nav-group-label" data-group="direccion">Dirección CEO</div>
+            <button class="nav-btn" data-mod="equipo" onclick="cambiarModulo('equipo')">
+                <span class="nav-left"><i class="fa-solid fa-id-badge" style="color:var(--accent);"></i> Equipo y Roles</span>
+                <span class="nav-count" id="c-equipo">0</span>
+            </button>
+            <button class="nav-btn" data-mod="graficos" onclick="cambiarModulo('graficos')">
+                <span class="nav-left"><i class="fa-solid fa-chart-area" style="color:var(--gold);"></i> Reportes y PDF</span>
+            </button>
+            <button class="nav-btn" data-mod="auditoria" onclick="cambiarModulo('auditoria')">
+                <span class="nav-left"><i class="fa-solid fa-shield-halved" style="color:var(--purple);"></i> Logs Auditoría</span>
+                <span class="nav-count" id="c-logs">0</span>
+            </button>
+        </nav>
+
+        <div class="sidebar-footer">
+            <small id="email-operador" style="color:var(--muted); font-size:0.76rem; word-break:break-all;"></small>
+            <button id="btn-salir" class="btn-top danger" style="justify-content:center;">
+                <i class="fa-solid fa-power-off"></i> Cerrar Sesión
+            </button>
         </div>
+    </aside>
+
+    <!-- ÁREA PRINCIPAL -->
+    <div class="main-area">
+        <header class="topbar">
+            <div class="topbar-left">
+                <button class="btn-menu-mobile" onclick="toggleSidebar(true)" aria-label="Menú">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <div>
+                    <strong style="font-size:1.05rem;" id="topbar-titulo">Panel Ejecutivo</strong>
+                    <div style="font-size:0.78rem; color:var(--muted);">Ecosistema Bepy • Costa Atlántica</div>
+                </div>
+            </div>
+            <div class="topbar-actions">
+                <span class="status-sync" id="msj-carga"><i class="fa-solid fa-circle-dot"></i> En vivo</span>
+                <button class="btn-top gold" id="btn-backup" style="display:none;" onclick="window.descargarRespaldoJSON()">
+                    <i class="fa-solid fa-download"></i> Respaldo JSON
+                </button>
+                <a href="index.html" class="btn-top"><i class="fa-solid fa-globe"></i> Ver Web</a>
+            </div>
+        </header>
+
+        <main class="content-wrap">
+            <!-- RESUMEN KPI SUPERIOR -->
+            <section class="kpi-grid">
+                <div class="kpi-card">
+                    <div class="kpi-icon" style="background:rgba(56,189,248,0.14); color:var(--accent);"><i class="fa-solid fa-users"></i></div>
+                    <div><h3 id="kpi-usuarios">0</h3><p>Cuentas Totales</p></div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-icon" style="background:rgba(34,197,94,0.14); color:var(--success);"><i class="fa-solid fa-dog"></i></div>
+                    <div><h3 id="kpi-mascotas">0</h3><p>Mascotas Activas</p></div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-icon" style="background:rgba(251,191,36,0.14); color:var(--gold);"><i class="fa-solid fa-store"></i></div>
+                    <div><h3 id="kpi-red">0</h3><p>Vets y Comercios</p></div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-icon" style="background:rgba(239,68,68,0.14); color:var(--danger);"><i class="fa-solid fa-satellite-dish"></i></div>
+                    <div><h3 id="kpi-sos">0</h3><p>Alertas S.O.S.</p></div>
+                </div>
+            </section>
+
+            <!-- CONTENEDOR DINÁMICO DEL MÓDULO ACTIVO -->
+            <section id="modulo-vista" class="module-card"></section>
+        </main>
     </div>
 </div>
 
-<!-- MODAL DE EDICIÓN DE USUARIOS -->
+<!-- MODAL EDICIÓN DE USUARIO / ASIGNACIÓN DE ROL (SOLO CEO) -->
 <div id="modal-editar" class="modal-overlay">
     <div class="modal-content">
-        <button id="btn-cerrar-modal" class="btn-cerrar-modal"><i class="fa-solid fa-xmark"></i></button>
-        <h2 style="color:var(--gold); margin-top:0;"><i class="fa-solid fa-user-pen"></i> Editar Perfil</h2>
-        <p id="edit-email" style="color: #94a3b8; font-size: 0.95rem; margin-bottom: 20px; word-break: break-all;"></p>
+        <button id="btn-cerrar-modal" class="modal-close" aria-label="Cerrar"><i class="fa-solid fa-xmark"></i></button>
+        <h2 style="color:var(--gold); margin:0 0 6px 0;"><i class="fa-solid fa-user-pen"></i> Gestionar Cuenta</h2>
+        <p id="edit-email" style="color:var(--muted); font-size:0.86rem; margin:0 0 16px 0; word-break:break-all;"></p>
 
-        <label style="color:#cbd5e1; font-size:0.8rem; font-weight:bold; text-transform:uppercase;">Nivel de Acceso (Rol)</label>
-        <select id="edit-rol" class="input-form">
-            <option value="usuario">Dueño de Mascota</option>
-            <option value="profesional">Veterinario</option>
-            <option value="prestador">Comercio / Pet Shop</option>
-            <option value="chofer">Chofer BepyRide</option>
-            <option value="sponsor">Sponsor B2B</option>
-            <option value="admin">Administrador CEO</option>
+        <label class="field-label">Nivel de Acceso (Rol / Área)</label>
+        <select id="edit-rol" class="input-dark">
+            <optgroup label="Comunidad y Red">
+                <option value="usuario">Dueño de Mascota</option>
+                <option value="profesional">Veterinario / Clínica</option>
+                <option value="prestador">Comercio / Pet Shop / Peluquería</option>
+                <option value="chofer">Chofer BepyRide</option>
+                <option value="sponsor">Sponsor / Proveedor B2B</option>
+            </optgroup>
+            <optgroup label="Equipo Interno Bepy (Acceso a este Panel)">
+                <option value="soporte_usuarios">Staff: Soporte y Radar S.O.S.</option>
+                <option value="moderador_refugios">Staff: Refugios y Adopciones</option>
+                <option value="gestor_comercios">Staff: Vets, Comercios y Verificación</option>
+                <option value="editor_novedades">Staff: Novedades y Avisos</option>
+                <option value="admin">Master CEO (Control Total)</option>
+            </optgroup>
         </select>
 
-        <label style="color:#cbd5e1; font-size:0.8rem; font-weight:bold; text-transform:uppercase;">Suscripción Comercial</label>
-        <select id="edit-plan" class="input-form">
+        <label class="field-label">Plan Comercial</label>
+        <select id="edit-plan" class="input-dark">
             <option value="gratis">Plan Gratis</option>
             <option value="premium">Plan Premium 💎</option>
         </select>
 
-        <label style="color:#cbd5e1; font-size:0.8rem; font-weight:bold; text-transform:uppercase;">Localidad</label>
-        <input type="text" id="edit-localidad" class="input-form" placeholder="Ej: Santa Teresita">
+        <label class="field-label">Localidad</label>
+        <input type="text" id="edit-localidad" class="input-dark" placeholder="Ej: Santa Teresita">
 
-        <button id="btn-guardar-cambios" class="btn-guardar"><i class="fa-solid fa-floppy-disk"></i> Aplicar Cambios en Servidor</button>
+        <label class="field-label" style="display:flex; align-items:center; gap:8px; cursor:pointer; text-transform:none; font-size:0.88rem;">
+            <input type="checkbox" id="edit-verificado" style="width:18px; height:18px;">
+            <span>Otorgar <strong>Sello Bepy Verificado</strong> (Vets / Comercios / Choferes)</span>
+        </label>
+
+        <button id="btn-guardar-cambios" class="btn-primary" style="width:100%; margin-top:18px;">
+            <i class="fa-solid fa-floppy-disk"></i> Guardar Cambios
+        </button>
     </div>
 </div>
+
+<div id="toast"></div>
 
 <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
@@ -449,6 +796,7 @@
         getDoc,
         deleteDoc,
         updateDoc,
+        addDoc,
         query,
         onSnapshot,
         where
@@ -464,64 +812,125 @@
     const db = getFirestore(app, "bepy-data");
     const auth = getAuth(app);
 
+    // PERMISOS POR ROL INTERNO
+    const PERMISOS_POR_ROL = {
+        admin: ['usuario', 'mascotas', 'mapa', 'consultas', 'profesional', 'prestador', 'adopciones', 'novedades', 'equipo', 'graficos', 'auditoria'],
+        ceo: ['usuario', 'mascotas', 'mapa', 'consultas', 'profesional', 'prestador', 'adopciones', 'novedades', 'equipo', 'graficos', 'auditoria'],
+        soporte_usuarios: ['usuario', 'mascotas', 'mapa', 'consultas'],
+        moderador_refugios: ['adopciones', 'mascotas'],
+        gestor_comercios: ['profesional', 'prestador', 'graficos'],
+        editor_novedades: ['novedades']
+    };
+
+    const ETIQUETA_ROL = {
+        admin: 'Master CEO',
+        ceo: 'Master CEO',
+        soporte_usuarios: 'Staff • Soporte & S.O.S.',
+        moderador_refugios: 'Staff • Refugios',
+        gestor_comercios: 'Staff • Red Comercial',
+        editor_novedades: 'Staff • Novedades'
+    };
+
+    let usuarioActual = null;
+    let rolActual = 'usuario';
+    let esCEO = false;
+    let moduloActual = 'usuario';
+    let filtroPlan = 'todos';
+    let busquedaActual = '';
+    let usuarioEnEdicionId = null;
+
     let listaUsuarios = [];
     let listaMascotas = [];
     let listaAdopciones = [];
     let listaConsultas = [];
     let listaSOS = [];
-    let usuarioActualAdmin = null;
-    let chartInstancia = null;
-    let filtroActualRol = 'usuario';
-    let filtroActualPlan = 'todos';
-    let usuarioEnEdicionId = null;
+    let listaNovedades = [];
+    let listaLogs = [];
+
     let miMapa = null;
     let markerGroup = null;
+    let chartInstancia = null;
 
-    function esc(texto) {
-        return String(texto ?? '')
-            .replace(/&/g, '&amp;')
-            .replace(/</g, '&lt;')
-            .replace(/>/g, '&gt;')
-            .replace(/"/g, '&quot;');
+    function esc(t) {
+        return String(t ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     }
 
-    function normalizarRol(rolRaw) {
-        return (rolRaw || 'usuario').toString().toLowerCase().trim();
-    }
-
-    function normalizarPlan(u) {
+    function normRol(r) { return (r || 'usuario').toString().toLowerCase().trim(); }
+    function normPlan(u) {
         const raw = (u.plan || u.plan_actual || 'gratis').toString().toLowerCase().trim();
         return raw.includes('premium') || raw.includes('plus') ? 'premium' : 'gratis';
     }
 
+    function toast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('visible');
+        setTimeout(() => el.classList.remove('visible'), 2800);
+    }
+
+    window.toggleSidebar = function(abrir) {
+        document.getElementById('sidebar').classList.toggle('abierta', abrir);
+        document.getElementById('sidebar-backdrop').classList.toggle('visible', abrir);
+    };
+
+    // REGISTRAR LOG DE AUDITORÍA EN FIRESTORE
+    async function registrarLog(accion, detalle = '') {
+        try {
+            await addDoc(collection(db, "logs_admin"), {
+                fecha: new Date().toISOString(),
+                operador_email: usuarioActual?.email || 'Desconocido',
+                operador_rol: rolActual,
+                accion,
+                detalle
+            });
+        } catch (err) {
+            console.warn("No se pudo guardar log:", err.code);
+        }
+    }
+
     // ==========================================
-    // GUARDIA DE SEGURIDAD REAL (SOLO ADMIN/CEO)
+    // GUARDIA DE ACCESO (CEO + SUB-ROLES STAFF)
     // ==========================================
     onAuthStateChanged(auth, async (user) => {
-        if (!user) {
-            window.location.href = "index.html";
-            return;
-        }
+        if (!user) { window.location.href = "index.html"; return; }
 
         try {
             const snap = await getDoc(doc(db, "usuarios", user.uid));
-            const rol = snap.exists() ? normalizarRol(snap.data().rol) : 'usuario';
+            rolActual = snap.exists() ? normRol(snap.data().rol) : 'usuario';
+            const permitidos = PERMISOS_POR_ROL[rolActual];
 
-            if (rol !== 'admin' && rol !== 'ceo') {
-                document.getElementById('texto-verificacion').innerText = "Acceso restringido. Redirigiendo a tu panel...";
+            if (!permitidos) {
+                document.getElementById('texto-verificacion').innerText = "Acceso restringido al equipo de Bepy. Redirigiendo...";
                 setTimeout(() => { window.location.href = "panel-usuario.html"; }, 1200);
                 return;
             }
 
-            usuarioActualAdmin = user;
-            document.getElementById('subtitulo-admin').innerText = `Sesión Master activa: ${user.email}`;
+            usuarioActual = user;
+            esCEO = (rolActual === 'admin' || rolActual === 'ceo');
+
+            const pill = document.getElementById('badge-rol-activo');
+            pill.textContent = ETIQUETA_ROL[rolActual] || rolActual;
+            if (!esCEO) pill.classList.add('staff');
+            if (esCEO) document.getElementById('btn-backup').style.display = 'inline-flex';
+            document.getElementById('email-operador').textContent = user.email;
+
+            // Ocultar botones fuera del área del colaborador
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                const mod = btn.getAttribute('data-mod');
+                if (!permitidos.includes(mod)) btn.style.display = 'none';
+            });
+
             document.getElementById('pantalla-verificacion').style.display = 'none';
-            document.getElementById('dashboard-ceo').style.display = 'block';
-            iniciarEscuchaEnTiempoReal();
+            document.getElementById('app-shell').classList.add('visible');
+
+            moduloActual = permitidos[0];
+            iniciarEscuchas();
+            cambiarModulo(moduloActual);
+            registrarLog('Ingreso al panel', `Rol activo: ${rolActual}`);
         } catch (err) {
-            console.error("Error validando rol admin:", err);
-            document.getElementById('texto-verificacion').innerText = "No se pudo verificar tu cuenta. Volviendo al inicio...";
-            setTimeout(() => { window.location.href = "index.html"; }, 1800);
+            console.error(err);
+            document.getElementById('texto-verificacion').innerText = "Error verificando sesión. Volviendo al inicio...";
+            setTimeout(() => { window.location.href = "index.html"; }, 1600);
         }
     });
 
@@ -531,593 +940,575 @@
     });
 
     // ==========================================
-    // ESCUCHA EN TIEMPO REAL DE BEPY-DATA
+    // ESCUCHA EN TIEMPO REAL
     // ==========================================
-    function iniciarEscuchaEnTiempoReal() {
-        // 1. USUARIOS
-        onSnapshot(collection(db, "usuarios"), (snapshot) => {
+    function iniciarEscuchas() {
+        onSnapshot(collection(db, "usuarios"), (snap) => {
             listaUsuarios = [];
-            let cUsuarios = 0, cProfesionales = 0, cPrestadores = 0, cEquipo = 0;
-
-            snapshot.forEach((d) => {
-                const data = d.data();
-                data.id = d.id;
-                listaUsuarios.push(data);
-                const r = normalizarRol(data.rol);
-                if (r === "usuario") cUsuarios++;
-                else if (r === "profesional" || r === "veterinario") cProfesionales++;
-                else if (r === "prestador" || r === "comercio") cPrestadores++;
-                else cEquipo++;
+            let cDue = 0, cVet = 0, cCom = 0, cEq = 0;
+            snap.forEach(d => {
+                const u = { id: d.id, ...d.data() };
+                listaUsuarios.push(u);
+                const r = normRol(u.rol);
+                if (r === 'usuario') cDue++;
+                else if (r === 'profesional' || r === 'veterinario') cVet++;
+                else if (r === 'prestador' || r === 'comercio') cCom++;
+                else cEq++;
             });
 
-            document.getElementById('count-usuarios').innerText = cUsuarios;
-            document.getElementById('count-profesionales').innerText = cProfesionales;
-            document.getElementById('count-prestadores').innerText = cPrestadores;
-            document.getElementById('count-equipo').innerText = cEquipo;
-            document.getElementById('msj-carga').innerHTML = '<i class="fa-solid fa-satellite-dish"></i> En vivo';
+            document.getElementById('c-usuario').textContent = cDue;
+            document.getElementById('c-profesional').textContent = cVet;
+            document.getElementById('c-prestador').textContent = cCom;
+            document.getElementById('c-equipo').textContent = cEq;
+            document.getElementById('kpi-usuarios').textContent = listaUsuarios.length;
+            document.getElementById('kpi-red').textContent = cVet + cCom;
 
-            if (['usuario', 'profesional', 'prestador'].includes(filtroActualRol)) dibujarTabla();
-            if (filtroActualRol === 'equipo') dibujarTablaEquipo();
-            if (filtroActualRol === 'mapa') dibujarPinesEnMapa();
-        }, (error) => console.error("Error usuarios:", error));
+            if (['usuario', 'profesional', 'prestador', 'equipo'].includes(moduloActual)) renderModulo();
+            if (moduloActual === 'mapa') dibujarPines();
+        });
 
-        // 2. MASCOTAS (REAL)
-        onSnapshot(collection(db, "mascotas"), (snapshot) => {
+        onSnapshot(collection(db, "mascotas"), (snap) => {
             listaMascotas = [];
-            let haySOS = false;
-            snapshot.forEach((d) => {
-                const data = d.data();
-                data.id = d.id;
-                if (data.estado_sos === true) haySOS = true;
-                listaMascotas.push(data);
-            });
+            snap.forEach(d => listaMascotas.push({ id: d.id, ...d.data() }));
+            document.getElementById('c-mascotas').textContent = listaMascotas.length;
+            document.getElementById('kpi-mascotas').textContent = listaMascotas.length;
+            actualizarContadoresSOS();
+            if (moduloActual === 'mascotas') renderModulo();
+        });
 
-            document.getElementById('count-mascotas').innerText = listaMascotas.length;
-            document.getElementById('dot-mascotas-sos').style.display = haySOS ? 'block' : 'none';
-            actualizarDotMapa();
-
-            if (filtroActualRol === 'mascotas') dibujarTablaMascotas();
-        }, (error) => console.error("Error mascotas:", error));
-
-        // 3. ADOPCIONES
-        onSnapshot(collection(db, "adopciones"), (snapshot) => {
+        onSnapshot(collection(db, "adopciones"), (snap) => {
             listaAdopciones = [];
-            snapshot.forEach(d => { const data = d.data(); data.id = d.id; listaAdopciones.push(data); });
-            document.getElementById('count-adopciones').innerText = listaAdopciones.length;
-            document.getElementById('dot-adopciones').style.display = listaAdopciones.length > 0 ? 'block' : 'none';
+            snap.forEach(d => listaAdopciones.push({ id: d.id, ...d.data() }));
+            document.getElementById('c-adopciones').textContent = listaAdopciones.length;
+            if (moduloActual === 'adopciones') renderModulo();
+        });
 
-            if (filtroActualRol === 'adopciones') dibujarTablaAdopciones();
-        }, (error) => console.error("Error adopciones:", error));
-
-        // 4. CONSULTAS WEB (SEPARADA DE CONSULTAS MÉDICAS -> consultas_web)
-        onSnapshot(collection(db, "consultas_web"), (snapshot) => {
+        onSnapshot(collection(db, "consultas_web"), (snap) => {
             listaConsultas = [];
-            snapshot.forEach(d => { const data = d.data(); data.id = d.id; listaConsultas.push(data); });
-            document.getElementById('count-consultas').innerText = listaConsultas.length;
-            document.getElementById('dot-consultas').style.display = listaConsultas.length > 0 ? 'block' : 'none';
+            snap.forEach(d => listaConsultas.push({ id: d.id, ...d.data() }));
+            document.getElementById('c-consultas').textContent = listaConsultas.length;
+            if (moduloActual === 'consultas') renderModulo();
+        });
 
-            if (filtroActualRol === 'consultas') dibujarTablaConsultas();
-        }, (error) => console.error("Error consultas_web:", error));
-
-        // 5. ALERTAS SOS
-        onSnapshot(query(collection(db, "alertas_sos"), where("estado", "==", "Activa")), (snapshot) => {
+        onSnapshot(query(collection(db, "alertas_sos"), where("estado", "==", "Activa")), (snap) => {
             listaSOS = [];
-            snapshot.forEach(d => listaSOS.push(d.data()));
-            actualizarDotMapa();
-            if (filtroActualRol === 'mapa') dibujarPinesEnMapa();
-        }, (error) => console.error("Error alertas_sos:", error));
+            snap.forEach(d => listaSOS.push({ id: d.id, ...d.data() }));
+            actualizarContadoresSOS();
+            if (moduloActual === 'mapa') dibujarPines();
+        });
+
+        onSnapshot(collection(db, "novedades"), (snap) => {
+            listaNovedades = [];
+            snap.forEach(d => listaNovedades.push({ id: d.id, ...d.data() }));
+            listaNovedades.sort((a, b) => new Date(b.fecha || 0) - new Date(a.fecha || 0));
+            document.getElementById('c-novedades').textContent = listaNovedades.length;
+            if (moduloActual === 'novedades') renderModulo();
+        });
+
+        if (esCEO) {
+            onSnapshot(collection(db, "logs_admin"), (snap) => {
+                listaLogs = [];
+                snap.forEach(d => listaLogs.push({ id: d.id, ...d.data() }));
+                listaLogs.sort((a, b) => new Date(b.fecha || 0) - new Date(a.fecha || 0));
+                document.getElementById('c-logs').textContent = listaLogs.length;
+                if (moduloActual === 'auditoria') renderModulo();
+            });
+        }
     }
 
-    function actualizarDotMapa() {
-        const mascotasEnSOS = listaMascotas.some(m => m.estado_sos === true);
-        document.getElementById('dot-mapa').style.display = (listaSOS.length > 0 || mascotasEnSOS) ? 'block' : 'none';
+    function actualizarContadoresSOS() {
+        const nMascotasSOS = listaMascotas.filter(m => m.estado_sos === true).length;
+        const total = Math.max(nMascotasSOS, listaSOS.length);
+        const badge = document.getElementById('c-sos');
+        badge.textContent = total;
+        badge.classList.toggle('alerta', total > 0);
+        document.getElementById('kpi-sos').textContent = total;
     }
 
     // ==========================================
-    // RUTEO DE MÓDULOS
+    // CAMBIO DE MÓDULO CON TRANSICIÓN
     // ==========================================
-    window.aplicarFiltroPrincipal = async function(filtro) {
-        filtroActualRol = filtro;
-        filtroActualPlan = 'todos';
+    window.cambiarModulo = function(mod) {
+        const permitidos = PERMISOS_POR_ROL[rolActual] || [];
+        if (!permitidos.includes(mod)) { toast("No tenés permiso para acceder a esa sección."); return; }
 
-        document.querySelectorAll('.stat-card').forEach(card => card.classList.remove('activa'));
-        const cardActiva = document.getElementById('btn-filtro-' + filtro);
-        if (cardActiva) cardActiva.classList.add('activa');
+        moduloActual = mod;
+        busquedaActual = '';
+        filtroPlan = 'todos';
 
-        document.querySelectorAll('.btn-filtro').forEach(btn => btn.classList.remove('activo'));
-        document.getElementById('btn-todos').classList.add('activo');
+        document.querySelectorAll('.nav-btn').forEach(b => {
+            b.classList.toggle('activo', b.getAttribute('data-mod') === mod);
+        });
+        toggleSidebar(false);
 
-        const contMapa = document.getElementById('contenedor-mapa');
-        const contContenido = document.getElementById('contenedor-contenido');
-        const menuPlanes = document.getElementById('filtros-planes');
-        const subtitulo = document.getElementById('titulo-seccion');
-
-        contMapa.style.display = 'none';
-        menuPlanes.style.display = 'none';
         if (chartInstancia) { chartInstancia.destroy(); chartInstancia = null; }
+        miMapa = null;
+        markerGroup = null;
 
-        // MASCOTAS REALES
-        if (filtro === 'mascotas') {
-            subtitulo.innerHTML = '<i class="fa-solid fa-dog"></i> Mascotas Registradas y Estado S.O.S.';
-            contContenido.innerHTML = `<table id="tabla-datos"><thead id="tabla-head"></thead><tbody id="tabla-body"></tbody></table>`;
-            dibujarTablaMascotas();
-            return;
-        }
+        // Reiniciar animación de entrada del panel
+        const vista = document.getElementById('modulo-vista');
+        vista.style.animation = 'none';
+        void vista.offsetWidth;
+        vista.style.animation = '';
 
-        // CONSULTAS WEB REALES
-        if (filtro === 'consultas') {
-            subtitulo.innerHTML = '<i class="fa-solid fa-envelope-open-text"></i> Consultas recibidas desde bepy.com.ar';
-            contContenido.innerHTML = `<table id="tabla-datos"><thead id="tabla-head"></thead><tbody id="tabla-body"></tbody></table>`;
-            dibujarTablaConsultas();
-            return;
-        }
-
-        // ADOPCIONES
-        if (filtro === 'adopciones') {
-            subtitulo.innerHTML = '<i class="fa-solid fa-paw"></i> Red Global de Adopciones';
-            contContenido.innerHTML = `<table id="tabla-datos"><thead id="tabla-head"></thead><tbody id="tabla-body"></tbody></table>`;
-            dibujarTablaAdopciones();
-            return;
-        }
-
-        // EQUIPO Y OTROS ROLES (DATOS REALES)
-        if (filtro === 'equipo') {
-            subtitulo.innerHTML = '<i class="fa-solid fa-id-badge"></i> Administradores, Choferes y Sponsors';
-            contContenido.innerHTML = `<table id="tabla-datos"><thead id="tabla-head"></thead><tbody id="tabla-body"></tbody></table>`;
-            dibujarTablaEquipo();
-            return;
-        }
-
-        // MAPA RADAR
-        if (filtro === 'mapa') {
-            subtitulo.innerHTML = '<i class="fa-solid fa-satellite-dish"></i> Radar Bepy de Emergencias y Logística';
-            contMapa.style.display = 'block';
-            contContenido.innerHTML = `<p style="color:#94a3b8; font-size:0.9rem; margin-top:10px;">Mostrando usuarios con coordenadas guardadas y alertas S.O.S. activas en la Costa Atlántica.</p>`;
-
-            setTimeout(() => {
-                if (!miMapa) {
-                    miMapa = L.map('mapa-admin').setView([-36.5414, -56.7214], 10);
-                    L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
-                        attribution: '&copy; OpenStreetMap &copy; CARTO',
-                        maxZoom: 19
-                    }).addTo(miMapa);
-                    markerGroup = L.layerGroup().addTo(miMapa);
-                } else {
-                    miMapa.invalidateSize();
-                }
-                dibujarPinesEnMapa();
-            }, 100);
-            return;
-        }
-
-        // REPORTES KPI Y PDF (CON DATOS REALES DE FIRESTORE)
-        if (filtro === 'graficos') {
-            const totalUsuarios = listaUsuarios.length;
-            const totalMascotas = listaMascotas.length;
-            const totalRed = listaUsuarios.filter(u => ['profesional', 'veterinario', 'prestador', 'comercio'].includes(normalizarRol(u.rol))).length;
-            const totalSOS = listaMascotas.filter(m => m.estado_sos === true).length + listaSOS.length;
-
-            subtitulo.innerHTML = '<i class="fa-solid fa-chart-line"></i> Reporte Ejecutivo en Vivo (Exportable a PDF)';
-            contContenido.innerHTML = `
-                <div class="header-dashboard">
-                    <p style="color:#94a3b8; margin:0; font-size:0.95rem;">Métricas reales de bepy-data listas para presentar a socios o veterinarias.</p>
-                    <button class="btn-exportar" onclick="window.exportarAPDF()"><i class="fa-solid fa-file-pdf"></i> Exportar a PDF</button>
-                </div>
-
-                <div id="reporte-ejecutivo" style="background:var(--bg-dark); padding:22px; border-radius:16px; border:1px solid rgba(255,255,255,0.06);">
-                    <div class="kpi-row">
-                        <div class="crm-box"><h2 style="margin:0; color:var(--accent); font-size:2.2rem;">${totalUsuarios}</h2><p style="margin:6px 0 0 0; color:#94a3b8; font-size:0.8rem; font-weight:bold; text-transform:uppercase;">Cuentas Totales</p></div>
-                        <div class="crm-box"><h2 style="margin:0; color:var(--success); font-size:2.2rem;">${totalMascotas}</h2><p style="margin:6px 0 0 0; color:#94a3b8; font-size:0.8rem; font-weight:bold; text-transform:uppercase;">Mascotas Activas</p></div>
-                        <div class="crm-box"><h2 style="margin:0; color:var(--gold); font-size:2.2rem;">${totalRed}</h2><p style="margin:6px 0 0 0; color:#94a3b8; font-size:0.8rem; font-weight:bold; text-transform:uppercase;">Vets y Comercios</p></div>
-                        <div class="crm-box" style="border-color:rgba(239,68,68,0.3);"><h2 style="margin:0; color:var(--danger); font-size:2.2rem;">${totalSOS}</h2><p style="margin:6px 0 0 0; color:#94a3b8; font-size:0.8rem; font-weight:bold; text-transform:uppercase;">Alertas S.O.S.</p></div>
-                    </div>
-                    <div class="chart-container"><canvas id="graficoDirectorio"></canvas></div>
-                </div>
-            `;
-
-            setTimeout(() => {
-                const ctx = document.getElementById('graficoDirectorio').getContext('2d');
-                const cDue = listaUsuarios.filter(u => normalizarRol(u.rol) === 'usuario').length;
-                const cVet = listaUsuarios.filter(u => ['profesional', 'veterinario'].includes(normalizarRol(u.rol))).length;
-                const cCom = listaUsuarios.filter(u => ['prestador', 'comercio'].includes(normalizarRol(u.rol))).length;
-
-                chartInstancia = new Chart(ctx, {
-                    type: 'bar',
-                    data: {
-                        labels: ['Dueños', 'Mascotas', 'Veterinarios', 'Comercios', 'Adopciones', 'Consultas Web'],
-                        datasets: [{
-                            label: 'Registros Reales en Bepy',
-                            data: [cDue, totalMascotas, cVet, cCom, listaAdopciones.length, listaConsultas.length],
-                            backgroundColor: ['#38bdf8', '#22c55e', '#10b981', '#fbbf24', '#f472b6', '#fb923c'],
-                            borderRadius: 8
-                        }]
-                    },
-                    options: {
-                        responsive: true,
-                        maintainAspectRatio: false,
-                        scales: {
-                            y: { beginAtZero: true, grid: { color: 'rgba(255,255,255,0.06)' }, ticks: { color: '#94a3b8', stepSize: 1 } },
-                            x: { grid: { display: false }, ticks: { color: '#cbd5e1' } }
-                        },
-                        plugins: { legend: { labels: { color: 'white' } } }
-                    }
-                });
-            }, 100);
-            return;
-        }
-
-        // MÓDULOS EN PREPARACIÓN
-        if (filtro === 'kyc') {
-            subtitulo.innerHTML = '<i class="fa-solid fa-id-card-clip"></i> Validación Profesional (KYC)';
-            contContenido.innerHTML = `
-                <p style="color:#94a3b8; font-size: 0.95rem;">Módulo preparado para validar matrículas veterinarias (próxima fase).</p>
-                <table>
-                    <thead><tr><th>Profesional</th><th>Matrícula</th><th>Estado</th></tr></thead>
-                    <tbody><tr><td colspan="3" style="text-align:center; color:#64748b; padding:25px;">No hay solicitudes de matrícula pendientes.</td></tr></tbody>
-                </table>`;
-            return;
-        }
-
-        if (filtro === 'crm') {
-            subtitulo.innerHTML = '<i class="fa-solid fa-bullhorn"></i> CRM: Campañas y Notificaciones';
-            contContenido.innerHTML = `
-                <div class="crm-container">
-                    <div class="crm-box">
-                        <h4 style="margin-top:0; color:var(--crm);">Audiencia</h4>
-                        <select class="input-crm"><option>Dueños (Plan Gratis)</option><option>Todos los Veterinarios</option><option>Comercios Adheridos</option></select>
-                        <select class="input-crm"><option>Toda la Costa Atlántica</option><option>Santa Teresita</option><option>Mar del Plata</option></select>
-                    </div>
-                    <div class="crm-box" style="flex: 2;">
-                        <h4 style="margin-top:0; color:var(--crm);">Mensaje</h4>
-                        <input type="text" class="input-crm" placeholder="Título. Ej: ¡Vacuná a tu mascota y sumá Huellas!">
-                        <textarea class="input-crm" rows="3" placeholder="Cuerpo del mensaje..."></textarea>
-                        <button class="btn-guardar" style="background:var(--crm); width:auto; padding: 12px 24px;" onclick="alert('Módulo CRM listo para conectar con Firebase Cloud Messaging en la próxima fase.')"><i class="fa-solid fa-paper-plane"></i> Preparar Envío</button>
-                    </div>
-                </div>`;
-            return;
-        }
-
-        if (filtro === 'tickets') {
-            subtitulo.innerHTML = '<i class="fa-solid fa-headset"></i> Mesa de Soporte';
-            contContenido.innerHTML = `<p style="color:#94a3b8; padding:20px; background:var(--bg-dark); border-radius:12px;">Para ver mensajes enviados desde la web principal, revisá la tarjeta <strong>Consultas Web</strong> en el Bloque 1.</p>`;
-            return;
-        }
-
-        if (filtro === 'auditoria') {
-            subtitulo.innerHTML = '<i class="fa-solid fa-shield-halved"></i> Registro de Actividad (Logs)';
-            contContenido.innerHTML = `
-                <div class="barra-filtros">
-                    <input type="text" id="filtro-texto" class="input-filtro" placeholder="Buscar acción o email..." onkeyup="window.filtrarAuditoria()">
-                    <select id="filtro-rol" class="input-filtro" onchange="window.filtrarAuditoria()">
-                        <option value="todos">Todos los Operadores</option>
-                        <option value="ceo">Solo CEO</option>
-                    </select>
-                </div>
-                <table id="tabla-logs">
-                    <thead><tr><th>Fecha</th><th>Operador</th><th>Movimiento</th></tr></thead>
-                    <tbody>
-                        <tr class="log-row"><td>Sesión actual</td><td class="log-admin" style="font-weight:bold; color:var(--accent);">${esc(usuarioActualAdmin?.email || 'Admin')}</td><td class="log-accion">Ingreso validado al Panel CEO</td></tr>
-                    </tbody>
-                </table>`;
-            return;
-        }
-
-        if (filtro === 'iot') { subtitulo.innerHTML = '<i class="fa-solid fa-microchip"></i> Dispositivos IoT'; contContenido.innerHTML = `<p style="color:var(--accent); padding: 20px; background: rgba(56,189,248,0.08); border-radius:12px; border:1px solid rgba(56,189,248,0.25);"><i class="fa-solid fa-server"></i> Espacio reservado para futura integración de collares GPS/NFC.</p>`; return; }
-        if (filtro === 'ia') { subtitulo.innerHTML = '<i class="fa-solid fa-brain"></i> Motor Predictivo (I.A. Bepy)'; contContenido.innerHTML = `<p style="color:var(--ia); padding: 20px; background: rgba(168,85,247,0.08); border-radius:12px; border:1px solid rgba(168,85,247,0.25);"><i class="fa-solid fa-robot"></i> Espacio reservado para alertas automáticas de vencimiento de vacunas y campañas sanitarias.</p>`; return; }
-        if (filtro === 'b2b') { subtitulo.innerHTML = '<i class="fa-solid fa-handshake"></i> Gestor B2B / Sponsors'; contContenido.innerHTML = `<p style="color:var(--success); padding: 20px; background: rgba(34,197,94,0.08); border-radius:12px; border:1px solid rgba(34,197,94,0.25);"><i class="fa-solid fa-file-contract"></i> Espacio reservado para seguimiento de acuerdos con marcas y veterinarias asociadas.</p>`; return; }
-
-        // TABLAS BASE DE USUARIOS (CRUD REAL)
-        contContenido.innerHTML = `<table id="tabla-datos"><thead id="tabla-head"></thead><tbody id="tabla-body"></tbody></table>`;
-        if (filtro === 'usuario') { subtitulo.innerHTML = '<i class="fa-solid fa-users"></i> Base de Datos: Dueños Registrados'; menuPlanes.style.display = 'flex'; }
-        else if (filtro === 'profesional') { subtitulo.innerHTML = '<i class="fa-solid fa-user-doctor"></i> Base de Datos: Red Veterinaria'; }
-        else if (filtro === 'prestador') { subtitulo.innerHTML = '<i class="fa-solid fa-store"></i> Base de Datos: Comercios y Servicios'; }
-        dibujarTabla();
+        renderModulo();
     };
 
-    // ==========================================
-    // MAPA REAL
-    // ==========================================
-    function dibujarPinesEnMapa() {
+    function renderModulo() {
+        const vista = document.getElementById('modulo-vista');
+        const titulos = {
+            usuario: 'Dueños Registrados',
+            mascotas: 'Mascotas y Estado S.O.S.',
+            mapa: 'Radar S.O.S. en Vivo',
+            consultas: 'Consultas Web',
+            profesional: 'Red Veterinaria',
+            prestador: 'Comercios y Servicios',
+            adopciones: 'Refugios y Tránsito Particular',
+            novedades: 'Novedades, Consejos y Alertas',
+            equipo: 'Equipo Interno y Otros Roles',
+            graficos: 'Reportes Ejecutivos y PDF',
+            auditoria: 'Auditoría de Movimientos (Logs)'
+        };
+        document.getElementById('topbar-titulo').textContent = titulos[moduloActual] || 'Panel';
+
+        if (['usuario', 'profesional', 'prestador', 'equipo'].includes(moduloActual)) {
+            renderTablaUsuarios(vista, titulos[moduloActual]);
+            return;
+        }
+        if (moduloActual === 'mascotas') { renderMascotas(vista); return; }
+        if (moduloActual === 'adopciones') { renderAdopciones(vista); return; }
+        if (moduloActual === 'consultas') { renderConsultas(vista); return; }
+        if (moduloActual === 'novedades') { renderNovedades(vista); return; }
+        if (moduloActual === 'mapa') { renderMapa(vista); return; }
+        if (moduloActual === 'graficos') { renderGraficos(vista); return; }
+        if (moduloActual === 'auditoria') { renderAuditoria(vista); return; }
+    }
+
+    // 1. TABLAS DE USUARIOS / VETS / COMERCIOS / EQUIPO
+    function renderTablaUsuarios(vista, titulo) {
+        const filtrados = listaUsuarios.filter(u => {
+            const r = normRol(u.rol);
+            if (moduloActual === 'usuario' && r !== 'usuario') return false;
+            if (moduloActual === 'profesional' && r !== 'profesional' && r !== 'veterinario') return false;
+            if (moduloActual === 'prestador' && r !== 'prestador' && r !== 'comercio') return false;
+            if (moduloActual === 'equipo' && ['usuario', 'profesional', 'veterinario', 'prestador', 'comercio'].includes(r)) return false;
+            if (moduloActual === 'usuario' && filtroPlan !== 'todos' && normPlan(u) !== filtroPlan) return false;
+            if (busquedaActual) {
+                const txt = `${u.nombre || ''} ${u.email || ''} ${u.localidad || ''} ${r}`.toLowerCase();
+                if (!txt.includes(busquedaActual)) return false;
+            }
+            return true;
+        });
+
+        const mostrarVerif = (moduloActual === 'profesional' || moduloActual === 'prestador');
+
+        vista.innerHTML = `
+            <div class="module-header">
+                <h2><i class="fa-solid fa-layer-group"></i> ${esc(titulo)} (${filtrados.length})</h2>
+            </div>
+            <div class="toolbar">
+                <input class="search-input" placeholder="Buscar por nombre, correo o localidad..." value="${esc(busquedaActual)}" oninput="window.setBusqueda(this.value)">
+                ${moduloActual === 'usuario' ? `
+                    <button class="btn-chip ${filtroPlan === 'todos' ? 'activo' : ''}" onclick="window.setPlan('todos')">Todos</button>
+                    <button class="btn-chip ${filtroPlan === 'premium' ? 'activo' : ''}" onclick="window.setPlan('premium')">💎 Premium</button>
+                    <button class="btn-chip ${filtroPlan === 'gratis' ? 'activo' : ''}" onclick="window.setPlan('gratis')">Gratis</button>
+                ` : ''}
+            </div>
+            <div class="tabla-scroll">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Cuenta</th>
+                            <th>Rol</th>
+                            <th>Localidad</th>
+                            <th>${mostrarVerif ? 'Sello Bepy' : 'Plan'}</th>
+                            <th style="text-align:right;">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${filtrados.length === 0 ? `<tr><td colspan="5" style="text-align:center; color:var(--muted); padding:28px;">No se encontraron registros.</td></tr>` : filtrados.map(u => {
+                            const r = normRol(u.rol);
+                            const esAdminDoc = (r === 'admin' || r === 'ceo');
+                            const etiqueta = u.nombre ? `${u.nombre} <small style="color:var(--muted);">(${u.email || ''})</small>` : (u.email || u.id);
+                            const verifBadge = u.verificado
+                                ? `<span class="badge badge-ok"><i class="fa-solid fa-circle-check"></i> Verificado</span>`
+                                : `<span class="badge badge-gratis">Pendiente</span>`;
+                            const planBadge = normPlan(u) === 'premium'
+                                ? `<span class="badge badge-premium">Premium</span>`
+                                : `<span class="badge badge-gratis">Gratis</span>`;
+
+                            let acciones = '';
+                            if (mostrarVerif) {
+                                acciones += `<button class="btn-icon verify" title="Alternar Sello Verificado" onclick="window.toggleVerificado('${esc(u.id)}', ${!u.verificado})"><i class="fa-solid fa-certificate"></i></button>`;
+                            }
+                            if (esCEO && !esAdminDoc) {
+                                acciones += `<button class="btn-icon edit" title="Editar" onclick="window.abrirModal('${esc(u.id)}')"><i class="fa-solid fa-pen-to-square"></i></button>`;
+                                acciones += `<button class="btn-icon del" title="Eliminar" onclick="window.borrarUsuario('${esc(u.id)}')"><i class="fa-solid fa-trash-can"></i></button>`;
+                            } else if (esAdminDoc) {
+                                acciones += `<span class="badge badge-premium"><i class="fa-solid fa-crown"></i> Master CEO</span>`;
+                            }
+
+                            return `<tr>
+                                <td style="font-weight:700;">${etiqueta}</td>
+                                <td><span class="badge badge-info">${esc(ETIQUETA_ROL[r] || r)}</span></td>
+                                <td>${esc(u.localidad || 'Sin definir')}</td>
+                                <td>${mostrarVerif ? verifBadge : planBadge}</td>
+                                <td style="text-align:right;">${acciones || '<span style="color:var(--muted); font-size:0.8rem;">Solo lectura</span>'}</td>
+                            </tr>`;
+                        }).join('')}
+                    </tbody>
+                </table>
+            </div>`;
+    }
+
+    window.setBusqueda = function(val) {
+        busquedaActual = val.trim().toLowerCase();
+        renderModulo();
+        const input = document.querySelector('.search-input');
+        if (input) { input.focus(); input.setSelectionRange(val.length, val.length); }
+    };
+
+    window.setPlan = function(p) { filtroPlan = p; renderModulo(); };
+
+    // 2. MASCOTAS
+    function renderMascotas(vista) {
+        const filtradas = listaMascotas.filter(m => !busquedaActual || `${m.nombre || ''} ${m.raza || ''} ${m.codigo_bepy || ''}`.toLowerCase().includes(busquedaActual));
+        vista.innerHTML = `
+            <div class="module-header"><h2><i class="fa-solid fa-dog"></i> Mascotas Registradas (${filtradas.length})</h2></div>
+            <div class="toolbar"><input class="search-input" placeholder="Buscar por nombre, raza o código Bepy..." value="${esc(busquedaActual)}" oninput="window.setBusqueda(this.value)"></div>
+            <div class="tabla-scroll">
+                <table>
+                    <thead><tr><th>Mascota</th><th>Especie / Raza</th><th>Código QR</th><th>Estado</th><th style="text-align:right;">Perfil</th></tr></thead>
+                    <tbody>
+                        ${filtradas.length === 0 ? `<tr><td colspan="5" style="text-align:center; color:var(--muted); padding:28px;">No hay mascotas cargadas.</td></tr>` : filtradas.map(m => `
+                            <tr>
+                                <td style="font-weight:700;">${esc(m.nombre || 'Sin nombre')}</td>
+                                <td style="text-transform:capitalize;">${esc(m.especie || '-')} • ${esc(m.raza || '-')}</td>
+                                <td style="color:var(--accent); font-weight:700;">${esc(m.codigo_bepy || 'N/A')}</td>
+                                <td>${m.estado_sos ? '<span class="badge badge-activa"><i class="fa-solid fa-triangle-exclamation"></i> S.O.S.</span>' : '<span class="badge badge-ok">A salvo</span>'}</td>
+                                <td style="text-align:right;">${m.codigo_bepy ? `<a class="btn-icon edit" href="perfil-publico.html?id=${encodeURIComponent(m.codigo_bepy)}" target="_blank"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>` : '-'}</td>
+                            </tr>`).join('')}
+                    </tbody>
+                </table>
+            </div>`;
+    }
+
+    // 3. ADOPCIONES (PREPARADO PARA REFUGIO VS TRÁNSITO)
+    function renderAdopciones(vista) {
+        vista.innerHTML = `
+            <div class="module-header"><h2><i class="fa-solid fa-paw"></i> Refugios y Hogares de Tránsito (${listaAdopciones.length})</h2></div>
+            <div class="tabla-scroll">
+                <table>
+                    <thead><tr><th>Mascota</th><th>Origen</th><th>Responsable / Refugio</th><th>Localidad</th><th>Estado</th></tr></thead>
+                    <tbody>
+                        ${listaAdopciones.length === 0 ? `<tr><td colspan="5" style="text-align:center; color:var(--muted); padding:28px;">No hay publicaciones de adopción todavía.</td></tr>` : listaAdopciones.map(a => {
+                            const tipo = (a.tipo_origen || 'refugio').toLowerCase() === 'transito'
+                                ? '<span class="badge badge-purple">Tránsito Particular</span>'
+                                : '<span class="badge badge-info">Refugio</span>';
+                            const est = (a.estado || 'disponible') === 'disponible'
+                                ? '<span class="badge badge-ok">Disponible</span>'
+                                : '<span class="badge badge-gratis">Adoptado</span>';
+                            return `<tr>
+                                <td style="font-weight:700;">${esc(a.nombre || a.mascota_nombre || 'Sin nombre')}</td>
+                                <td>${tipo}</td>
+                                <td>${esc(a.refugio_nombre || a.responsable || 'No especificado')}</td>
+                                <td>${esc(a.localidad || 'Costa Atlántica')}</td>
+                                <td>${est}</td>
+                            </tr>`;
+                        }).join('')}
+                    </tbody>
+                </table>
+            </div>`;
+    }
+
+    // 4. CONSULTAS WEB
+    function renderConsultas(vista) {
+        vista.innerHTML = `
+            <div class="module-header"><h2><i class="fa-solid fa-envelope-open-text"></i> Consultas desde bepy.com.ar (${listaConsultas.length})</h2></div>
+            <div class="tabla-scroll">
+                <table>
+                    <thead><tr><th>Nombre</th><th>Email</th><th>Perfil</th><th>Mensaje</th><th style="text-align:right;">Acción</th></tr></thead>
+                    <tbody>
+                        ${listaConsultas.length === 0 ? `<tr><td colspan="5" style="text-align:center; color:var(--muted); padding:28px;">Bandeja vacía.</td></tr>` : listaConsultas.map(c => `
+                            <tr>
+                                <td style="font-weight:700;">${esc(c.nombre || '-')}</td>
+                                <td>${esc(c.email || '-')}</td>
+                                <td><span class="badge badge-info">${esc(c.tipo || 'General')}</span></td>
+                                <td style="max-width:300px; color:#cbd5e1;">${esc(c.mensaje || 'Sin mensaje')}</td>
+                                <td style="text-align:right;">
+                                    <button class="btn-icon del" onclick="window.borrarConsulta('${esc(c.id)}')"><i class="fa-solid fa-trash-can"></i></button>
+                                </td>
+                            </tr>`).join('')}
+                    </tbody>
+                </table>
+            </div>`;
+    }
+
+    // 5. PANEL DE NOVEDADES Y AVISOS (NUEVO)
+    function renderNovedades(vista) {
+        vista.innerHTML = `
+            <div class="module-header"><h2><i class="fa-solid fa-bullhorn"></i> Novedades, Consejos y Campañas (${listaNovedades.length})</h2></div>
+            <form class="form-grid" onsubmit="window.publicarNovedad(event)">
+                <input id="nov-titulo" class="input-dark" placeholder="Título (Ej: Cuidado con la pirotecnia en las fiestas)" required>
+                <select id="nov-cat" class="input-dark">
+                    <option value="urgencia">🚨 Urgencias / Síntomas</option>
+                    <option value="temporada">☀️ Temporada / Clima / Fiestas</option>
+                    <option value="salud">💉 Salud / Parásitos / Campañas</option>
+                    <option value="servicios">🐾 Peluquería / BepyRide / Red</option>
+                </select>
+                <input id="nov-cta" class="input-dark" placeholder="Link o botón opcional (Ej: red.html)">
+                <textarea id="nov-texto" class="input-dark" rows="2" style="grid-column:1/-1;" placeholder="Escribí el consejo o aviso claro para la comunidad..." required></textarea>
+                <div><button type="submit" class="btn-primary"><i class="fa-solid fa-paper-plane"></i> Publicar Aviso en Vivo</button></div>
+            </form>
+            <div class="tabla-scroll">
+                <table>
+                    <thead><tr><th>Categoría</th><th>Título</th><th>Mensaje</th><th>Fecha</th><th style="text-align:right;">Acción</th></tr></thead>
+                    <tbody>
+                        ${listaNovedades.length === 0 ? `<tr><td colspan="5" style="text-align:center; color:var(--muted); padding:28px;">Todavía no hay avisos publicados.</td></tr>` : listaNovedades.map(n => `
+                            <tr>
+                                <td><span class="badge badge-info">${esc(n.categoria || 'general')}</span></td>
+                                <td style="font-weight:700;">${esc(n.titulo || '-')}</td>
+                                <td style="max-width:340px; color:#cbd5e1;">${esc(n.texto || '')}</td>
+                                <td style="color:var(--muted); font-size:0.82rem;">${n.fecha ? new Date(n.fecha).toLocaleDateString('es-AR') : '-'}</td>
+                                <td style="text-align:right;"><button class="btn-icon del" onclick="window.borrarNovedad('${esc(n.id)}')"><i class="fa-solid fa-trash-can"></i></button></td>
+                            </tr>`).join('')}
+                    </tbody>
+                </table>
+            </div>`;
+    }
+
+    window.publicarNovedad = async function(e) {
+        e.preventDefault();
+        const titulo = document.getElementById('nov-titulo').value.trim();
+        const categoria = document.getElementById('nov-cat').value;
+        const enlace = document.getElementById('nov-cta').value.trim();
+        const texto = document.getElementById('nov-texto').value.trim();
+        try {
+            await addDoc(collection(db, "novedades"), {
+                titulo, categoria, enlace, texto,
+                activa: true,
+                autor: usuarioActual?.email || 'Bepy',
+                fecha: new Date().toISOString()
+            });
+            await registrarLog('Publicó novedad', titulo);
+            toast("Aviso publicado en bepy-data.");
+        } catch (err) { toast("Error al publicar: " + err.message); }
+    };
+
+    window.borrarNovedad = async function(id) {
+        if (!confirm("¿Eliminar este aviso?")) return;
+        try {
+            await deleteDoc(doc(db, "novedades", id));
+            await registrarLog('Eliminó novedad', id);
+            toast("Aviso eliminado.");
+        } catch (err) { toast("Error: " + err.message); }
+    };
+
+    // 6. MAPA RADAR S.O.S.
+    function renderMapa(vista) {
+        vista.innerHTML = `
+            <div class="module-header"><h2><i class="fa-solid fa-satellite-dish"></i> Radar en Vivo • Costa Atlántica</h2></div>
+            <div id="mapa-admin"></div>
+            <p style="color:var(--muted); font-size:0.85rem; margin:12px 0 0 0;">Pines rojos: alertas S.O.S. activas con GPS • Pines azules: cuentas con ubicación guardada.</p>`;
+
+        setTimeout(() => {
+            miMapa = L.map('mapa-admin').setView([-36.5414, -56.7214], 10);
+            L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+                attribution: '&copy; OpenStreetMap &copy; CARTO',
+                maxZoom: 19
+            }).addTo(miMapa);
+            markerGroup = L.layerGroup().addTo(miMapa);
+            dibujarPines();
+        }, 60);
+    }
+
+    function dibujarPines() {
         if (!markerGroup) return;
         markerGroup.clearLayers();
 
         listaUsuarios.forEach(u => {
             if (u.lat && u.lng) {
-                const iconoUsuario = L.divIcon({
-                    html: '<i class="fa-solid fa-user" style="color:#38bdf8; font-size:1.4rem; text-shadow: 0 0 10px rgba(56,189,248,0.8);"></i>',
-                    className: 'dummy',
-                    iconSize: [20, 20]
-                });
-                L.marker([u.lat, u.lng], { icon: iconoUsuario }).addTo(markerGroup)
-                    .bindPopup(`<b>${esc(normalizarRol(u.rol).toUpperCase())}</b><br>${esc(u.email || u.nombre || u.id)}<br>Localidad: ${esc(u.localidad || 'Sin definir')}`);
+                const ic = L.divIcon({ html: '<i class="fa-solid fa-location-dot" style="color:#38bdf8; font-size:1.5rem;"></i>', className: 'pin-bepy', iconSize: [20, 20] });
+                L.marker([u.lat, u.lng], { icon: ic }).addTo(markerGroup)
+                    .bindPopup(`<b>${esc(normRol(u.rol).toUpperCase())}</b><br>${esc(u.nombre || u.email || u.id)}<br>${esc(u.localidad || '')}`);
             }
         });
 
-        listaSOS.forEach(sos => {
-            if (sos.lat && sos.lng) {
-                const iconoSOS = L.divIcon({
-                    html: '<i class="fa-solid fa-triangle-exclamation" style="color:#ef4444; font-size:2rem; text-shadow: 0 0 15px rgba(239,68,68,1);"></i>',
-                    className: 'dummy',
-                    iconSize: [32, 32]
-                });
-                L.marker([sos.lat, sos.lng], { icon: iconoSOS }).addTo(markerGroup)
-                    .bindPopup(`<b style="color:red;">¡ALERTA SOS ACTIVA!</b><br>Mascota: <b>${esc(sos.mascota_nombre || 'Sin nombre')}</b><br>Zona: ${esc(sos.ubicacion || 'Sin dato')}`).openPopup();
+        listaSOS.forEach(s => {
+            if (s.lat && s.lng) {
+                const ic = L.divIcon({ html: '<i class="fa-solid fa-triangle-exclamation" style="color:#ef4444; font-size:1.9rem;"></i>', className: 'pin-sos', iconSize: [28, 28] });
+                L.marker([s.lat, s.lng], { icon: ic }).addTo(markerGroup)
+                    .bindPopup(`<b style="color:#dc2626;">ALERTA S.O.S.</b><br>${esc(s.mascota_nombre || 'Mascota')}<br>${esc(s.ubicacion || '')}`);
             }
         });
     }
 
-    // ==========================================
-    // TABLA MASCOTAS (CON ENLACE AL QR PÚBLICO)
-    // ==========================================
-    function dibujarTablaMascotas() {
-        const thead = document.getElementById('tabla-head');
-        const tbody = document.getElementById('tabla-body');
-        if (!thead || !tbody) return;
+    // 7. GRÁFICOS Y PDF
+    function renderGraficos(vista) {
+        vista.innerHTML = `
+            <div class="module-header">
+                <h2><i class="fa-solid fa-chart-area"></i> Reporte Ejecutivo en Vivo</h2>
+                <button class="btn-top danger" onclick="window.exportarAPDF()"><i class="fa-solid fa-file-pdf"></i> Exportar PDF</button>
+            </div>
+            <div id="reporte-ejecutivo">
+                <div class="chart-box"><canvas id="graficoDirectorio"></canvas></div>
+            </div>`;
 
-        thead.innerHTML = `<tr><th>Mascota</th><th>Especie / Raza</th><th>Código Bepy</th><th>Estado</th><th style="text-align:right;">Perfil Público</th></tr>`;
-        tbody.innerHTML = "";
+        setTimeout(() => {
+            const ctx = document.getElementById('graficoDirectorio').getContext('2d');
+            const cDue = listaUsuarios.filter(u => normRol(u.rol) === 'usuario').length;
+            const cVet = listaUsuarios.filter(u => ['profesional', 'veterinario'].includes(normRol(u.rol))).length;
+            const cCom = listaUsuarios.filter(u => ['prestador', 'comercio'].includes(normRol(u.rol))).length;
 
-        if (listaMascotas.length === 0) {
-            tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:#64748b; padding: 30px;">Todavía no hay mascotas registradas.</td></tr>`;
-            return;
-        }
+            chartInstancia = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['Dueños', 'Mascotas', 'Veterinarios', 'Comercios', 'Adopciones', 'Novedades', 'Consultas'],
+                    datasets: [{
+                        label: 'Registros Reales en Bepy',
+                        data: [cDue, listaMascotas.length, cVet, cCom, listaAdopciones.length, listaNovedades.length, listaConsultas.length],
+                        backgroundColor: ['#38bdf8', '#22c55e', '#10b981', '#fbbf24', '#f472b6', '#a855f7', '#fb923c'],
+                        borderRadius: 8
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: { beginAtZero: true, grid: { color: 'rgba(255,255,255,0.06)' }, ticks: { color: '#94a3b8', stepSize: 1 } },
+                        x: { grid: { display: false }, ticks: { color: '#cbd5e1' } }
+                    },
+                    plugins: { legend: { labels: { color: 'white' } } }
+                }
+            });
+        }, 60);
+    }
 
-        listaMascotas.forEach(m => {
-            const esSOS = m.estado_sos === true;
-            const badge = esSOS
-                ? '<span class="badge badge-activa"><i class="fa-solid fa-triangle-exclamation"></i> S.O.S. Perdida</span>'
-                : '<span class="badge badge-ok"><i class="fa-solid fa-shield-check"></i> A salvo</span>';
-            const codigo = m.codigo_bepy || '';
-            const btnLink = codigo
-                ? `<a class="btn-accion btn-editar" href="perfil-publico.html?id=${encodeURIComponent(codigo)}" target="_blank" title="Abrir Perfil Público"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>`
-                : `<span style="color:#64748b; font-size:0.8rem;">Sin código</span>`;
-
-            tbody.innerHTML += `
-                <tr>
-                    <td style="font-weight:bold;">${esc(m.nombre || 'Sin nombre')}</td>
-                    <td style="text-transform:capitalize;">${esc(m.especie || '-')} • ${esc(m.raza || '-')}</td>
-                    <td style="color:var(--accent); font-weight:bold;">${esc(codigo || 'N/A')}</td>
-                    <td>${badge}</td>
-                    <td style="text-align:right;">${btnLink}</td>
-                </tr>`;
-        });
+    // 8. AUDITORÍA REAL (logs_admin)
+    function renderAuditoria(vista) {
+        const filtrados = listaLogs.filter(l => !busquedaActual || `${l.operador_email || ''} ${l.accion || ''} ${l.detalle || ''}`.toLowerCase().includes(busquedaActual));
+        vista.innerHTML = `
+            <div class="module-header"><h2><i class="fa-solid fa-shield-halved"></i> Registro de Auditoría (${filtrados.length})</h2></div>
+            <div class="toolbar"><input class="search-input" placeholder="Buscar por operador o movimiento..." value="${esc(busquedaActual)}" oninput="window.setBusqueda(this.value)"></div>
+            <div class="tabla-scroll">
+                <table>
+                    <thead><tr><th>Fecha / Hora</th><th>Operador</th><th>Rol</th><th>Acción</th><th>Detalle</th></tr></thead>
+                    <tbody>
+                        ${filtrados.length === 0 ? `<tr><td colspan="5" style="text-align:center; color:var(--muted); padding:28px;">Sin movimientos registrados todavía.</td></tr>` : filtrados.slice(0, 80).map(l => `
+                            <tr>
+                                <td style="color:var(--muted); font-size:0.82rem;">${l.fecha ? new Date(l.fecha).toLocaleString('es-AR') : '-'}</td>
+                                <td style="font-weight:700; color:var(--accent);">${esc(l.operador_email)}</td>
+                                <td><span class="badge badge-purple">${esc(l.operador_rol)}</span></td>
+                                <td style="font-weight:700;">${esc(l.accion)}</td>
+                                <td style="color:#cbd5e1;">${esc(l.detalle || '-')}</td>
+                            </tr>`).join('')}
+                    </tbody>
+                </table>
+            </div>`;
     }
 
     // ==========================================
-    // TABLA CONSULTAS WEB (consultas_web)
+    // ACCIONES CRUD, VERIFICACIÓN Y RESPALDO
     // ==========================================
-    function dibujarTablaConsultas() {
-        const thead = document.getElementById('tabla-head');
-        const tbody = document.getElementById('tabla-body');
-        if (!thead || !tbody) return;
+    window.toggleVerificado = async function(id, nuevoEstado) {
+        try {
+            await updateDoc(doc(db, "usuarios", id), { verificado: nuevoEstado });
+            await registrarLog(nuevoEstado ? 'Verificó cuenta' : 'Quitó verificación', `UID: ${id}`);
+            toast(nuevoEstado ? "Sello Bepy Verificado otorgado." : "Verificación removida.");
+        } catch (err) { toast("Error: " + err.message); }
+    };
 
-        thead.innerHTML = `<tr><th>Nombre</th><th>Email</th><th>Perfil</th><th>Mensaje</th><th style="text-align:right;">Acción</th></tr>`;
-        tbody.innerHTML = "";
-
-        if (listaConsultas.length === 0) {
-            tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:#64748b; padding: 30px;">No hay consultas recibidas todavía.</td></tr>`;
-            return;
-        }
-
-        listaConsultas.forEach(c => {
-            tbody.innerHTML += `
-                <tr>
-                    <td style="font-weight:bold;">${esc(c.nombre || '-')}</td>
-                    <td>${esc(c.email || '-')}</td>
-                    <td><span class="badge badge-admin">${esc(c.tipo || 'General')}</span></td>
-                    <td style="max-width:300px; color:#cbd5e1;">${esc(c.mensaje || 'Sin mensaje adicional')}</td>
-                    <td style="text-align:right;">
-                        <button class="btn-accion btn-borrar" title="Eliminar consulta" onclick="borrarConsulta('${esc(c.id)}')"><i class="fa-solid fa-trash-can"></i></button>
-                    </td>
-                </tr>`;
-        });
-    }
+    window.borrarUsuario = async function(id) {
+        if (!esCEO) return;
+        const u = listaUsuarios.find(x => x.id === id);
+        if (!confirm(`¿Eliminar el documento de ${u?.email || id} de Firestore?`)) return;
+        try {
+            await deleteDoc(doc(db, "usuarios", id));
+            await registrarLog('Eliminó usuario', u?.email || id);
+            toast("Usuario eliminado de Firestore.");
+        } catch (err) { toast("Error: " + err.message); }
+    };
 
     window.borrarConsulta = async function(id) {
-        if (confirm("¿Eliminar esta consulta de la bandeja?")) {
-            try { await deleteDoc(doc(db, "consultas_web", id)); }
-            catch (err) { alert("Error al eliminar: " + err.message); }
-        }
-    };
-
-    // ==========================================
-    // TABLA ADOPCIONES
-    // ==========================================
-    function dibujarTablaAdopciones() {
-        const thead = document.getElementById('tabla-head');
-        const tbody = document.getElementById('tabla-body');
-        if (!thead || !tbody) return;
-
-        thead.innerHTML = `<tr><th>Animal</th><th>Refugio</th><th>Estado</th><th>Fecha</th></tr>`;
-        tbody.innerHTML = "";
-
-        if (listaAdopciones.length === 0) {
-            tbody.innerHTML = `<tr><td colspan="4" style="text-align:center; color:#64748b; padding: 30px;">No hay adopciones registradas.</td></tr>`;
-            return;
-        }
-
-        listaAdopciones.forEach(a => {
-            const fecha = a.fecha_publicacion ? new Date(a.fecha_publicacion).toLocaleDateString() : 'N/A';
-            const badgeEstado = a.estado === 'disponible'
-                ? '<span class="badge badge-ok">Disponible</span>'
-                : '<span class="badge badge-gratis">Adoptado</span>';
-            tbody.innerHTML += `<tr><td style="font-weight:bold;">${esc(a.mascota_nombre || 'Sin nombre')}</td><td>${esc(a.refugio_nombre || 'No especificado')}</td><td>${badgeEstado}</td><td>${esc(fecha)}</td></tr>`;
-        });
-    }
-
-    // ==========================================
-    // TABLA EQUIPO / OTROS ROLES
-    // ==========================================
-    function dibujarTablaEquipo() {
-        const thead = document.getElementById('tabla-head');
-        const tbody = document.getElementById('tabla-body');
-        if (!thead || !tbody) return;
-
-        thead.innerHTML = `<tr><th>Usuario / Email</th><th>Rol</th><th>Localidad</th><th style="text-align:right;">Acciones</th></tr>`;
-        tbody.innerHTML = "";
-
-        const otros = listaUsuarios.filter(u => !['usuario', 'profesional', 'veterinario', 'prestador', 'comercio'].includes(normalizarRol(u.rol)));
-        if (otros.length === 0) {
-            tbody.innerHTML = `<tr><td colspan="4" style="text-align:center; color:#64748b; padding: 30px;">No hay otros roles registrados.</td></tr>`;
-            return;
-        }
-
-        otros.forEach(u => {
-            const r = normalizarRol(u.rol);
-            const esAdmin = r === 'admin' || r === 'ceo';
-            const acciones = esAdmin
-                ? `<span class="badge badge-admin"><i class="fa-solid fa-crown"></i> Root CEO</span>`
-                : `<button class="btn-accion btn-editar" title="Editar" onclick="abrirModal('${esc(u.id)}')"><i class="fa-solid fa-pen-to-square"></i></button>
-                   <button class="btn-accion btn-borrar" title="Eliminar" onclick="borrarUsuario('${esc(u.id)}')"><i class="fa-solid fa-trash-can"></i></button>`;
-
-            tbody.innerHTML += `
-                <tr>
-                    <td style="font-weight:bold;">${esc(u.email || u.nombre || u.id)}</td>
-                    <td style="text-transform:capitalize;"><span class="badge ${esAdmin ? 'badge-premium' : 'badge-admin'}">${esc(r)}</span></td>
-                    <td>${esc(u.localidad || 'Sin definir')}</td>
-                    <td style="text-align:right;">${acciones}</td>
-                </tr>`;
-        });
-    }
-
-    // ==========================================
-    // TABLAS DE USUARIOS (CRUD REAL)
-    // ==========================================
-    window.filtrarPorPlan = function(plan) {
-        filtroActualPlan = plan;
-        document.querySelectorAll('.btn-filtro').forEach(btn => btn.classList.remove('activo'));
-        document.getElementById('btn-' + plan).classList.add('activo');
-        dibujarTabla();
-    };
-
-    function dibujarTabla() {
-        const thead = document.getElementById('tabla-head');
-        const tbody = document.getElementById('tabla-body');
-        if (!thead || !tbody) return;
-
-        thead.innerHTML = `<tr><th>Usuario / Email</th><th>Rol</th><th>Localidad</th><th>Plan</th><th style="text-align:right;">Acciones</th></tr>`;
-        tbody.innerHTML = "";
-
-        let filtrados = listaUsuarios.filter(u => {
-            const r = normalizarRol(u.rol);
-            if (filtroActualRol === 'usuario') return r === 'usuario';
-            if (filtroActualRol === 'profesional') return r === 'profesional' || r === 'veterinario';
-            if (filtroActualRol === 'prestador') return r === 'prestador' || r === 'comercio';
-            return false;
-        });
-
-        if (filtroActualPlan !== 'todos') {
-            filtrados = filtrados.filter(u => normalizarPlan(u) === filtroActualPlan);
-        }
-
-        if (filtrados.length === 0) {
-            tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:#64748b; padding: 30px;">No se encontraron registros en esta categoría.</td></tr>`;
-            return;
-        }
-
-        filtrados.forEach(u => {
-            const planText = normalizarPlan(u);
-            const badgeClass = planText === 'premium' ? 'badge-premium' : 'badge-gratis';
-            const etiqueta = u.email ? (u.nombre ? `${u.nombre} (${u.email})` : u.email) : (u.nombre || u.id);
-
-            tbody.innerHTML += `
-                <tr>
-                    <td style="font-weight:bold;">${esc(etiqueta)}</td>
-                    <td style="text-transform:capitalize;">${esc(normalizarRol(u.rol))}</td>
-                    <td><i class="fa-solid fa-location-dot" style="color:#64748b;"></i> ${esc(u.localidad || 'Sin definir')}</td>
-                    <td><span class="badge ${badgeClass}">${esc(planText)}</span></td>
-                    <td style="text-align:right;">
-                        <button class="btn-accion btn-editar" title="Editar Perfil" onclick="abrirModal('${esc(u.id)}')"><i class="fa-solid fa-pen-to-square"></i></button>
-                        <button class="btn-accion btn-borrar" title="Eliminar de DB" onclick="borrarUsuario('${esc(u.id)}')"><i class="fa-solid fa-trash-can"></i></button>
-                    </td>
-                </tr>`;
-        });
-    }
-
-    // Modal y Borrado Seguro por ID
-    window.borrarUsuario = async function(id) {
-        const u = listaUsuarios.find(item => item.id === id);
-        const etiqueta = u ? (u.email || u.nombre || id) : id;
-        if (confirm(`¿Deseás eliminar el documento de [ ${etiqueta} ] de Firestore?`)) {
-            try { await deleteDoc(doc(db, "usuarios", id)); }
-            catch (error) { alert("Error al eliminar en Firestore: " + error.message); }
-        }
+        if (!confirm("¿Eliminar esta consulta?")) return;
+        try {
+            await deleteDoc(doc(db, "consultas_web", id));
+            await registrarLog('Eliminó consulta web', id);
+            toast("Consulta eliminada.");
+        } catch (err) { toast("Error: " + err.message); }
     };
 
     const modal = document.getElementById('modal-editar');
-
     window.abrirModal = function(id) {
-        const u = listaUsuarios.find(item => item.id === id);
+        if (!esCEO) return;
+        const u = listaUsuarios.find(x => x.id === id);
         if (!u) return;
         usuarioEnEdicionId = id;
-        document.getElementById('edit-email').innerText = `ID: ${id} • ${u.email || u.nombre || 'Sin correo'}`;
-        document.getElementById('edit-rol').value = normalizarRol(u.rol);
-        document.getElementById('edit-plan').value = normalizarPlan(u);
+        document.getElementById('edit-email').textContent = `UID: ${id} • ${u.email || u.nombre || 'Sin correo'}`;
+        document.getElementById('edit-rol').value = normRol(u.rol);
+        document.getElementById('edit-plan').value = normPlan(u);
         document.getElementById('edit-localidad').value = u.localidad || '';
-        modal.style.display = 'flex';
+        document.getElementById('edit-verificado').checked = Boolean(u.verificado);
+        modal.classList.add('abierto');
     };
 
-    document.getElementById('btn-cerrar-modal').addEventListener('click', () => modal.style.display = 'none');
-    modal.addEventListener('click', (e) => { if (e.target === modal) modal.style.display = 'none'; });
+    document.getElementById('btn-cerrar-modal').addEventListener('click', () => modal.classList.remove('abierto'));
+    modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('abierto'); });
 
     document.getElementById('btn-guardar-cambios').addEventListener('click', async () => {
-        if (!usuarioEnEdicionId) return;
-        const nR = document.getElementById('edit-rol').value;
-        const nP = document.getElementById('edit-plan').value;
-        const nL = document.getElementById('edit-localidad').value.trim();
+        if (!esCEO || !usuarioEnEdicionId) return;
+        const rol = document.getElementById('edit-rol').value;
+        const plan = document.getElementById('edit-plan').value;
+        const localidad = document.getElementById('edit-localidad').value.trim();
+        const verificado = document.getElementById('edit-verificado').checked;
         const btn = document.getElementById('btn-guardar-cambios');
 
-        btn.innerHTML = "<i class='fa-solid fa-spinner fa-spin'></i> Guardando...";
         btn.disabled = true;
-
+        btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Guardando...';
         try {
-            await updateDoc(doc(db, "usuarios", usuarioEnEdicionId), {
-                rol: nR,
-                plan: nP,
-                localidad: nL
-            });
-            modal.style.display = 'none';
-        } catch (error) {
-            alert("Error al guardar en Firebase: " + error.message);
+            await updateDoc(doc(db, "usuarios", usuarioEnEdicionId), { rol, plan, localidad, verificado });
+            await registrarLog('Editó perfil', `UID: ${usuarioEnEdicionId} → rol: ${rol}, plan: ${plan}`);
+            modal.classList.remove('abierto');
+            toast("Cambios aplicados en Firestore.");
+        } catch (err) {
+            toast("Error al guardar: " + err.message);
         } finally {
-            btn.innerHTML = '<i class="fa-solid fa-floppy-disk"></i> Aplicar Cambios en Servidor';
             btn.disabled = false;
+            btn.innerHTML = '<i class="fa-solid fa-floppy-disk"></i> Guardar Cambios';
         }
     });
 
-    // ==========================================
-    // FILTRO AUDITORÍA Y EXPORTAR PDF
-    // ==========================================
-    window.filtrarAuditoria = function() {
-        const texto = document.getElementById('filtro-texto').value.toLowerCase();
-        const rol = document.getElementById('filtro-rol').value.toLowerCase();
-        document.querySelectorAll('.log-row').forEach(fila => {
-            const admin = fila.querySelector('.log-admin').innerText.toLowerCase();
-            const accion = fila.querySelector('.log-accion').innerText.toLowerCase();
-            const coincideTexto = admin.includes(texto) || accion.includes(texto);
-            const coincideRol = (rol === 'todos') || admin.includes(rol);
-            fila.style.display = (coincideTexto && coincideRol) ? '' : 'none';
-        });
+    window.descargarRespaldoJSON = async function() {
+        if (!esCEO) return;
+        const respaldo = {
+            fecha: new Date().toISOString(),
+            usuarios: listaUsuarios,
+            mascotas: listaMascotas,
+            adopciones: listaAdopciones,
+            novedades: listaNovedades,
+            consultas_web: listaConsultas
+        };
+        const blob = new Blob([JSON.stringify(respaldo, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `respaldo-bepy-${new Date().toISOString().slice(0, 10)}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+        await registrarLog('Descargó respaldo JSON', `${listaUsuarios.length} usuarios, ${listaMascotas.length} mascotas`);
+        toast("Respaldo descargado.");
     };
 
     window.exportarAPDF = function() {
-        const elemento = document.getElementById('reporte-ejecutivo');
-        const btn = document.querySelector('.btn-exportar');
-        btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Generando PDF...';
-        btn.disabled = true;
-
-        const opt = {
+        const el = document.getElementById('reporte-ejecutivo');
+        if (!el) return;
+        html2pdf().set({
             margin: 10,
             filename: 'Reporte_CEO_Bepy.pdf',
             image: { type: 'jpeg', quality: 0.98 },
             html2canvas: { scale: 2, backgroundColor: '#020617' },
             jsPDF: { unit: 'mm', format: 'a4', orientation: 'landscape' }
-        };
-
-        html2pdf().set(opt).from(elemento).save().then(() => {
-            btn.innerHTML = '<i class="fa-solid fa-file-pdf"></i> Exportar a PDF';
-            btn.disabled = false;
-        });
+        }).from(el).save();
     };
 </script>
 </body>
