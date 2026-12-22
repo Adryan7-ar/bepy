@@ -42,6 +42,7 @@
             --danger: #ef4444;
             --danger-dark: #b91c1c;
             --success: #10b981;
+            --purple: #8b5cf6;
             --border: #e2e8f0;
         }
 
@@ -56,11 +57,22 @@
             overflow-x: hidden;
         }
 
+        /* ANIMACIONES AL HACER SCROLL */
+        .reveal {
+            opacity: 0;
+            transform: translateY(22px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
         /* ================= NAVEGACIÓN ================= */
         nav {
             background: rgba(255, 255, 255, 0.94);
             backdrop-filter: blur(12px);
-            padding: 14px 5%;
+            padding: 13px 5%;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -73,19 +85,19 @@
         }
 
         .logo {
-            font-size: 1.7rem;
+            font-size: 1.65rem;
             font-weight: 900;
             color: var(--primary);
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 9px;
             text-decoration: none;
             letter-spacing: -0.5px;
         }
 
         .nav-links {
             display: flex;
-            gap: 20px;
+            gap: 16px;
             align-items: center;
         }
 
@@ -93,27 +105,41 @@
             text-decoration: none;
             color: var(--slate);
             font-weight: 600;
-            font-size: 0.95rem;
+            font-size: 0.92rem;
             transition: 0.2s;
         }
-
         .nav-links a.nav-item:hover { color: var(--primary); }
+
+        .btn-red-nav {
+            text-decoration: none;
+            background: #f0f9ff;
+            color: var(--primary-dark) !important;
+            border: 1.5px solid #bae6fd;
+            padding: 8px 13px;
+            border-radius: 10px;
+            font-weight: 800;
+            font-size: 0.86rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            transition: 0.2s;
+        }
+        .btn-red-nav:hover { background: var(--primary); color: white !important; border-color: var(--primary); }
 
         .btn-radar-nav {
             text-decoration: none;
             background: #fef2f2;
             color: var(--danger-dark) !important;
             border: 1.5px solid #fecaca;
-            padding: 8px 14px;
+            padding: 8px 13px;
             border-radius: 10px;
             font-weight: 800;
-            font-size: 0.88rem;
+            font-size: 0.86rem;
             display: inline-flex;
             align-items: center;
             gap: 8px;
             transition: 0.25s;
         }
-
         .btn-radar-nav:hover {
             background: var(--danger);
             color: white !important;
@@ -129,7 +155,6 @@
             display: inline-block;
             animation: latidoSos 1.4s infinite;
         }
-
         .btn-radar-nav:hover .dot-live-sos { background: white; }
 
         .badge-sos-count {
@@ -145,11 +170,7 @@
             align-items: center;
             justify-content: center;
         }
-
-        .btn-radar-nav:hover .badge-sos-count {
-            background: white;
-            color: var(--danger-dark);
-        }
+        .btn-radar-nav:hover .badge-sos-count { background: white; color: var(--danger-dark); }
 
         @keyframes latidoSos {
             0%, 100% { transform: scale(1); opacity: 1; }
@@ -159,11 +180,11 @@
         .btn-ingresar {
             background: var(--dark);
             color: white !important;
-            padding: 10px 20px;
+            padding: 10px 18px;
             border-radius: 10px;
             border: none;
             font-weight: 700;
-            font-size: 0.95rem;
+            font-size: 0.92rem;
             cursor: pointer;
             display: inline-flex;
             align-items: center;
@@ -171,15 +192,11 @@
             transition: 0.25s;
             box-shadow: 0 4px 12px rgba(15, 23, 42, 0.15);
         }
-
-        .btn-ingresar:hover {
-            background: var(--primary);
-            transform: translateY(-2px);
-        }
+        .btn-ingresar:hover { background: var(--primary); transform: translateY(-2px); }
 
         /* ================= HERO ================= */
         .hero {
-            padding: 125px 5% 80px 5%;
+            padding: 122px 5% 70px 5%;
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -201,44 +218,40 @@
             border-radius: 999px;
             font-weight: 700;
             font-size: 0.88rem;
-            margin-bottom: 20px;
+            margin-bottom: 18px;
         }
 
         .hero-text h1 {
-            font-size: 3.4rem;
+            font-size: 3.35rem;
             line-height: 1.08;
-            margin: 0 0 20px 0;
+            margin: 0 0 18px 0;
             letter-spacing: -1.5px;
         }
-
         .hero-text h1 span { color: var(--primary); }
 
         .hero-text p {
-            font-size: 1.15rem;
+            font-size: 1.12rem;
             color: var(--muted);
-            margin: 0 0 32px 0;
+            margin: 0 0 28px 0;
             line-height: 1.65;
             max-width: 560px;
         }
 
-        .botones-hero {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 14px;
-        }
+        .botones-hero { display: flex; flex-wrap: wrap; gap: 12px; }
 
         .btn-main {
-            padding: 15px 26px;
+            padding: 14px 24px;
             border-radius: 14px;
-            font-size: 1.02rem;
+            font-size: 1rem;
             font-weight: 700;
             cursor: pointer;
             text-decoration: none;
             transition: 0.25s;
             display: inline-flex;
             align-items: center;
-            gap: 10px;
+            gap: 9px;
             border: 2px solid transparent;
+            font-family: inherit;
         }
 
         .btn-primario {
@@ -246,50 +259,63 @@
             color: white;
             box-shadow: 0 10px 25px rgba(14, 165, 233, 0.3);
         }
+        .btn-primario:hover { background: var(--primary-dark); transform: translateY(-2px); }
 
-        .btn-primario:hover {
-            background: var(--primary-dark);
-            transform: translateY(-2px);
+        .btn-secundario-hero {
+            background: white;
+            color: var(--dark);
+            border-color: var(--border);
         }
+        .btn-secundario-hero:hover { border-color: var(--primary); color: var(--primary-dark); transform: translateY(-2px); }
 
         .btn-sos-hero {
             background: #fef2f2;
             color: var(--danger-dark);
             border-color: #fecaca;
         }
-
-        .btn-sos-hero:hover {
-            background: var(--danger);
-            color: white;
-            border-color: var(--danger);
-            transform: translateY(-2px);
-        }
-
-        .btn-sos-hero:hover .badge-sos-count {
-            background: white;
-            color: var(--danger-dark);
-        }
+        .btn-sos-hero:hover { background: var(--danger); color: white; border-color: var(--danger); transform: translateY(-2px); }
+        .btn-sos-hero:hover .badge-sos-count { background: white; color: var(--danger-dark); }
 
         .hero-checks {
             display: flex;
             flex-wrap: wrap;
             gap: 18px;
-            margin-top: 24px;
-            font-size: 0.9rem;
+            margin-top: 22px;
+            font-size: 0.88rem;
             color: var(--muted);
             font-weight: 600;
         }
-
         .hero-checks span i { color: var(--success); margin-right: 6px; }
 
-        /* ================= CELULAR DEMO INTERACTIVA ================= */
-        .hero-visual {
-            flex: 0.9;
-            display: flex;
-            flex-direction: column;
+        /* BANNER INSTALAR APP (PWA) */
+        .pwa-bar {
+            margin-top: 20px;
+            background: white;
+            border: 1px solid #bae6fd;
+            border-radius: 14px;
+            padding: 11px 15px;
+            display: inline-flex;
             align-items: center;
-            position: relative;
+            gap: 12px;
+            font-size: 0.85rem;
+            color: var(--slate);
+            box-shadow: 0 6px 18px rgba(14, 165, 233, 0.08);
         }
+        .btn-pwa {
+            background: var(--dark);
+            color: white;
+            border: none;
+            padding: 7px 13px;
+            border-radius: 9px;
+            font-weight: 700;
+            font-size: 0.8rem;
+            cursor: pointer;
+            font-family: inherit;
+        }
+        .btn-pwa:hover { background: var(--primary); }
+
+        /* ================= CELULAR DEMO INTERACTIVA ================= */
+        .hero-visual { flex: 0.9; display: flex; flex-direction: column; align-items: center; position: relative; }
 
         .phone-mockup {
             width: 310px;
@@ -335,28 +361,12 @@
             overflow: hidden;
             cursor: pointer;
         }
-
-        .progress-fill {
-            height: 100%;
-            width: 0%;
-            background: var(--primary);
-            border-radius: 99px;
-        }
-
+        .progress-fill { height: 100%; width: 0%; background: var(--primary); border-radius: 99px; }
         .progress-bar.done .progress-fill { width: 100%; }
         .progress-bar.active .progress-fill { animation: llenarBarra 5s linear forwards; }
+        @keyframes llenarBarra { from { width: 0%; } to { width: 100%; } }
 
-        @keyframes llenarBarra {
-            from { width: 0%; }
-            to { width: 100%; }
-        }
-
-        .phone-stage {
-            flex: 1;
-            position: relative;
-            overflow: hidden;
-            background: #f8fafc;
-        }
+        .phone-stage { flex: 1; position: relative; overflow: hidden; background: #f8fafc; }
 
         .demo-slide {
             position: absolute;
@@ -369,12 +379,7 @@
             pointer-events: none;
             transition: opacity 0.45s ease, transform 0.45s ease;
         }
-
-        .demo-slide.active {
-            opacity: 1;
-            transform: translateX(0);
-            pointer-events: auto;
-        }
+        .demo-slide.active { opacity: 1; transform: translateX(0); pointer-events: auto; }
 
         .slide-tag {
             font-size: 0.72rem;
@@ -389,609 +394,222 @@
             margin-bottom: 14px;
         }
 
-        /* PANTALLA 1: PASAPORTE Y QR */
-        .card-pet {
-            background: white;
-            border-radius: 20px;
-            padding: 18px;
-            text-align: center;
-            box-shadow: 0 10px 25px rgba(15, 23, 42, 0.06);
-            border: 1px solid var(--border);
-        }
-
-        .pet-avatar {
-            width: 68px;
-            height: 68px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, #bae6fd, #e0f2fe);
-            color: var(--primary-dark);
-            margin: 0 auto 10px auto;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 2rem;
-            border: 3px solid white;
-            box-shadow: 0 6px 15px rgba(14, 165, 233, 0.2);
-        }
-
-        .qr-pill {
-            margin-top: 12px;
-            background: #f1f5f9;
-            border-radius: 12px;
-            padding: 10px 14px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            font-size: 0.82rem;
-            font-weight: 800;
-            color: var(--dark);
-        }
-
+        .card-pet { background: white; border-radius: 20px; padding: 18px; text-align: center; box-shadow: 0 10px 25px rgba(15, 23, 42, 0.06); border: 1px solid var(--border); }
+        .pet-avatar { width: 68px; height: 68px; border-radius: 50%; background: linear-gradient(135deg, #bae6fd, #e0f2fe); color: var(--primary-dark); margin: 0 auto 10px auto; display: flex; align-items: center; justify-content: center; font-size: 2rem; border: 3px solid white; box-shadow: 0 6px 15px rgba(14, 165, 233, 0.2); }
+        .qr-pill { margin-top: 12px; background: #f1f5f9; border-radius: 12px; padding: 10px 14px; display: flex; align-items: center; justify-content: space-between; font-size: 0.82rem; font-weight: 800; color: var(--dark); }
         .qr-pill i { font-size: 1.5rem; color: var(--dark); }
+        .mini-vacunas { margin-top: 14px; background: white; border-radius: 16px; padding: 12px 14px; border: 1px solid var(--border); display: flex; flex-direction: column; gap: 8px; }
+        .vacuna-row { display: flex; justify-content: space-between; align-items: center; font-size: 0.82rem; font-weight: 600; }
+        .pill-ok { background: #dcfce7; color: #15803d; padding: 3px 9px; border-radius: 99px; font-size: 0.72rem; font-weight: 800; }
 
-        .mini-vacunas {
-            margin-top: 14px;
-            background: white;
-            border-radius: 16px;
-            padding: 12px 14px;
-            border: 1px solid var(--border);
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-        }
-
-        .vacuna-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-size: 0.82rem;
-            font-weight: 600;
-        }
-
-        .pill-ok {
-            background: #dcfce7;
-            color: #15803d;
-            padding: 3px 9px;
-            border-radius: 99px;
-            font-size: 0.72rem;
-            font-weight: 800;
-        }
-
-        /* PANTALLA 2: RADAR SOS */
-        .slide-sos {
-            background: #0f172a;
-            color: white;
-        }
-
-        .slide-sos .slide-tag {
-            background: rgba(239, 68, 68, 0.2);
-            color: #fca5a5;
-        }
-
-        .radar-grid {
-            flex: 1;
-            border-radius: 20px;
-            position: relative;
-            overflow: hidden;
-            border: 1px solid rgba(239, 68, 68, 0.45);
-            background-color: #131f38;
-            background-image:
-                linear-gradient(rgba(56, 189, 248, 0.1) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(56, 189, 248, 0.1) 1px, transparent 1px);
-            background-size: 26px 26px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            margin-bottom: 12px;
-        }
-
-        .radar-ring {
-            position: absolute;
-            width: 44px;
-            height: 44px;
-            border-radius: 50%;
-            border: 2px solid rgba(239, 68, 68, 0.75);
-            background: rgba(239, 68, 68, 0.2);
-            animation: pulsoRadar 2.4s infinite ease-out;
-        }
-
+        .slide-sos { background: #0f172a; color: white; }
+        .slide-sos .slide-tag { background: rgba(239, 68, 68, 0.2); color: #fca5a5; }
+        .radar-grid { flex: 1; border-radius: 20px; position: relative; overflow: hidden; border: 1px solid rgba(239, 68, 68, 0.45); background-color: #131f38; background-image: linear-gradient(rgba(56, 189, 248, 0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(56, 189, 248, 0.1) 1px, transparent 1px); background-size: 26px 26px; display: flex; justify-content: center; align-items: center; margin-bottom: 12px; }
+        .radar-ring { position: absolute; width: 44px; height: 44px; border-radius: 50%; border: 2px solid rgba(239, 68, 68, 0.75); background: rgba(239, 68, 68, 0.2); animation: pulsoRadar 2.4s infinite ease-out; }
         .radar-ring:nth-child(2) { animation-delay: 1.2s; }
-
-        @keyframes pulsoRadar {
-            0% { transform: scale(1); opacity: 0.9; }
-            100% { transform: scale(5.2); opacity: 0; }
-        }
-
-        .radar-center {
-            width: 42px;
-            height: 42px;
-            border-radius: 50%;
-            background: var(--danger);
-            color: white;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            z-index: 5;
-            border: 2px solid white;
-            box-shadow: 0 0 20px rgba(239, 68, 68, 0.9);
-        }
-
-        .pin-nodo {
-            position: absolute;
-            width: 28px;
-            height: 28px;
-            border-radius: 50%;
-            background: var(--primary);
-            color: white;
-            border: 2px solid white;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 0.72rem;
-            box-shadow: 0 0 12px rgba(14, 165, 233, 0.8);
-            animation: flotarPin 2.2s infinite ease-in-out;
-        }
-
+        @keyframes pulsoRadar { 0% { transform: scale(1); opacity: 0.9; } 100% { transform: scale(5.2); opacity: 0; } }
+        .radar-center { width: 42px; height: 42px; border-radius: 50%; background: var(--danger); color: white; display: flex; align-items: center; justify-content: center; z-index: 5; border: 2px solid white; box-shadow: 0 0 20px rgba(239, 68, 68, 0.9); }
+        .pin-nodo { position: absolute; width: 28px; height: 28px; border-radius: 50%; background: var(--primary); color: white; border: 2px solid white; display: flex; align-items: center; justify-content: center; font-size: 0.72rem; box-shadow: 0 0 12px rgba(14, 165, 233, 0.8); animation: flotarPin 2.2s infinite ease-in-out; }
         .pin-1 { top: 20%; left: 18%; animation-delay: 0.2s; }
         .pin-2 { top: 24%; right: 16%; animation-delay: 0.7s; }
         .pin-3 { bottom: 22%; left: 26%; animation-delay: 1.1s; }
-
-        @keyframes flotarPin {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-4px); }
-        }
-
-        .sos-noti {
-            background: rgba(255, 255, 255, 0.1);
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            border-radius: 14px;
-            padding: 12px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            font-size: 0.8rem;
-            line-height: 1.3;
-        }
-
+        @keyframes flotarPin { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+        .sos-noti { background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 14px; padding: 12px; display: flex; align-items: center; gap: 10px; font-size: 0.8rem; line-height: 1.3; }
         .sos-noti i { color: var(--success); font-size: 1.4rem; }
 
-        /* PANTALLA 3: SEMÁFORO DE PASEOS */
-        .clima-card {
-            background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
-            color: white;
-            border-radius: 20px;
-            padding: 18px;
-            text-align: center;
-            margin-bottom: 14px;
-        }
-
-        .semaforo-box {
-            background: #ecfdf5;
-            border: 2px solid var(--success);
-            border-radius: 16px;
-            padding: 14px;
-            text-align: center;
-        }
-
-        .semaforo-luces {
-            display: flex;
-            justify-content: center;
-            gap: 10px;
-            margin-bottom: 10px;
-        }
-
-        .luz {
-            width: 18px;
-            height: 18px;
-            border-radius: 50%;
-            opacity: 0.25;
-        }
-
+        .clima-card { background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%); color: white; border-radius: 20px; padding: 18px; text-align: center; margin-bottom: 14px; }
+        .semaforo-box { background: #ecfdf5; border: 2px solid var(--success); border-radius: 16px; padding: 14px; text-align: center; }
+        .semaforo-luces { display: flex; justify-content: center; gap: 10px; margin-bottom: 10px; }
+        .luz { width: 18px; height: 18px; border-radius: 50%; opacity: 0.25; }
         .luz.roja { background: var(--danger); }
         .luz.amarilla { background: var(--accent); }
         .luz.verde { background: var(--success); opacity: 1; box-shadow: 0 0 12px rgba(16, 185, 129, 0.8); }
 
-        /* PANTALLA 4: BEPY HUELLAS Y DESCUENTOS */
-        .huellas-wallet {
-            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-            color: white;
-            border-radius: 20px;
-            padding: 18px;
-            margin-bottom: 14px;
-        }
+        .huellas-wallet { background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); color: white; border-radius: 20px; padding: 18px; margin-bottom: 14px; }
+        .cupon-item { background: white; border: 1px dashed #cbd5e1; border-radius: 14px; padding: 12px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+        .cupon-badge { background: #fef3c7; color: #b45309; font-weight: 800; font-size: 0.8rem; padding: 5px 10px; border-radius: 8px; }
 
-        .cupon-item {
-            background: white;
-            border: 1px dashed #cbd5e1;
-            border-radius: 14px;
-            padding: 12px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 10px;
-        }
-
-        .cupon-badge {
-            background: #fef3c7;
-            color: #b45309;
-            font-weight: 800;
-            font-size: 0.8rem;
-            padding: 5px 10px;
-            border-radius: 8px;
-        }
-
-        /* BARRA INFERIOR INTERACTIVA DEL CELULAR */
-        .phone-tabs {
-            background: white;
-            border-top: 1px solid var(--border);
-            padding: 10px 8px 14px 8px;
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 4px;
-            z-index: 30;
-        }
-
-        .phone-tab {
-            border: none;
-            background: transparent;
-            color: #94a3b8;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 4px;
-            font-size: 0.68rem;
-            font-weight: 700;
-            cursor: pointer;
-            padding: 6px 2px;
-            border-radius: 10px;
-            transition: 0.2s;
-        }
-
+        .phone-tabs { background: white; border-top: 1px solid var(--border); padding: 10px 8px 14px 8px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; z-index: 30; }
+        .phone-tab { border: none; background: transparent; color: #94a3b8; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 0.68rem; font-weight: 700; cursor: pointer; padding: 6px 2px; border-radius: 10px; transition: 0.2s; }
         .phone-tab i { font-size: 1.05rem; }
+        .phone-tab.active { color: var(--primary); background: #f0f9ff; }
+        .phone-hint { margin-top: 14px; font-size: 0.82rem; color: var(--muted); font-weight: 600; }
 
-        .phone-tab.active {
-            color: var(--primary);
-            background: #f0f9ff;
-        }
+        /* ================= SECCIONES GENERALES ================= */
+        .container-max { max-width: 1140px; margin: 0 auto; }
+        .titulo-seccion { text-align: center; max-width: 700px; margin: 0 auto 46px auto; }
+        .titulo-seccion h2 { font-size: 2.25rem; margin: 0 0 12px 0; letter-spacing: -0.5px; }
+        .titulo-seccion p { color: var(--muted); font-size: 1.04rem; margin: 0; line-height: 1.6; }
 
-        .phone-hint {
-            margin-top: 14px;
-            font-size: 0.82rem;
-            color: var(--muted);
-            font-weight: 600;
-        }
-
-        /* ================= SECCIÓN SERVICIOS ================= */
-        .seccion-servicios {
-            padding: 80px 5%;
+        /* NOVEDADES Y CONSEJOS EN VIVO */
+        .seccion-novedades { padding: 72px 5%; background: var(--pastel-bg); }
+        .grid-novedades { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 20px; }
+        .novedad-card {
             background: white;
-        }
-
-        .container-max {
-            max-width: 1140px;
-            margin: 0 auto;
-        }
-
-        .titulo-seccion {
-            text-align: center;
-            max-width: 680px;
-            margin: 0 auto 50px auto;
-        }
-
-        .titulo-seccion h2 {
-            font-size: 2.3rem;
-            margin: 0 0 12px 0;
-            letter-spacing: -0.5px;
-        }
-
-        .titulo-seccion p {
-            color: var(--muted);
-            font-size: 1.05rem;
-            margin: 0;
-            line-height: 1.6;
-        }
-
-        .grid-servicios {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-            gap: 24px;
-        }
-
-        .servicio-card {
-            background: var(--bg);
+            border-radius: 20px;
+            padding: 22px;
             border: 1px solid var(--border);
-            border-radius: 22px;
-            padding: 28px 24px;
-            transition: 0.25s;
-        }
-
-        .servicio-card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 15px 30px rgba(15, 23, 42, 0.06);
-            border-color: #bae6fd;
-        }
-
-        .icono-box {
-            width: 52px;
-            height: 52px;
-            border-radius: 14px;
-            background: var(--pastel-bg);
-            color: var(--primary-dark);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.4rem;
-            margin-bottom: 18px;
-        }
-
-        .servicio-card h3 { margin: 0 0 10px 0; font-size: 1.18rem; }
-        .servicio-card p { margin: 0; color: var(--muted); font-size: 0.94rem; line-height: 1.55; }
-
-        /* ================= COSTA ATLÁNTICA ================= */
-        .seccion-vacaciones {
-            background: var(--dark);
-            color: white;
-            padding: 80px 5%;
-        }
-
-        .vacaciones-container {
-            max-width: 1100px;
-            margin: 0 auto;
-            display: flex;
-            align-items: center;
-            gap: 50px;
-        }
-
-        .vacaciones-text { flex: 1.2; }
-        .vacaciones-text h2 { font-size: 2.3rem; margin: 0 0 18px 0; color: #38bdf8; }
-        .vacaciones-text p { font-size: 1.05rem; color: #cbd5e1; line-height: 1.65; margin: 0 0 18px 0; }
-
-        .stats-row {
-            display: flex;
-            gap: 32px;
-            margin-top: 28px;
-            flex-wrap: wrap;
-        }
-
-        .stat-item strong { display: block; font-size: 1.6rem; color: white; }
-        .stat-item span { font-size: 0.85rem; color: #94a3b8; }
-
-        .vacaciones-visual {
-            flex: 0.8;
-            background: rgba(255, 255, 255, 0.04);
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            border-radius: 24px;
-            padding: 32px;
-            text-align: center;
-        }
-
-        .ciudades-chips {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 10px;
-            margin-top: 20px;
-        }
-
-        .ciudades-chips span {
-            background: rgba(56, 189, 248, 0.14);
-            color: #bae6fd;
-            padding: 7px 14px;
-            border-radius: 99px;
-            font-size: 0.84rem;
-            font-weight: 600;
-        }
-
-        /* ================= PREGUNTAS FRECUENTES ================= */
-        .seccion-faq {
-            padding: 80px 5%;
-            background: var(--bg);
-        }
-
-        .faq-list {
-            max-width: 780px;
-            margin: 0 auto;
+            box-shadow: 0 8px 22px rgba(15, 23, 42, 0.05);
             display: flex;
             flex-direction: column;
-            gap: 14px;
+            gap: 10px;
+            transition: transform 0.25s ease;
         }
-
-        details.faq-item {
-            background: white;
-            border: 1px solid var(--border);
-            border-radius: 16px;
-            padding: 18px 22px;
+        .novedad-card:hover { transform: translateY(-4px); }
+        .nov-badge {
+            align-self: flex-start;
+            padding: 4px 11px;
+            border-radius: 99px;
+            font-size: 0.72rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
         }
+        .nov-urgencia { background: #fee2e2; color: #b91c1c; }
+        .nov-temporada { background: #fef3c7; color: #b45309; }
+        .nov-salud { background: #dcfce7; color: #15803d; }
+        .nov-servicios { background: #e0f2fe; color: #0369a1; }
+        .novedad-card h3 { margin: 0; font-size: 1.12rem; }
+        .novedad-card p { margin: 0; color: var(--slate); font-size: 0.92rem; line-height: 1.55; flex: 1; }
+        .nov-link { color: var(--primary-dark); font-weight: 800; font-size: 0.86rem; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
 
-        details.faq-item summary {
-            font-weight: 700;
-            font-size: 1.02rem;
-            cursor: pointer;
-            list-style: none;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        details.faq-item summary::after {
-            content: '+';
-            font-size: 1.3rem;
-            color: var(--primary);
-        }
-
-        details.faq-item[open] summary::after { content: '−'; }
-
-        details.faq-item p {
-            margin: 12px 0 0 0;
-            color: var(--muted);
-            line-height: 1.6;
-            font-size: 0.95rem;
-        }
-
-        /* ================= CONTACTO ================= */
-        .seccion-contacto {
-            padding: 80px 5%;
-            background: white;
-            text-align: center;
-        }
-
-        .contacto-box {
-            max-width: 580px;
-            margin: 0 auto;
+        /* CÓMO FUNCIONA EN 3 PASOS */
+        .seccion-pasos { padding: 75px 5%; background: white; }
+        .grid-pasos { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 24px; }
+        .paso-card {
             background: var(--bg);
-            padding: 36px;
-            border-radius: 24px;
             border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 26px;
+            position: relative;
         }
-
-        .contacto-box h2 { margin: 0 0 10px 0; font-size: 2rem; }
-        .contacto-box p { color: var(--muted); margin: 0 0 24px 0; }
-
-        .input-form {
-            width: 100%;
-            padding: 14px 16px;
-            margin-bottom: 14px;
-            border: 1.5px solid #cbd5e1;
+        .paso-num {
+            width: 38px;
+            height: 38px;
             border-radius: 12px;
-            font-size: 0.98rem;
-            outline: none;
-            font-family: inherit;
-            background: white;
-            transition: 0.2s;
-        }
-
-        .input-form:focus { border-color: var(--primary); }
-
-        .btn-submit {
-            width: 100%;
             background: var(--primary);
             color: white;
-            border: none;
-            padding: 15px;
-            border-radius: 12px;
-            font-size: 1.05rem;
-            font-weight: 700;
-            cursor: pointer;
-            transition: 0.25s;
+            font-weight: 900;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 14px;
+            font-size: 1.1rem;
         }
+        .paso-card h3 { margin: 0 0 8px 0; font-size: 1.15rem; }
+        .paso-card p { margin: 0; color: var(--muted); font-size: 0.92rem; line-height: 1.55; }
 
+        /* SERVICIOS */
+        .seccion-servicios { padding: 75px 5%; background: var(--bg); }
+        .grid-servicios { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 22px; }
+        .servicio-card { background: white; border: 1px solid var(--border); border-radius: 22px; padding: 26px 22px; transition: 0.25s; }
+        .servicio-card:hover { transform: translateY(-4px); box-shadow: 0 15px 30px rgba(15, 23, 42, 0.06); border-color: #bae6fd; }
+        .icono-box { width: 52px; height: 52px; border-radius: 14px; background: var(--pastel-bg); color: var(--primary-dark); display: flex; align-items: center; justify-content: center; font-size: 1.4rem; margin-bottom: 16px; }
+        .servicio-card h3 { margin: 0 0 8px 0; font-size: 1.15rem; }
+        .servicio-card p { margin: 0; color: var(--muted); font-size: 0.93rem; line-height: 1.55; }
+
+        /* SECCIÓN B2B PROVEEDORES Y SPONSORS */
+        .seccion-b2b {
+            padding: 78px 5%;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: white;
+        }
+        .b2b-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+        .b2b-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(251, 191, 36, 0.16);
+            color: #fbbf24;
+            border: 1px solid rgba(251, 191, 36, 0.35);
+            padding: 6px 14px;
+            border-radius: 99px;
+            font-size: 0.8rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+        }
+        .b2b-text h2 { font-size: 2.2rem; margin: 0 0 14px 0; line-height: 1.15; }
+        .b2b-text p { color: #cbd5e1; font-size: 1rem; line-height: 1.65; margin: 0 0 22px 0; }
+        .b2b-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+        .b2b-mini {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 18px;
+        }
+        .b2b-mini i { font-size: 1.5rem; color: #38bdf8; margin-bottom: 10px; display: block; }
+        .b2b-mini h4 { margin: 0 0 5px 0; font-size: 0.98rem; }
+        .b2b-mini p { margin: 0; font-size: 0.82rem; color: #94a3b8; line-height: 1.45; }
+
+        /* COSTA ATLÁNTICA */
+        .seccion-vacaciones { background: white; padding: 75px 5%; }
+        .vacaciones-container { max-width: 1100px; margin: 0 auto; display: flex; align-items: center; gap: 45px; }
+        .vacaciones-text { flex: 1.2; }
+        .vacaciones-text h2 { font-size: 2.2rem; margin: 0 0 16px 0; color: var(--dark); }
+        .vacaciones-text p { font-size: 1.02rem; color: var(--slate); line-height: 1.65; margin: 0 0 16px 0; }
+        .stats-row { display: flex; gap: 30px; margin-top: 24px; flex-wrap: wrap; }
+        .stat-item strong { display: block; font-size: 1.55rem; color: var(--primary-dark); }
+        .stat-item span { font-size: 0.84rem; color: var(--muted); }
+        .vacaciones-visual { flex: 0.85; background: var(--bg); border: 1px solid var(--border); border-radius: 24px; padding: 30px; text-align: center; }
+        .ciudades-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 9px; margin-top: 18px; }
+        .ciudades-chips span { background: #e0f2fe; color: var(--primary-dark); padding: 7px 14px; border-radius: 99px; font-size: 0.84rem; font-weight: 700; }
+
+        /* FAQ */
+        .seccion-faq { padding: 75px 5%; background: var(--bg); }
+        .faq-list { max-width: 780px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+        details.faq-item { background: white; border: 1px solid var(--border); border-radius: 16px; padding: 18px 22px; }
+        details.faq-item summary { font-weight: 700; font-size: 1rem; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+        details.faq-item summary::after { content: '+'; font-size: 1.3rem; color: var(--primary); }
+        details.faq-item[open] summary::after { content: '−'; }
+        details.faq-item p { margin: 12px 0 0 0; color: var(--muted); line-height: 1.6; font-size: 0.94rem; }
+
+        /* CONTACTO */
+        .seccion-contacto { padding: 75px 5%; background: white; text-align: center; }
+        .contacto-box { max-width: 580px; margin: 0 auto; background: var(--bg); padding: 34px; border-radius: 24px; border: 1px solid var(--border); }
+        .contacto-box h2 { margin: 0 0 10px 0; font-size: 1.95rem; }
+        .contacto-box p { color: var(--muted); margin: 0 0 22px 0; }
+        .input-form { width: 100%; padding: 13px 15px; margin-bottom: 13px; border: 1.5px solid #cbd5e1; border-radius: 12px; font-size: 0.96rem; outline: none; font-family: inherit; background: white; transition: 0.2s; }
+        .input-form:focus { border-color: var(--primary); }
+        .btn-submit { width: 100%; background: var(--primary); color: white; border: none; padding: 14px; border-radius: 12px; font-size: 1.02rem; font-weight: 700; cursor: pointer; transition: 0.25s; font-family: inherit; }
         .btn-submit:hover { background: var(--primary-dark); }
 
-        footer {
-            background: var(--bg);
-            padding: 30px 5%;
-            text-align: center;
-            color: #94a3b8;
-            border-top: 1px solid var(--border);
-            font-size: 0.9rem;
-        }
+        footer { background: var(--bg); padding: 28px 5%; text-align: center; color: #94a3b8; border-top: 1px solid var(--border); font-size: 0.88rem; }
 
-        /* ================= MODAL LOGIN / REGISTRO ================= */
-        .modal-overlay {
-            position: fixed;
-            inset: 0;
-            background: rgba(15, 23, 42, 0.65);
-            backdrop-filter: blur(6px);
-            display: none;
-            justify-content: center;
-            align-items: center;
-            z-index: 2000;
-            padding: 20px;
-        }
-
+        /* MODAL LOGIN / REGISTRO */
+        .modal-overlay { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.65); backdrop-filter: blur(6px); display: none; justify-content: center; align-items: center; z-index: 2000; padding: 20px; }
         .modal-overlay.abierto { display: flex; }
-
-        .modal-box {
-            background: white;
-            width: 100%;
-            max-width: 430px;
-            border-radius: 24px;
-            padding: 30px;
-            position: relative;
-            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
-            max-height: 92vh;
-            overflow-y: auto;
-        }
-
-        .modal-close {
-            position: absolute;
-            top: 18px;
-            right: 18px;
-            background: #f1f5f9;
-            border: none;
-            width: 34px;
-            height: 34px;
-            border-radius: 50%;
-            cursor: pointer;
-            color: var(--slate);
-            font-size: 1rem;
-        }
-
-        .modal-tabs {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            background: #f1f5f9;
-            padding: 5px;
-            border-radius: 12px;
-            margin: 16px 0 22px 0;
-        }
-
-        .modal-tab {
-            border: none;
-            background: transparent;
-            padding: 10px;
-            border-radius: 9px;
-            font-weight: 700;
-            color: var(--muted);
-            cursor: pointer;
-            transition: 0.2s;
-        }
-
-        .modal-tab.active {
-            background: white;
-            color: var(--dark);
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-        }
-
-        .auth-msg {
-            display: none;
-            padding: 12px 14px;
-            border-radius: 10px;
-            font-size: 0.88rem;
-            font-weight: 600;
-            margin-bottom: 14px;
-        }
-
+        .modal-box { background: white; width: 100%; max-width: 430px; border-radius: 24px; padding: 30px; position: relative; box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25); max-height: 92vh; overflow-y: auto; }
+        .modal-close { position: absolute; top: 18px; right: 18px; background: #f1f5f9; border: none; width: 34px; height: 34px; border-radius: 50%; cursor: pointer; color: var(--slate); font-size: 1rem; }
+        .modal-tabs { display: grid; grid-template-columns: 1fr 1fr; background: #f1f5f9; padding: 5px; border-radius: 12px; margin: 16px 0 22px 0; }
+        .modal-tab { border: none; background: transparent; padding: 10px; border-radius: 9px; font-weight: 700; color: var(--muted); cursor: pointer; transition: 0.2s; }
+        .modal-tab.active { background: white; color: var(--dark); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08); }
+        .auth-msg { display: none; padding: 12px 14px; border-radius: 10px; font-size: 0.88rem; font-weight: 600; margin-bottom: 14px; }
         .auth-msg.error { display: block; background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; }
         .auth-msg.ok { display: block; background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; }
+        .link-reset { display: block; text-align: right; font-size: 0.85rem; color: var(--primary-dark); text-decoration: none; font-weight: 600; margin: -6px 0 16px 0; cursor: pointer; }
 
-        .link-reset {
-            display: block;
-            text-align: right;
-            font-size: 0.85rem;
-            color: var(--primary-dark);
-            text-decoration: none;
-            font-weight: 600;
-            margin: -6px 0 16px 0;
-            cursor: pointer;
-        }
-
-        /* ================= RESPONSIVE ================= */
-        @media (max-width: 900px) {
+        @media (max-width: 960px) {
             .nav-links a.nav-item { display: none; }
-            .nav-links { gap: 10px; }
-            .btn-radar-nav { padding: 8px 11px; font-size: 0.82rem; }
-            .btn-ingresar { padding: 9px 14px; font-size: 0.85rem; }
-            .hero {
-                flex-direction: column;
-                text-align: center;
-                padding-top: 105px;
-            }
-            .hero-text h1 { font-size: 2.4rem; }
+            .nav-links { gap: 8px; }
+            .btn-red-nav span { display: none; }
+            .btn-radar-nav { padding: 8px 10px; font-size: 0.8rem; }
+            .btn-ingresar { padding: 9px 13px; font-size: 0.84rem; }
+            .hero { flex-direction: column; text-align: center; padding-top: 102px; }
+            .hero-text h1 { font-size: 2.35rem; }
             .hero-text p { margin-left: auto; margin-right: auto; }
             .botones-hero, .hero-checks { justify-content: center; }
+            .b2b-grid { grid-template-columns: 1fr; text-align: center; }
             .vacaciones-container { flex-direction: column; text-align: center; }
             .stats-row { justify-content: center; }
+        }
+        @media (max-width: 560px) {
+            .b2b-cards { grid-template-columns: 1fr; }
         }
     </style>
 </head>
@@ -1001,10 +619,12 @@
     <nav>
         <a href="#" class="logo"><i class="fa-solid fa-paw"></i> Bepy</a>
         <div class="nav-links">
+            <a href="#novedades" class="nav-item">Novedades</a>
             <a href="#servicios" class="nav-item">Servicios</a>
-            <a href="#red" class="nav-item">Costa Atlántica</a>
-            <a href="#faq" class="nav-item">Preguntas</a>
-            <a href="#contacto" class="nav-item">Contacto</a>
+            <a href="#proveedores" class="nav-item">Proveedores</a>
+            <a href="red.html" class="btn-red-nav" title="Red Veterinaria, Comercios y Adopciones">
+                <i class="fa-solid fa-store"></i> <span>Red y Adopciones</span>
+            </a>
             <a href="perdidos.html" class="btn-radar-nav">
                 <span class="dot-live-sos"></span>
                 <span>Radar S.O.S.</span>
@@ -1023,28 +643,37 @@
                 <i class="fa-solid fa-location-dot"></i> Ya disponible en la Costa Atlántica
             </div>
             <h1>El cuidado de tu mascota, <span>conectado.</span></h1>
-            <p>Bepy une a dueños, veterinarios, petshops y refugios en un solo lugar. Libreta sanitaria digital, chapita QR con radar S.O.S., semáforo de paseos y beneficios reales en tu zona.</p>
+            <p>Bepy une a dueños, veterinarias de guardia, petshops, refugios y traslados BepyRide en un solo lugar. Libreta sanitaria digital, chapita QR con radar S.O.S. y beneficios reales en tu zona.</p>
             <div class="botones-hero">
                 <button class="btn-main btn-primario" onclick="abrirModalAuth('registro')">
                     Unite a Bepy Gratis <i class="fa-solid fa-arrow-right"></i>
                 </button>
+                <a href="red.html" class="btn-main btn-secundario-hero">
+                    <i class="fa-solid fa-heart"></i> Red y Adopciones
+                </a>
                 <a href="perdidos.html" class="btn-main btn-sos-hero">
-                    <i class="fa-solid fa-satellite-dish"></i> Mascotas Perdidas
+                    <i class="fa-solid fa-satellite-dish"></i> Perdidos
                     <span class="badge-sos-count" id="badge-sos-hero">0</span>
                 </a>
             </div>
             <div class="hero-checks">
                 <span><i class="fa-solid fa-circle-check"></i> Gratis para dueños</span>
-                <span><i class="fa-solid fa-circle-check"></i> Sin descargar apps pesadas</span>
-                <span><i class="fa-solid fa-circle-check"></i> Perfil S.O.S. con QR</span>
+                <span><i class="fa-solid fa-circle-check"></i> Mapa de guardias y S.O.S.</span>
+                <span><i class="fa-solid fa-circle-check"></i> Perfil público con QR</span>
+            </div>
+
+            <!-- GUÍA INSTALAR APP (PWA) -->
+            <div class="pwa-bar" id="pwa-bar">
+                <i class="fa-solid fa-mobile-screen-button" style="color:var(--primary); font-size:1.2rem;"></i>
+                <span id="pwa-texto">Llevá <strong>Bepy</strong> en tu pantalla de inicio sin ocupar memoria.</span>
+                <button type="button" class="btn-pwa" id="btn-instalar-pwa" onclick="instalarAppPWA()">Instalar App</button>
             </div>
         </div>
 
-        <!-- CELULAR CON ANIMACIÓN INTERACTIVA DE SERVICIOS -->
+        <!-- CELULAR DEMO INTERACTIVA -->
         <div class="hero-visual">
             <div class="phone-mockup">
                 <div class="phone-notch"></div>
-
                 <div class="phone-progress" id="phone-progress">
                     <div class="progress-bar active" onclick="cambiarSlide(0)"><div class="progress-fill"></div></div>
                     <div class="progress-bar" onclick="cambiarSlide(1)"><div class="progress-fill"></div></div>
@@ -1053,36 +682,21 @@
                 </div>
 
                 <div class="phone-stage">
-
-                    <!-- PANTALLA 1: PASAPORTE Y QR -->
                     <div class="demo-slide active" data-slide="0">
                         <span class="slide-tag"><i class="fa-solid fa-id-card"></i> Pasaporte Digital</span>
                         <div class="card-pet">
                             <div class="pet-avatar"><i class="fa-solid fa-dog"></i></div>
                             <h3 style="margin: 0; font-size: 1.35rem;">Simón</h3>
                             <p style="margin: 4px 0 0 0; font-size: 0.85rem; color: var(--muted);">Mestizo • 3 años • 14 kg</p>
-                            <div class="qr-pill">
-                                <span>ID: BEPY-A4X1</span>
-                                <i class="fa-solid fa-qrcode"></i>
-                            </div>
+                            <div class="qr-pill"><span>ID: BEPY-A4X1</span><i class="fa-solid fa-qrcode"></i></div>
                         </div>
                         <div class="mini-vacunas">
-                            <div class="vacuna-row">
-                                <span><i class="fa-solid fa-syringe" style="color: var(--primary); margin-right: 6px;"></i> Antirrábica</span>
-                                <span class="pill-ok">Al día</span>
-                            </div>
-                            <div class="vacuna-row">
-                                <span><i class="fa-solid fa-shield-virus" style="color: var(--primary); margin-right: 6px;"></i> Séxtuple</span>
-                                <span class="pill-ok">Al día</span>
-                            </div>
-                            <div class="vacuna-row">
-                                <span><i class="fa-solid fa-bug-slash" style="color: var(--primary); margin-right: 6px;"></i> Antiparasitario</span>
-                                <span class="pill-ok">Vigente</span>
-                            </div>
+                            <div class="vacuna-row"><span><i class="fa-solid fa-syringe" style="color: var(--primary); margin-right: 6px;"></i> Antirrábica</span><span class="pill-ok">Al día</span></div>
+                            <div class="vacuna-row"><span><i class="fa-solid fa-shield-virus" style="color: var(--primary); margin-right: 6px;"></i> Séxtuple</span><span class="pill-ok">Al día</span></div>
+                            <div class="vacuna-row"><span><i class="fa-solid fa-bug-slash" style="color: var(--primary); margin-right: 6px;"></i> Antiparasitario</span><span class="pill-ok">Vigente</span></div>
                         </div>
                     </div>
 
-                    <!-- PANTALLA 2: RADAR S.O.S. -->
                     <div class="demo-slide slide-sos" data-slide="1">
                         <span class="slide-tag"><i class="fa-solid fa-tower-broadcast"></i> Radar S.O.S. Activo</span>
                         <div class="radar-grid">
@@ -1095,14 +709,10 @@
                         </div>
                         <div class="sos-noti">
                             <i class="fa-solid fa-circle-check"></i>
-                            <div>
-                                <strong>¡Código QR escaneado!</strong><br>
-                                <span style="color: #cbd5e1;">Clínica de la Costa avisó que Simón está a salvo.</span>
-                            </div>
+                            <div><strong>¡Código QR escaneado!</strong><br><span style="color: #cbd5e1;">Clínica de la Costa avisó que Simón está a salvo.</span></div>
                         </div>
                     </div>
 
-                    <!-- PANTALLA 3: SEMÁFORO DE PASEOS -->
                     <div class="demo-slide" data-slide="2">
                         <span class="slide-tag"><i class="fa-solid fa-cloud-sun"></i> Semáforo de Paseos</span>
                         <div class="clima-card">
@@ -1111,71 +721,81 @@
                             <p style="margin: 4px 0 0 0; font-size: 0.85rem; opacity: 0.9;">Costa Atlántica • Brisa suave</p>
                         </div>
                         <div class="semaforo-box">
-                            <div class="semaforo-luces">
-                                <span class="luz roja"></span>
-                                <span class="luz amarilla"></span>
-                                <span class="luz verde"></span>
-                            </div>
+                            <div class="semaforo-luces"><span class="luz roja"></span><span class="luz amarilla"></span><span class="luz verde"></span></div>
                             <strong style="color: #065f46; font-size: 0.95rem;">¡Ideal para salir a pasear!</strong>
-                            <p style="margin: 6px 0 0 0; font-size: 0.8rem; color: #047857; line-height: 1.4;">
-                                Temperatura del asfalto segura para las almohadillas. Llevá agua fresca.
-                            </p>
+                            <p style="margin: 6px 0 0 0; font-size: 0.8rem; color: #047857; line-height: 1.4;">Temperatura del asfalto segura para las almohadillas. Llevá agua fresca.</p>
                         </div>
                     </div>
 
-                    <!-- PANTALLA 4: BEPY HUELLAS -->
                     <div class="demo-slide" data-slide="3">
                         <span class="slide-tag"><i class="fa-solid fa-gift"></i> Club Bepy Huellas</span>
                         <div class="huellas-wallet">
                             <span style="font-size: 0.78rem; color: #94a3b8;">Tus puntos acumulados</span>
-                            <h3 style="margin: 6px 0 4px 0; font-size: 1.9rem; color: #38bdf8;">
-                                <i class="fa-solid fa-paw"></i> 1.250
-                            </h3>
+                            <h3 style="margin: 6px 0 4px 0; font-size: 1.9rem; color: #38bdf8;"><i class="fa-solid fa-paw"></i> 1.250</h3>
                             <span style="font-size: 0.78rem; color: #cbd5e1;">Sumás vacunando y cuidando a tu mascota</span>
                         </div>
                         <div class="cupon-item">
-                            <div>
-                                <strong style="font-size: 0.88rem; display: block;">Alimento Balanceado</strong>
-                                <span style="font-size: 0.76rem; color: var(--muted);">Petshops adheridos</span>
-                            </div>
+                            <div><strong style="font-size: 0.88rem; display: block;">Alimento Balanceado</strong><span style="font-size: 0.76rem; color: var(--muted);">Petshops adheridos</span></div>
                             <span class="cupon-badge">15% OFF</span>
                         </div>
                         <div class="cupon-item">
-                            <div>
-                                <strong style="font-size: 0.88rem; display: block;">Baño y Peluquería</strong>
-                                <span style="font-size: 0.76rem; color: var(--muted);">Canje con Huellas</span>
-                            </div>
+                            <div><strong style="font-size: 0.88rem; display: block;">Baño y Peluquería</strong><span style="font-size: 0.76rem; color: var(--muted);">Canje con Huellas</span></div>
                             <span class="cupon-badge">20% OFF</span>
                         </div>
                     </div>
-
                 </div>
 
                 <div class="phone-tabs">
-                    <button class="phone-tab active" onclick="cambiarSlide(0)">
-                        <i class="fa-solid fa-qrcode"></i>
-                        <span>Carnet</span>
-                    </button>
-                    <button class="phone-tab" onclick="cambiarSlide(1)">
-                        <i class="fa-solid fa-triangle-exclamation"></i>
-                        <span>S.O.S.</span>
-                    </button>
-                    <button class="phone-tab" onclick="cambiarSlide(2)">
-                        <i class="fa-solid fa-cloud-sun"></i>
-                        <span>Paseos</span>
-                    </button>
-                    <button class="phone-tab" onclick="cambiarSlide(3)">
-                        <i class="fa-solid fa-award"></i>
-                        <span>Club</span>
-                    </button>
+                    <button class="phone-tab active" onclick="cambiarSlide(0)"><i class="fa-solid fa-qrcode"></i><span>Carnet</span></button>
+                    <button class="phone-tab" onclick="cambiarSlide(1)"><i class="fa-solid fa-triangle-exclamation"></i><span>S.O.S.</span></button>
+                    <button class="phone-tab" onclick="cambiarSlide(2)"><i class="fa-solid fa-cloud-sun"></i><span>Paseos</span></button>
+                    <button class="phone-tab" onclick="cambiarSlide(3)"><i class="fa-solid fa-award"></i><span>Club</span></button>
                 </div>
             </div>
             <div class="phone-hint"><i class="fa-solid fa-hand-pointer"></i> Tocá los íconos de abajo para explorar cada función</div>
         </div>
     </section>
 
+    <!-- NOVEDADES, CONSEJOS Y ALERTAS (EN VIVO DESDE ADMIN) -->
+    <section class="seccion-novedades reveal" id="novedades">
+        <div class="container-max">
+            <div class="titulo-seccion">
+                <h2>Novedades, Consejos y Prevención</h2>
+                <p>Información útil de temporada, cuidados de urgencia, campañas sanitarias y avisos de la red Bepy.</p>
+            </div>
+            <div class="grid-novedades" id="grid-novedades"></div>
+        </div>
+    </section>
+
+    <!-- CÓMO FUNCIONA EN 3 PASOS -->
+    <section class="seccion-pasos reveal">
+        <div class="container-max">
+            <div class="titulo-seccion">
+                <h2>Empezá en menos de 2 minutos</h2>
+                <p>Sin trámites ni apps pesadas. Todo funciona directo desde tu celular.</p>
+            </div>
+            <div class="grid-pasos">
+                <div class="paso-card">
+                    <div class="paso-num">1</div>
+                    <h3>Creá tu cuenta gratis</h3>
+                    <p>Registrate como dueño, veterinario, comercio o chofer BepyRide y accedé a tu panel personalizado.</p>
+                </div>
+                <div class="paso-card">
+                    <div class="paso-num">2</div>
+                    <h3>Cargá a tu mascota</h3>
+                    <p>Generá su libreta sanitaria digital, sus alertas médicas y su código QR oficial listo para imprimir o grabar.</p>
+                </div>
+                <div class="paso-card">
+                    <div class="paso-num">3</div>
+                    <h3>Conectate con la red</h3>
+                    <p>Ubicá guardias veterinarias en el mapa, activá el Radar S.O.S. si se pierde o adoptá con ficha completa.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- SERVICIOS -->
-    <section class="seccion-servicios" id="servicios">
+    <section class="seccion-servicios reveal" id="servicios">
         <div class="container-max">
             <div class="titulo-seccion">
                 <h2>Todo lo que tu mascota necesita, en tu bolsillo</h2>
@@ -1185,34 +805,70 @@
                 <div class="servicio-card">
                     <div class="icono-box"><i class="fa-solid fa-notes-medical"></i></div>
                     <h3>Libreta Sanitaria Digital</h3>
-                    <p>Vacunas, peso, alergias y controles cargados en la nube. Nunca más pierdas el cartoncito antes de ir al veterinario.</p>
+                    <p>Vacunas, peso, alergias y controles en la nube. Nunca más pierdas el cartoncito antes de ir al veterinario.</p>
                 </div>
                 <div class="servicio-card">
                     <div class="icono-box"><i class="fa-solid fa-qrcode"></i></div>
-                    <h3>Chapita Inteligente S.O.S.</h3>
-                    <p>Cualquier persona que escanee el QR ve al instante el estado de tu mascota y sus alertas médicas para ayudarte a reencontrarla.</p>
+                    <h3>Chapita QR + Radar S.O.S.</h3>
+                    <p>Quien escanee el QR ve al instante si está perdida y abre un chat anónimo con ubicación GPS directo con vos.</p>
                 </div>
                 <div class="servicio-card">
-                    <div class="icono-box"><i class="fa-solid fa-temperature-half"></i></div>
-                    <h3>Semáforo Climático</h3>
-                    <p>Chequeo automático del clima local para saber si el horario y el asfalto son seguros antes de sacar a pasear a tu perro.</p>
+                    <div class="icono-box"><i class="fa-solid fa-heart"></i></div>
+                    <h3>Refugios y Tránsito</h3>
+                    <p>Adopciones ordenadas por refugio o tránsito particular, cada una con ficha sanitaria y de convivencia completa.</p>
                 </div>
                 <div class="servicio-card">
-                    <div class="icono-box"><i class="fa-solid fa-store"></i></div>
-                    <h3>Red y Beneficios Locales</h3>
-                    <p>Conectate con clínicas veterinarias, peluquerías, traslados y comercios adheridos con descuentos por usar Bepy.</p>
+                    <div class="icono-box"><i class="fa-solid fa-car-side"></i></div>
+                    <h3>Red Local y BepyRide</h3>
+                    <p>Veterinarias de guardia, peluquerías, petshops con beneficios y traslados pet-friendly en tu localidad.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN B2B: PROVEEDORES, MARCAS Y SPONSORS -->
+    <section class="seccion-b2b reveal" id="proveedores">
+        <div class="container-max b2b-grid">
+            <div class="b2b-text">
+                <span class="b2b-badge"><i class="fa-solid fa-handshake"></i> Alianzas Comerciales B2B</span>
+                <h2>¿Sos proveedor, marca o distribuidor del rubro mascotas?</h2>
+                <p>Conectá tus productos con dueños activos, clínicas veterinarias y comercios de toda la Costa Atlántica. Buscamos aliados estratégicos para crecer juntos en toda la región.</p>
+                <button class="btn-main btn-primario" onclick="irAContactoProveedor()">
+                    Quiero ser Proveedor / Sponsor <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+            <div class="b2b-cards">
+                <div class="b2b-mini">
+                    <i class="fa-solid fa-qrcode"></i>
+                    <h4>Chapitas Inteligentes</h4>
+                    <p>Fabricantes y grabadores de placas QR/NFC vinculadas a perfiles Bepy.</p>
+                </div>
+                <div class="b2b-mini">
+                    <i class="fa-solid fa-bowl-food"></i>
+                    <h4>Distribuidores de Alimento</h4>
+                    <p>Presencia en el Club Bepy Huellas, promociones y red de petshops.</p>
+                </div>
+                <div class="b2b-mini">
+                    <i class="fa-solid fa-flask-vial"></i>
+                    <h4>Laboratorios y Salud</h4>
+                    <p>Campañas de desparasitación, vacunación y prevención estacional.</p>
+                </div>
+                <div class="b2b-mini">
+                    <i class="fa-solid fa-certificate"></i>
+                    <h4>Sello Verificado</h4>
+                    <p>Visibilidad destacada en el mapa y directorio oficial de Bepy.</p>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- COSTA ATLÁNTICA -->
-    <section class="seccion-vacaciones" id="red">
+    <section class="seccion-vacaciones reveal" id="red">
         <div class="vacaciones-container">
             <div class="vacaciones-text">
                 <h2>Veraneá y viví en la Costa con tranquilidad</h2>
                 <p>Estamos construyendo la red de salud animal de la Costa Atlántica. Ya sea que vivas todo el año o vengas de vacaciones con tu mascota, su ficha médica viaja con vos.</p>
-                <p>Ante cualquier urgencia, cualquier veterinario de la red puede consultar sus alertas médicas y vacunas escaneando su código Bepy en segundos.</p>
+                <p>Ante cualquier urgencia, ubicá la veterinaria de guardia más cercana en el mapa y compartí sus alertas médicas escaneando su código Bepy en segundos.</p>
                 <div class="stats-row">
                     <div class="stat-item"><strong>24/7</strong><span>Perfil S.O.S. activo</span></div>
                     <div class="stat-item"><strong>100%</strong><span>Acceso desde el celular</span></div>
@@ -1220,9 +876,9 @@
                 </div>
             </div>
             <div class="vacaciones-visual">
-                <i class="fa-solid fa-umbrella-beach" style="font-size: 3rem; color: #38bdf8;"></i>
+                <i class="fa-solid fa-umbrella-beach" style="font-size: 3rem; color: var(--primary);"></i>
                 <h3 style="margin: 14px 0 6px 0;">Cobertura Regional en Expansión</h3>
-                <p style="margin: 0; color: #94a3b8; font-size: 0.9rem;">Arrancando fuerte en toda la costa bonaerense:</p>
+                <p style="margin: 0; color: var(--muted); font-size: 0.9rem;">Arrancando fuerte en toda la costa bonaerense:</p>
                 <div class="ciudades-chips">
                     <span>Santa Teresita</span>
                     <span>San Bernardo</span>
@@ -1237,7 +893,7 @@
     </section>
 
     <!-- PREGUNTAS FRECUENTES -->
-    <section class="seccion-faq" id="faq">
+    <section class="seccion-faq reveal" id="faq">
         <div class="container-max">
             <div class="titulo-seccion">
                 <h2>Preguntas Frecuentes</h2>
@@ -1250,36 +906,38 @@
                 </details>
                 <details class="faq-item">
                     <summary>¿Tengo que bajar una aplicación desde la tienda?</summary>
-                    <p>No hace falta ocupar memoria. Bepy funciona directo desde el navegador de tu celular y podés agregarlo a tu pantalla de inicio como una app.</p>
+                    <p>No hace falta ocupar memoria. Bepy funciona directo desde el navegador de tu celular y podés instalarlo en tu pantalla de inicio en un toque.</p>
                 </details>
                 <details class="faq-item">
                     <summary>¿Cómo funciona el perfil S.O.S. si se pierde mi mascota?</summary>
-                    <p>Activás el modo S.O.S. desde tu panel de usuario y automáticamente la página pública de tu código QR cambia a rojo de alerta para que quien la encuentre sepa que la estás buscando.</p>
+                    <p>Activás el modo S.O.S. desde tu panel de usuario: tu mascota aparece en el mapa de Radar S.O.S. y quien escanee su QR puede escribirte por un chat anónimo enviándote su ubicación GPS.</p>
                 </details>
                 <details class="faq-item">
-                    <summary>Tengo una veterinaria o petshop, ¿cómo me sumo?</summary>
-                    <p>Podés registrarte eligiendo el perfil correspondiente desde "Unite a Bepy Gratis" o dejarnos tus datos en el formulario de contacto acá abajo.</p>
+                    <summary>Tengo una veterinaria, petshop o soy proveedor, ¿cómo me sumo?</summary>
+                    <p>Podés registrarte desde "Unite a Bepy Gratis" o dejarnos tus datos en el formulario de contacto acá abajo para activar tu perfil y el Sello Verificado.</p>
                 </details>
             </div>
         </div>
     </section>
 
     <!-- CONTACTO -->
-    <section class="seccion-contacto" id="contacto">
+    <section class="seccion-contacto reveal" id="contacto">
         <div class="contacto-box">
-            <h2>¿Tenés dudas o querés sumar tu negocio?</h2>
-            <p>Escribinos y nos ponemos en contacto para ayudarte a sumarte a la red Bepy.</p>
+            <h2>¿Tenés dudas o querés sumarte a la red?</h2>
+            <p>Escribinos y nos ponemos en contacto para ayudarte a sumar tu negocio, refugio o marca a Bepy.</p>
             <form id="form-contacto">
-                <input type="text" id="contacto-nombre" class="input-form" placeholder="Tu Nombre Completo" required>
+                <input type="text" id="contacto-nombre" class="input-form" placeholder="Tu Nombre o Empresa" required>
                 <input type="email" id="contacto-email" class="input-form" placeholder="Tu Correo Electrónico" required>
                 <select id="contacto-tipo" class="input-form" required>
                     <option value="" disabled selected>¿Cómo querés sumarte?</option>
                     <option value="dueño">Soy dueño de mascota</option>
                     <option value="veterinario">Soy Profesional Veterinario</option>
                     <option value="comercio">Tengo un Pet Shop / Peluquería</option>
+                    <option value="refugio">Represento un Refugio / Tránsito</option>
                     <option value="chofer">Quiero ser Chofer BepyRide</option>
+                    <option value="proveedor">Soy Proveedor / Marca / Sponsor B2B</option>
                 </select>
-                <textarea id="contacto-mensaje" class="input-form" rows="3" placeholder="Contanos tu localidad o consulta (Opcional)"></textarea>
+                <textarea id="contacto-mensaje" class="input-form" rows="3" placeholder="Contanos tu localidad o propuesta (Opcional)"></textarea>
                 <button type="submit" class="btn-submit">Enviar Consulta</button>
                 <div id="contacto-feedback" class="auth-msg" style="margin-top: 14px; margin-bottom: 0;"></div>
             </form>
@@ -1287,10 +945,10 @@
     </section>
 
     <footer>
-        <p>&copy; 2026 Bepy Argentina. Conectando el cuidado de nuestras mascotas.</p>
+        <p>&copy; 2026 Bepy Argentina • Costa Atlántica • Conectando el cuidado de nuestras mascotas.</p>
     </footer>
 
-    <!-- ================= MODAL LOGIN / REGISTRO ================= -->
+    <!-- MODAL LOGIN / REGISTRO -->
     <div class="modal-overlay" id="modal-auth">
         <div class="modal-box">
             <button class="modal-close" onclick="cerrarModalAuth()" aria-label="Cerrar"><i class="fa-solid fa-xmark"></i></button>
@@ -1306,7 +964,6 @@
 
             <div id="auth-msg" class="auth-msg"></div>
 
-            <!-- FORMULARIO INICIAR SESIÓN -->
             <form id="form-login">
                 <input type="email" id="login-email" class="input-form" placeholder="Correo electrónico" required>
                 <input type="password" id="login-pass" class="input-form" placeholder="Contraseña" required>
@@ -1314,7 +971,6 @@
                 <button type="submit" class="btn-submit" id="btn-login-submit">Ingresar</button>
             </form>
 
-            <!-- FORMULARIO CREAR CUENTA -->
             <form id="form-registro" style="display: none;">
                 <input type="text" id="reg-nombre" class="input-form" placeholder="Tu nombre completo" required>
                 <input type="email" id="reg-email" class="input-form" placeholder="Correo electrónico" required>
@@ -1325,13 +981,14 @@
                     <option value="profesional">Veterinario / Profesional</option>
                     <option value="prestador">Comercio / Petshop / Peluquería</option>
                     <option value="chofer">Chofer BepyRide</option>
+                    <option value="sponsor">Proveedor / Sponsor B2B</option>
                 </select>
                 <button type="submit" class="btn-submit" id="btn-reg-submit">Crear mi cuenta gratis</button>
             </form>
         </div>
     </div>
 
-    <!-- ================= SCRIPT 1: ANIMACIÓN DEL CELULAR ================= -->
+    <!-- SCRIPT 1: DEMO CELULAR + SCROLL REVEAL + PWA -->
     <script>
         let slideActual = 0;
         const totalSlides = 4;
@@ -1339,45 +996,68 @@
 
         function cambiarSlide(indice) {
             slideActual = indice;
-
-            document.querySelectorAll('.demo-slide').forEach((el, i) => {
-                el.classList.toggle('active', i === indice);
-            });
-
-            document.querySelectorAll('.phone-tab').forEach((btn, i) => {
-                btn.classList.toggle('active', i === indice);
-            });
-
+            document.querySelectorAll('.demo-slide').forEach((el, i) => el.classList.toggle('active', i === indice));
+            document.querySelectorAll('.phone-tab').forEach((btn, i) => btn.classList.toggle('active', i === indice));
             document.querySelectorAll('.progress-bar').forEach((bar, i) => {
                 bar.classList.remove('active', 'done');
                 void bar.offsetWidth;
                 if (i < indice) bar.classList.add('done');
                 if (i === indice) bar.classList.add('active');
             });
-
             reiniciarAutoPlay();
         }
 
         function reiniciarAutoPlay() {
             clearInterval(intervaloSlides);
-            intervaloSlides = setInterval(() => {
-                const siguiente = (slideActual + 1) % totalSlides;
-                cambiarSlide(siguiente);
-            }, 5000);
+            intervaloSlides = setInterval(() => cambiarSlide((slideActual + 1) % totalSlides), 5000);
         }
-
         reiniciarAutoPlay();
 
+        // Scroll Reveal
+        const observador = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('visible');
+            });
+        }, { threshold: 0.12 });
+        document.querySelectorAll('.reveal').forEach(el => observador.observe(el));
+
+        // Botón B2B hacia contacto preseleccionado
+        function irAContactoProveedor() {
+            document.getElementById('contacto-tipo').value = 'proveedor';
+            document.getElementById('contacto').scrollIntoView({ behavior: 'smooth' });
+            setTimeout(() => document.getElementById('contacto-nombre').focus(), 500);
+        }
+
+        // Instalador PWA (Android / iPhone)
+        let eventoInstalacionPWA = null;
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            eventoInstalacionPWA = e;
+        });
+
+        function instalarAppPWA() {
+            if (eventoInstalacionPWA) {
+                eventoInstalacionPWA.prompt();
+                eventoInstalacionPWA = null;
+                return;
+            }
+            const esIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+            if (esIOS) {
+                alert('En iPhone/Safari: tocá el botón "Compartir" (cuadrado con flecha hacia arriba) y elegí "Agregar a inicio".');
+            } else {
+                alert('Para instalar Bepy: abrí el menú de tu navegador (⋮) y tocá "Instalar aplicación" o "Agregar a la pantalla principal".');
+            }
+        }
+
+        // Modal Auth
         function abrirModalAuth(modo = 'login') {
             document.getElementById('modal-auth').classList.add('abierto');
             cambiarTabAuth(modo);
         }
-
         function cerrarModalAuth() {
             document.getElementById('modal-auth').classList.remove('abierto');
             ocultarMensajeAuth();
         }
-
         function cambiarTabAuth(modo) {
             ocultarMensajeAuth();
             const esLogin = modo === 'login';
@@ -1386,25 +1066,22 @@
             document.getElementById('form-login').style.display = esLogin ? 'block' : 'none';
             document.getElementById('form-registro').style.display = esLogin ? 'none' : 'block';
         }
-
         function mostrarMensajeAuth(texto, tipo = 'error') {
             const box = document.getElementById('auth-msg');
             box.textContent = texto;
             box.className = `auth-msg ${tipo}`;
         }
-
         function ocultarMensajeAuth() {
             const box = document.getElementById('auth-msg');
             box.className = 'auth-msg';
             box.textContent = '';
         }
-
         document.getElementById('modal-auth').addEventListener('click', (e) => {
             if (e.target.id === 'modal-auth') cerrarModalAuth();
         });
     </script>
 
-    <!-- ================= SCRIPT 2: FIREBASE AUTH + RADAR EN VIVO ================= -->
+    <!-- SCRIPT 2: FIREBASE AUTH + RADAR S.O.S. + NOVEDADES EN VIVO -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
         import {
@@ -1436,27 +1113,90 @@
         const auth = getAuth(app);
         const db = getFirestore(app, "bepy-data");
 
-        // CONTADOR EN VIVO DE MASCOTAS PERDIDAS (RADAR S.O.S.)
+        function esc(t) {
+            return String(t ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        }
+
+        // 1. CONTADOR EN VIVO DE MASCOTAS PERDIDAS
         const qSos = query(collection(db, "mascotas"), where("estado_sos", "==", true));
         onSnapshot(qSos, (snapshot) => {
             const total = snapshot.size;
             ['badge-sos-nav', 'badge-sos-hero'].forEach(id => {
                 const el = document.getElementById(id);
                 if (!el) return;
-                if (total > 0) {
-                    el.textContent = total;
-                    el.style.display = 'inline-flex';
-                } else {
-                    el.style.display = 'none';
-                }
+                el.textContent = total;
+                el.style.display = total > 0 ? 'inline-flex' : 'none';
             });
-        }, (err) => console.warn("Radar S.O.S. contador:", err.code));
+        }, (err) => console.warn("Radar S.O.S.:", err.code));
 
+        // 2. NOVEDADES Y CONSEJOS EN VIVO (CON RESPALDO INICIAL)
+        const novedadesBase = [
+            {
+                categoria: 'temporada',
+                titulo: 'Fiestas y pirotecnia: protegé a tu mascota',
+                texto: 'Prepará una habitación tranquila con música suave, cerrá puertas y verificá que lleve su chapita Bepy QR puesta antes de la medianoche.',
+                enlace: 'perdidos.html'
+            },
+            {
+                categoria: 'urgencia',
+                titulo: 'Días de calor: hidratación y asfalto seguro',
+                texto: 'Evitá paseos al mediodía, llevá agua fresca y chequeá el Semáforo de Paseos. Ante jadeo excesivo o debilidad, buscá una guardia veterinaria.',
+                enlace: 'red.html'
+            },
+            {
+                categoria: 'salud',
+                titulo: 'Prevención de pulgas, garrapatas y baños',
+                texto: 'Mantené al día sus antiparasitarios en verano. Si necesitás baño, peluquería o traslado BepyRide, encontrá prestadores verificados en la red.',
+                enlace: 'red.html'
+            }
+        ];
+
+        const etiquetasCat = {
+            urgencia: { clase: 'nov-urgencia', texto: '🚨 Urgencia y Prevención' },
+            temporada: { clase: 'nov-temporada', texto: '☀️ Temporada y Fiestas' },
+            salud: { clase: 'nov-salud', texto: '💉 Salud y Campañas' },
+            servicios: { clase: 'nov-servicios', texto: '🐾 Servicios Bepy' }
+        };
+
+        function pintarNovedades(lista) {
+            const cont = document.getElementById('grid-novedades');
+            const items = (lista && lista.length > 0) ? lista.slice(0, 6) : novedadesBase;
+            cont.innerHTML = items.map(n => {
+                const meta = etiquetasCat[n.categoria] || etiquetasCat.servicios;
+                const cta = n.enlace
+                    ? `<a class="nov-link" href="${esc(n.enlace)}">Ver más <i class="fa-solid fa-arrow-right"></i></a>`
+                    : '';
+                return `
+                    <article class="novedad-card">
+                        <span class="nov-badge ${meta.clase}">${meta.texto}</span>
+                        <h3>${esc(n.titulo)}</h3>
+                        <p>${esc(n.texto)}</p>
+                        ${cta}
+                    </article>`;
+            }).join('');
+        }
+
+        pintarNovedades(novedadesBase);
+        onSnapshot(collection(db, "novedades"), (snap) => {
+            const activas = [];
+            snap.forEach(d => {
+                const data = d.data();
+                if (data.activa !== false) activas.push(data);
+            });
+            activas.sort((a, b) => new Date(b.fecha || 0) - new Date(a.fecha || 0));
+            pintarNovedades(activas);
+        }, () => pintarNovedades(novedadesBase));
+
+        // 3. REDIRECCIÓN POR ROL (INCLUYE SUB-ROLES DE EQUIPO)
         function redirigirSegunRol(rolRaw) {
             const rol = (rolRaw || 'usuario').toString().toLowerCase().trim();
             const rutas = {
                 admin: 'panel-admin.html',
                 ceo: 'panel-admin.html',
+                soporte_usuarios: 'panel-admin.html',
+                moderador_refugios: 'panel-admin.html',
+                gestor_comercios: 'panel-admin.html',
+                editor_novedades: 'panel-admin.html',
                 profesional: 'panel-profesional.html',
                 veterinario: 'panel-profesional.html',
                 prestador: 'panel-prestador.html',
@@ -1487,17 +1227,11 @@
                 if (docSnap.exists()) {
                     redirigirSegunRol(docSnap.data().rol);
                 } else {
-                    await setDoc(docRef, {
-                        email: email,
-                        rol: 'usuario',
-                        plan: 'gratis',
-                        fecha_registro: serverTimestamp()
-                    });
+                    await setDoc(docRef, { email, rol: 'usuario', plan: 'gratis', fecha_registro: serverTimestamp() });
                     redirigirSegunRol('usuario');
                 }
             } catch (error) {
-                console.error("Error login:", error.code);
-                if (error.code === 'auth/invalid-credential' || error.code === 'auth/wrong-password' || error.code === 'auth/user-not-found') {
+                if (['auth/invalid-credential', 'auth/wrong-password', 'auth/user-not-found'].includes(error.code)) {
                     mostrarMensajeAuth('Correo o contraseña incorrectos. Revisá los datos e intentá de nuevo.');
                 } else if (error.code === 'auth/too-many-requests') {
                     mostrarMensajeAuth('Demasiados intentos seguidos. Esperá un minuto y volvé a probar.');
@@ -1525,22 +1259,14 @@
 
             try {
                 const cred = await createUserWithEmailAndPassword(auth, email, pass);
-
                 await setDoc(doc(db, "usuarios", cred.user.uid), {
-                    nombre,
-                    email,
-                    localidad,
-                    rol,
-                    plan: 'gratis',
-                    fecha_registro: serverTimestamp()
+                    nombre, email, localidad, rol, plan: 'gratis', fecha_registro: serverTimestamp()
                 });
-
                 mostrarMensajeAuth('¡Cuenta creada con éxito! Redirigiendo a tu panel...', 'ok');
                 setTimeout(() => redirigirSegunRol(rol), 800);
             } catch (error) {
-                console.error("Error registro:", error.code);
                 if (error.code === 'auth/email-already-in-use') {
-                    mostrarMensajeAuth('Ese correo ya está registrado. Probá en la pestaña "Iniciar Sesión".');
+                    mostrarMensajeAuth('Ese correo ya está registrado. Probá en "Iniciar Sesión".');
                 } else if (error.code === 'auth/weak-password') {
                     mostrarMensajeAuth('La contraseña debe tener al menos 6 caracteres.');
                 } else {
@@ -1561,12 +1287,12 @@
             try {
                 await sendPasswordResetEmail(auth, email);
                 mostrarMensajeAuth('Te enviamos un correo para restablecer tu contraseña. Revisá también Spam.', 'ok');
-            } catch (error) {
+            } catch {
                 mostrarMensajeAuth('No pudimos enviar el correo. Verificá que la dirección esté bien escrita.');
             }
         };
 
-        // FORMULARIO DE CONTACTO (SEPARADO EN consultas_web)
+        // FORMULARIO DE CONTACTO
         document.getElementById('form-contacto').addEventListener('submit', async (e) => {
             e.preventDefault();
             const feedback = document.getElementById('contacto-feedback');
@@ -1577,13 +1303,7 @@
                 mensaje: document.getElementById('contacto-mensaje').value.trim(),
                 fecha: serverTimestamp()
             };
-
-            try {
-                await addDoc(collection(db, "consultas_web"), datos);
-            } catch (err) {
-                console.warn("Consulta registrada localmente:", err.code);
-            }
-
+            try { await addDoc(collection(db, "consultas_web"), datos); } catch {}
             feedback.textContent = '¡Gracias por escribirnos! Recibimos tus datos y nos contactaremos pronto.';
             feedback.className = 'auth-msg ok';
             e.target.reset();
