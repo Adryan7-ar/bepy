@@ -16,7 +16,7 @@
     <meta property="og:site_name" content="Bepy">
     <meta property="og:url" content="https://www.bepy.com.ar/perdidos.html">
     <meta property="og:title" content="Radar S.O.S. | Mascotas Perdidas - Bepy">
-    <meta property="og:description" content="Radar vecinal en tiempo real para reportar y encontrar mascotas perdidas en la Costa Atlántica con chat S.O.S. anónimo.">
+    <meta property="og:description" content="Radar vecinal en tiempo real con mapa interactivo para reportar y encontrar mascotas perdidas en la Costa Atlántica.">
     <meta property="og:image" content="https://www.bepy.com.ar/og-bepy.png">
     <meta property="og:image:type" content="image/png">
     <meta property="og:image:width" content="1200">
@@ -25,10 +25,12 @@
     <!-- Tarjeta para X / Twitter -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Radar S.O.S. | Mascotas Perdidas - Bepy">
-    <meta name="twitter:description" content="Radar vecinal en tiempo real para reportar y encontrar mascotas perdidas en la Costa Atlántica.">
+    <meta name="twitter:description" content="Radar vecinal en tiempo real con mapa interactivo para encontrar mascotas perdidas en la Costa Atlántica.">
     <meta name="twitter:image" content="https://www.bepy.com.ar/og-bepy.png">
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
     <style>
         :root {
@@ -61,15 +63,15 @@
         .navbar {
             background: var(--dark);
             color: white;
-            padding: 16px 24px;
+            padding: 15px 24px;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            gap: 14px;
+            gap: 12px;
             flex-wrap: wrap;
             position: sticky;
             top: 0;
-            z-index: 100;
+            z-index: 200;
             box-shadow: 0 4px 16px rgba(15, 23, 42, 0.2);
         }
 
@@ -114,32 +116,34 @@
         @keyframes latido { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.3); } }
 
         .btn-nav {
-            background: var(--primary);
+            background: rgba(255, 255, 255, 0.12);
             color: white;
             text-decoration: none;
-            padding: 9px 15px;
+            padding: 9px 14px;
             border-radius: 10px;
             font-weight: 700;
-            font-size: 0.88rem;
+            font-size: 0.86rem;
             display: inline-flex;
             align-items: center;
             gap: 7px;
             transition: 0.2s;
         }
-        .btn-nav:hover { background: var(--primary-dark); }
+        .btn-nav:hover { background: var(--primary); }
+        .btn-nav.primario { background: var(--primary); }
+        .btn-nav.primario:hover { background: var(--primary-dark); }
 
         /* HERO Y FILTROS */
         .hero {
-            max-width: 1100px;
+            max-width: 1120px;
             width: 100%;
-            margin: 26px auto 0 auto;
+            margin: 24px auto 0 auto;
             padding: 0 20px;
         }
 
         .hero-card {
             background: white;
             border-radius: 22px;
-            padding: 26px;
+            padding: 24px;
             box-shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
             border-top: 5px solid var(--danger);
         }
@@ -150,12 +154,12 @@
             align-items: flex-start;
             gap: 16px;
             flex-wrap: wrap;
-            margin-bottom: 20px;
+            margin-bottom: 18px;
         }
 
         .hero-top h1 {
             margin: 0 0 6px 0;
-            font-size: 1.75rem;
+            font-size: 1.7rem;
             color: var(--dark);
             display: flex;
             align-items: center;
@@ -164,7 +168,7 @@
         .hero-top p {
             margin: 0;
             color: #475569;
-            font-size: 0.96rem;
+            font-size: 0.95rem;
             max-width: 620px;
             line-height: 1.45;
         }
@@ -176,19 +180,10 @@
             padding: 12px 18px;
             border-radius: 14px;
             text-align: center;
-            min-width: 150px;
+            min-width: 145px;
         }
-        .contador-box strong {
-            display: block;
-            font-size: 1.8rem;
-            line-height: 1.1;
-        }
-        .contador-box span {
-            font-size: 0.76rem;
-            font-weight: 800;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
+        .contador-box strong { display: block; font-size: 1.8rem; line-height: 1.1; }
+        .contador-box span { font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; }
 
         .filtros-bar {
             display: flex;
@@ -199,7 +194,7 @@
 
         .buscador-wrap {
             flex: 1;
-            min-width: 240px;
+            min-width: 220px;
             position: relative;
         }
         .buscador-wrap i {
@@ -211,30 +206,30 @@
         }
         .buscador-wrap input {
             width: 100%;
-            padding: 12px 14px 12px 40px;
+            padding: 11px 14px 11px 40px;
             border: 2px solid var(--border);
             border-radius: 12px;
-            font-size: 0.95rem;
+            font-size: 0.94rem;
             font-family: inherit;
             outline: none;
             transition: 0.2s;
         }
         .buscador-wrap input:focus { border-color: var(--primary); }
 
-        .chips-especie {
-            display: flex;
-            gap: 8px;
-        }
+        .chips-especie { display: flex; gap: 8px; flex-wrap: wrap; }
         .chip-btn {
             background: #f1f5f9;
             color: #475569;
             border: 2px solid transparent;
-            padding: 10px 15px;
+            padding: 9px 14px;
             border-radius: 12px;
             font-weight: 700;
-            font-size: 0.88rem;
+            font-size: 0.86rem;
             cursor: pointer;
             font-family: inherit;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
             transition: 0.2s;
         }
         .chip-btn.activo {
@@ -243,18 +238,83 @@
             border-color: var(--primary);
         }
 
+        .geo-bar {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 14px;
+            padding-top: 14px;
+            border-top: 1px solid var(--border);
+        }
+
+        .btn-geo {
+            background: #fef2f2;
+            color: var(--danger-dark);
+            border: 1.5px solid #fecaca;
+            padding: 9px 14px;
+            border-radius: 11px;
+            font-weight: 800;
+            font-size: 0.84rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            font-family: inherit;
+            transition: 0.2s;
+        }
+        .btn-geo:hover, .btn-geo.activo {
+            background: var(--danger);
+            color: white;
+            border-color: var(--danger);
+        }
+        .btn-geo.azul {
+            background: #f0f9ff;
+            color: var(--primary-dark);
+            border-color: #bae6fd;
+        }
+        .btn-geo.azul:hover, .btn-geo.azul.activo {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        /* MAPA RADAR S.O.S. */
+        .mapa-panel {
+            display: none;
+            margin-top: 16px;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 2px solid #fecaca;
+            animation: fadeIn 0.28s ease;
+        }
+        .mapa-panel.visible { display: block; }
+        #mapa-sos { height: 350px; width: 100%; z-index: 1; }
+        .mapa-leyenda {
+            background: #fef2f2;
+            padding: 9px 14px;
+            font-size: 0.8rem;
+            color: #7f1d1d;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            border-top: 1px solid #fecaca;
+        }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
         /* GRILLA DE MASCOTAS PERDIDAS */
         .contenedor-muro {
-            max-width: 1100px;
+            max-width: 1120px;
             width: 100%;
-            margin: 24px auto 40px auto;
+            margin: 22px auto 40px auto;
             padding: 0 20px;
             flex: 1;
         }
 
         .grid-perdidos {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            grid-template-columns: repeat(auto-fill, minmax(305px, 1fr));
             gap: 20px;
         }
 
@@ -276,7 +336,7 @@
             padding: 9px 16px;
             font-size: 0.78rem;
             font-weight: 800;
-            letter-spacing: 1px;
+            letter-spacing: 0.8px;
             text-transform: uppercase;
             display: flex;
             justify-content: space-between;
@@ -295,11 +355,7 @@
             overflow: hidden;
             position: relative;
         }
-        .card-foto img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
+        .card-foto img { width: 100%; height: 100%; object-fit: cover; }
 
         .badge-codigo {
             position: absolute;
@@ -312,6 +368,19 @@
             font-size: 0.74rem;
             font-weight: 800;
             letter-spacing: 0.5px;
+        }
+
+        .badge-distancia {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(255, 255, 255, 0.94);
+            color: var(--danger-dark);
+            padding: 4px 10px;
+            border-radius: 8px;
+            font-size: 0.75rem;
+            font-weight: 800;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.16);
         }
 
         .card-body {
@@ -328,39 +397,12 @@
             align-items: baseline;
             gap: 8px;
         }
-        .card-titulo h2 {
-            margin: 0;
-            font-size: 1.45rem;
-            text-transform: capitalize;
-            color: var(--dark);
-        }
-        .card-titulo span {
-            font-size: 0.82rem;
-            font-weight: 700;
-            color: #64748b;
-            text-transform: capitalize;
-        }
+        .card-titulo h2 { margin: 0; font-size: 1.45rem; text-transform: capitalize; color: var(--dark); }
+        .card-titulo span { font-size: 0.82rem; font-weight: 700; color: #64748b; text-transform: capitalize; }
 
-        .meta-lista {
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-            font-size: 0.88rem;
-            color: #475569;
-        }
-        .meta-item {
-            display: flex;
-            align-items: flex-start;
-            gap: 8px;
-            line-height: 1.35;
-        }
-        .meta-item i {
-            color: var(--primary);
-            width: 16px;
-            text-align: center;
-            margin-top: 3px;
-            flex-shrink: 0;
-        }
+        .meta-lista { display: flex; flex-direction: column; gap: 6px; font-size: 0.88rem; color: #475569; }
+        .meta-item { display: flex; align-items: flex-start; gap: 8px; line-height: 1.35; }
+        .meta-item i { color: var(--primary); width: 16px; text-align: center; margin-top: 3px; flex-shrink: 0; }
         .meta-item.ubicacion i { color: var(--danger); }
 
         .alerta-med-mini {
@@ -376,11 +418,7 @@
             gap: 8px;
         }
 
-        .card-acciones {
-            padding: 0 18px 18px 18px;
-            display: flex;
-            gap: 8px;
-        }
+        .card-acciones { padding: 0 18px 18px 18px; display: flex; gap: 8px; }
 
         .btn-chat-sos {
             flex: 1;
@@ -419,14 +457,11 @@
             text-align: center;
             box-shadow: 0 8px 20px rgba(15, 23, 42, 0.05);
         }
-        .estado-centro i {
-            font-size: 3.2rem;
-            margin-bottom: 12px;
-        }
+        .estado-centro i { font-size: 3.2rem; margin-bottom: 12px; }
         .estado-centro h3 { margin: 0 0 6px 0; color: var(--dark); }
         .estado-centro p { margin: 0; color: #64748b; font-size: 0.94rem; }
 
-        /* TOAST COMPARTIR */
+        /* TOAST */
         #toast {
             position: fixed;
             bottom: 24px;
@@ -443,17 +478,9 @@
             opacity: 0;
             z-index: 999;
         }
-        #toast.visible {
-            transform: translateX(-50%) translateY(0);
-            opacity: 1;
-        }
+        #toast.visible { transform: translateX(-50%) translateY(0); opacity: 1; }
 
-        footer {
-            text-align: center;
-            padding: 18px;
-            color: #64748b;
-            font-size: 0.82rem;
-        }
+        footer { text-align: center; padding: 18px; color: #64748b; font-size: 0.82rem; }
 
         @media (max-width: 600px) {
             .navbar { padding: 14px 16px; }
@@ -468,11 +495,12 @@
 
     <nav class="navbar">
         <a href="index.html" class="brand">
-            <i class="fa-solid fa-paw"></i> Bepy Global
+            <i class="fa-solid fa-paw"></i> Bepy Radar
         </a>
         <div class="nav-actions">
-            <span class="pill-live"><span class="dot-sos"></span> Radar en Vivo</span>
-            <a href="index.html" class="btn-nav"><i class="fa-solid fa-right-to-bracket"></i> Mi Panel</a>
+            <span class="pill-live"><span class="dot-sos"></span> En Vivo</span>
+            <a href="red.html" class="btn-nav"><i class="fa-solid fa-store"></i> Red y Adopciones</a>
+            <a href="index.html" class="btn-nav primario"><i class="fa-solid fa-right-to-bracket"></i> Mi Panel</a>
         </div>
     </nav>
 
@@ -498,6 +526,24 @@
                     <button type="button" class="chip-btn activo" data-especie="todos">Todos</button>
                     <button type="button" class="chip-btn" data-especie="perro"><i class="fa-solid fa-dog"></i> Perros</button>
                     <button type="button" class="chip-btn" data-especie="gato"><i class="fa-solid fa-cat"></i> Gatos</button>
+                </div>
+            </div>
+
+            <div class="geo-bar">
+                <button type="button" class="btn-geo" id="btn-toggle-mapa" onclick="window.toggleMapaSOS()">
+                    <i class="fa-solid fa-map-location-dot"></i> Ver Mapa Radar S.O.S.
+                </button>
+                <button type="button" class="btn-geo azul" id="btn-cerca-sos" onclick="window.activarCercaDeMi()">
+                    <i class="fa-solid fa-location-crosshairs"></i> Alertas cerca de mí
+                </button>
+            </div>
+
+            <!-- MAPA RADAR INTERACTIVO -->
+            <div class="mapa-panel" id="mapa-panel">
+                <div id="mapa-sos"></div>
+                <div class="mapa-leyenda">
+                    <span><strong>Radio rojo (500 m):</strong> Última zona reportada en tiempo real.</span>
+                    <span id="mapa-sos-estado">Centro: Costa Atlántica</span>
                 </div>
             </div>
         </div>
@@ -541,6 +587,11 @@
         let alertasPorMascota = {};
         let filtroEspecie = "todos";
         let textoBusqueda = "";
+        let ubicacionUsuario = null;
+
+        let mapaVisible = false;
+        let miMapa = null;
+        let capaRadar = null;
 
         function esc(texto) {
             return String(texto ?? '')
@@ -548,6 +599,14 @@
                 .replace(/</g, '&lt;')
                 .replace(/>/g, '&gt;')
                 .replace(/"/g, '&quot;');
+        }
+
+        function calcularKm(lat1, lon1, lat2, lon2) {
+            const R = 6371;
+            const dLat = (lat2 - lat1) * Math.PI / 180;
+            const dLon = (lon2 - lon1) * Math.PI / 180;
+            const a = Math.sin(dLat / 2) ** 2 + Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) * Math.sin(dLon / 2) ** 2;
+            return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
         }
 
         function tiempoRelativo(iso) {
@@ -567,7 +626,7 @@
             setTimeout(() => t.classList.remove('visible'), 2500);
         }
 
-        // 1. Escuchar alertas_sos activas (para traer última ubicación y hora exacta)
+        // 1. Escuchar alertas_sos activas
         const qAlertas = query(collection(db, "alertas_sos"), where("estado", "==", "Activa"));
         onSnapshot(qAlertas, (snapshot) => {
             alertasPorMascota = {};
@@ -580,17 +639,17 @@
                 }
             });
             renderizarMuro();
+            if (mapaVisible) dibujarMapaSOS();
         }, (err) => console.error("Error leyendo alertas_sos:", err));
 
         // 2. Escuchar mascotas con estado_sos == true en tiempo real
         const qMascotas = query(collection(db, "mascotas"), where("estado_sos", "==", true));
         onSnapshot(qMascotas, (snapshot) => {
             mascotasPerdidas = [];
-            snapshot.forEach(d => {
-                mascotasPerdidas.push({ id: d.id, ...d.data() });
-            });
+            snapshot.forEach(d => mascotasPerdidas.push({ id: d.id, ...d.data() }));
             document.getElementById('contador-activas').innerText = mascotasPerdidas.length;
             renderizarMuro();
+            if (mapaVisible) dibujarMapaSOS();
         }, (err) => {
             console.error("Error leyendo mascotas perdidas:", err);
             document.getElementById('contenedor-lista').innerHTML = `
@@ -600,6 +659,45 @@
                     <p>No pudimos cargar el radar en este momento. Recargá la página.</p>
                 </div>`;
         });
+
+        function obtenerFiltradas() {
+            const lista = mascotasPerdidas.filter(m => {
+                const esp = (m.especie || 'perro').toLowerCase();
+                if (filtroEspecie !== 'todos' && esp !== filtroEspecie) return false;
+
+                if (textoBusqueda) {
+                    const alerta = alertasPorMascota[m.id] || {};
+                    const bolsa = `${m.nombre || ''} ${m.raza || ''} ${m.codigo_bepy || ''} ${alerta.ubicacion || ''}`.toLowerCase();
+                    if (!bolsa.includes(textoBusqueda)) return false;
+                }
+                return true;
+            });
+
+            lista.forEach(m => {
+                const alerta = alertasPorMascota[m.id] || {};
+                const lat = alerta.lat ?? m.lat;
+                const lng = alerta.lng ?? m.lng;
+                m._lat = lat !== undefined ? Number(lat) : null;
+                m._lng = lng !== undefined ? Number(lng) : null;
+                if (ubicacionUsuario && Number.isFinite(m._lat) && Number.isFinite(m._lng)) {
+                    m._km = calcularKm(ubicacionUsuario.lat, ubicacionUsuario.lng, m._lat, m._lng);
+                } else {
+                    m._km = Infinity;
+                }
+            });
+
+            if (ubicacionUsuario) {
+                lista.sort((a, b) => a._km - b._km);
+            } else {
+                lista.sort((a, b) => {
+                    const fa = alertasPorMascota[a.id]?.fecha_activacion || a.fecha_creacion || 0;
+                    const fb = alertasPorMascota[b.id]?.fecha_activacion || b.fecha_creacion || 0;
+                    return new Date(fb) - new Date(fa);
+                });
+            }
+
+            return lista;
+        }
 
         function renderizarMuro() {
             const cont = document.getElementById('contenedor-lista');
@@ -614,24 +712,7 @@
                 return;
             }
 
-            const filtradas = mascotasPerdidas.filter(m => {
-                const esp = (m.especie || 'perro').toLowerCase();
-                if (filtroEspecie !== 'todos' && esp !== filtroEspecie) return false;
-
-                if (textoBusqueda) {
-                    const alerta = alertasPorMascota[m.id] || {};
-                    const bolsa = `${m.nombre || ''} ${m.raza || ''} ${m.codigo_bepy || ''} ${alerta.ubicacion || ''}`.toLowerCase();
-                    if (!bolsa.includes(textoBusqueda)) return false;
-                }
-                return true;
-            });
-
-            // Ordenar por alerta más reciente
-            filtradas.sort((a, b) => {
-                const fa = alertasPorMascota[a.id]?.fecha_activacion || a.fecha_creacion || 0;
-                const fb = alertasPorMascota[b.id]?.fecha_activacion || b.fecha_creacion || 0;
-                return new Date(fb) - new Date(fa);
-            });
+            const filtradas = obtenerFiltradas();
 
             if (filtradas.length === 0) {
                 cont.innerHTML = `
@@ -655,6 +736,10 @@
                     ? `<img src="${m.fotoBase64}" alt="${esc(m.nombre)}">`
                     : `<i class="fa-solid ${m.especie === 'gato' ? 'fa-cat' : 'fa-dog'}"></i>`;
 
+                const distHtml = (ubicacionUsuario && Number.isFinite(m._km))
+                    ? `<span class="badge-distancia"><i class="fa-solid fa-location-arrow"></i> ${m._km < 1 ? Math.round(m._km * 1000) + ' m' : m._km.toFixed(1) + ' km'}</span>`
+                    : '';
+
                 const alertaMedHtml = (m.alerta_medica && m.alerta_medica.trim() !== '')
                     ? `<div class="alerta-med-mini"><i class="fa-solid fa-notes-medical"></i> ${esc(m.alerta_medica)}</div>`
                     : '';
@@ -667,6 +752,7 @@
                         </div>
                         <div class="card-foto">
                             ${fotoHtml}
+                            ${distHtml}
                             <span class="badge-codigo">${esc(codigo || 'BEPY')}</span>
                         </div>
                         <div class="card-body">
@@ -698,10 +784,111 @@
             }).join('')}</div>`;
         }
 
+        // MAPA RADAR S.O.S.
+        window.toggleMapaSOS = function() {
+            mapaVisible = !mapaVisible;
+            document.getElementById('mapa-panel').classList.toggle('visible', mapaVisible);
+            document.getElementById('btn-toggle-mapa').classList.toggle('activo', mapaVisible);
+
+            if (mapaVisible) {
+                setTimeout(() => {
+                    if (!miMapa) {
+                        const centro = ubicacionUsuario ? [ubicacionUsuario.lat, ubicacionUsuario.lng] : [-36.5414, -56.7214];
+                        miMapa = L.map('mapa-sos').setView(centro, 11);
+                        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; OpenStreetMap',
+                            maxZoom: 19
+                        }).addTo(miMapa);
+                        capaRadar = L.layerGroup().addTo(miMapa);
+                    } else {
+                        miMapa.invalidateSize();
+                    }
+                    dibujarMapaSOS();
+                }, 80);
+            }
+        };
+
+        function dibujarMapaSOS() {
+            if (!capaRadar || !miMapa) return;
+            capaRadar.clearLayers();
+
+            if (ubicacionUsuario) {
+                const icYo = L.divIcon({
+                    html: '<i class="fa-solid fa-street-view" style="color:#0ea5e9; font-size:1.7rem;"></i>',
+                    className: 'pin-yo',
+                    iconSize: [24, 24]
+                });
+                L.marker([ubicacionUsuario.lat, ubicacionUsuario.lng], { icon: icYo }).addTo(capaRadar)
+                    .bindPopup('<b>Tu ubicación actual</b>');
+            }
+
+            const filtradas = obtenerFiltradas();
+            let conGps = 0;
+
+            filtradas.forEach(m => {
+                if (!Number.isFinite(m._lat) || !Number.isFinite(m._lng)) return;
+                conGps++;
+                const alerta = alertasPorMascota[m.id] || {};
+                const urlPerfil = `perfil-publico.html?id=${encodeURIComponent(m.codigo_bepy || '')}`;
+
+                // Radio aproximado de búsqueda (500 m)
+                L.circle([m._lat, m._lng], {
+                    color: '#ef4444',
+                    fillColor: '#ef4444',
+                    fillOpacity: 0.16,
+                    radius: 500
+                }).addTo(capaRadar);
+
+                const icSos = L.divIcon({
+                    html: '<i class="fa-solid fa-triangle-exclamation" style="color:#dc2626; font-size:1.75rem; text-shadow:0 2px 6px rgba(0,0,0,0.35);"></i>',
+                    className: 'pin-sos',
+                    iconSize: [28, 28]
+                });
+
+                L.marker([m._lat, m._lng], { icon: icSos }).addTo(capaRadar)
+                    .bindPopup(`
+                        <b style="color:#dc2626;">🚨 SE BUSCA: ${esc(m.nombre || 'Mascota')}</b><br>
+                        ${esc(alerta.ubicacion || 'Última ubicación GPS')}<br>
+                        <a href="${urlPerfil}" style="display:inline-block; margin-top:6px; color:#0284c7; font-weight:bold;">Abrir Chat S.O.S. →</a>
+                    `);
+            });
+
+            document.getElementById('mapa-sos-estado').textContent = conGps > 0
+                ? `${conGps} alerta(s) ubicada(s) en el mapa`
+                : 'Sin coordenadas GPS activas en este momento';
+        }
+
+        window.activarCercaDeMi = function() {
+            if (!navigator.geolocation) { mostrarToast("Tu navegador no permite geolocalización."); return; }
+            const btn = document.getElementById('btn-cerca-sos');
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Ubicando...';
+
+            navigator.geolocation.getCurrentPosition(
+                (pos) => {
+                    ubicacionUsuario = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+                    btn.classList.add('activo');
+                    btn.innerHTML = '<i class="fa-solid fa-location-crosshairs"></i> Ordenado por cercanía';
+                    renderizarMuro();
+                    if (!mapaVisible) window.toggleMapaSOS();
+                    else {
+                        miMapa.setView([ubicacionUsuario.lat, ubicacionUsuario.lng], 13);
+                        dibujarMapaSOS();
+                    }
+                    mostrarToast("Mostrando alertas más cercanas primero.");
+                },
+                () => {
+                    btn.innerHTML = '<i class="fa-solid fa-location-crosshairs"></i> Alertas cerca de mí';
+                    mostrarToast("No se otorgó permiso de GPS.");
+                },
+                { enableHighAccuracy: true, timeout: 10000 }
+            );
+        };
+
         // Filtros interactivos
         document.getElementById('input-busqueda').addEventListener('input', (e) => {
             textoBusqueda = e.target.value.trim().toLowerCase();
             renderizarMuro();
+            if (mapaVisible) dibujarMapaSOS();
         });
 
         document.querySelectorAll('.chip-btn').forEach(btn => {
@@ -710,6 +897,7 @@
                 btn.classList.add('activo');
                 filtroEspecie = btn.getAttribute('data-especie');
                 renderizarMuro();
+                if (mapaVisible) dibujarMapaSOS();
             });
         });
 
