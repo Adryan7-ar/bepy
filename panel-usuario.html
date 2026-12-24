@@ -3,9 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bepy - Mi Panel</title>
-    <meta name="theme-color" content="#54b2cc">
+    <title>Bepy | Mi Panel de Usuario</title>
+    <meta name="theme-color" content="#38b2ac">
+
+    <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+    <link rel="apple-touch-icon" sizes="192x192" href="icon-192.png">
     <link rel="manifest" href="manifest.json">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Quicksand:wght@600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <!-- LIBRERÍAS: QR Y EXPORTADOR PDF -->
@@ -14,11 +21,15 @@
 
     <style>
         :root {
-            --primary: #54b2cc;
-            --primary-dark: #3b95ae;
-            --dark: #1e3a40;
+            --primary: #38b2ac;
+            --primary-dark: #2c9c96;
+            --accent: #0ea5e9;
+            --gold: #f5b82e;
+            --dark: #0f172a;
+            --slate: #475569;
+            --muted: #64748b;
             --bg: #e2f4f2;
-            --success: #22c55e;
+            --success: #10b981;
             --warning: #f59e0b;
             --danger: #ef4444;
             --border: #e2e8f0;
@@ -27,7 +38,7 @@
         * { box-sizing: border-box; }
 
         body {
-            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
             background: var(--bg);
             color: var(--dark);
             margin: 0;
@@ -38,73 +49,86 @@
             min-height: 100vh;
         }
 
-        .panel-contenedor { width: 100%; max-width: 620px; }
+        h1, h2, h3, h4 { font-family: 'Quicksand', 'Plus Jakarta Sans', sans-serif; }
+
+        .panel-contenedor { width: 100%; max-width: 640px; }
 
         /* CABECERA */
         .cabecera {
             background: white;
-            padding: 18px 20px;
-            border-radius: 16px;
+            padding: 16px 20px;
+            border-radius: 20px;
             display: flex;
             justify-content: space-between;
             align-items: center;
             gap: 12px;
             flex-wrap: wrap;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            box-shadow: 0 8px 22px rgba(15, 23, 42, 0.06);
             border-top: 5px solid var(--primary);
             margin-bottom: 18px;
         }
-        .cabecera h2 { margin: 0; color: var(--primary); font-size: 1.45rem; }
+        .cabecera-marca { display: flex; align-items: center; gap: 12px; }
+        .cabecera-logo { height: 38px; width: auto; object-fit: contain; }
+        .cabecera h2 { margin: 0; color: var(--dark); font-size: 1.25rem; line-height: 1.1; }
+        .cabecera-sub { margin: 2px 0 0 0; font-size: 0.84rem; color: var(--muted); font-weight: 600; }
+
         .cabecera-acciones { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+
         .btn-ceo-atajo {
-            display: none;
-            background: #0f172a;
-            color: #fbbf24;
-            border: 1px solid #fbbf24;
+            background: var(--dark);
+            color: var(--gold);
+            border: 1.5px solid var(--gold);
             padding: 8px 12px;
-            border-radius: 8px;
+            border-radius: 12px;
             text-decoration: none;
-            font-weight: bold;
-            font-size: 0.85rem;
-        }
-        .btn-red-atajo {
-            background: #f0f9ff;
-            color: var(--primary-dark);
-            border: 1.5px solid #bae6fd;
-            padding: 8px 12px;
-            border-radius: 8px;
-            text-decoration: none;
-            font-weight: bold;
-            font-size: 0.85rem;
+            font-weight: 800;
+            font-size: 0.82rem;
             display: inline-flex;
             align-items: center;
             gap: 6px;
             transition: 0.2s;
         }
-        .btn-red-atajo:hover {
-            background: var(--primary);
-            color: white;
-            border-color: var(--primary);
-        }
-        .btn-salir {
-            background: transparent;
-            color: #ef4444;
-            border: 1px solid #ef4444;
-            padding: 8px 14px;
-            border-radius: 8px;
-            cursor: pointer;
-            font-weight: bold;
-            font-size: 0.85rem;
+        .btn-ceo-atajo:hover { background: var(--gold); color: var(--dark); }
+
+        .btn-red-atajo {
+            background: #f0fdfa;
+            color: var(--primary-dark);
+            border: 1.5px solid #99f6e4;
+            padding: 8px 13px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 0.84rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
             transition: 0.2s;
         }
-        .btn-salir:hover { background: #ef4444; color: white; }
+        .btn-red-atajo:hover { background: var(--primary); color: white; border-color: var(--primary); }
+
+        .btn-salir {
+            background: transparent;
+            color: var(--danger);
+            border: 1.5px solid #fecaca;
+            padding: 8px 13px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 800;
+            font-size: 0.84rem;
+            font-family: inherit;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: 0.2s;
+        }
+        .btn-salir:hover { background: var(--danger); color: white; border-color: var(--danger); }
 
         /* BANDEJA EN VIVO DE CHATS S.O.S. */
         #bandeja-chats-sos {
             display: none;
             background: white;
             border: 2px solid var(--danger);
-            border-radius: 18px;
+            border-radius: 20px;
             padding: 16px 18px;
             margin-bottom: 18px;
             box-shadow: 0 10px 25px rgba(239, 68, 68, 0.16);
@@ -119,23 +143,8 @@
             border-bottom: 1px solid #fee2e2;
             padding-bottom: 10px;
         }
-        .bandeja-header h3 {
-            margin: 0;
-            font-size: 1rem;
-            color: #b91c1c;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-        .pill-live-sos {
-            background: #fee2e2;
-            color: #dc2626;
-            font-size: 0.72rem;
-            font-weight: 800;
-            padding: 4px 10px;
-            border-radius: 99px;
-            text-transform: uppercase;
-        }
+        .bandeja-header h3 { margin: 0; font-size: 1rem; color: #b91c1c; display: flex; align-items: center; gap: 8px; }
+        .pill-live-sos { background: #fee2e2; color: #dc2626; font-size: 0.72rem; font-weight: 800; padding: 4px 10px; border-radius: 99px; text-transform: uppercase; }
         .chat-item-card {
             background: #fef2f2;
             border: 1px solid #fecaca;
@@ -151,36 +160,11 @@
         }
         .chat-item-card:last-child { margin-bottom: 0; }
         .chat-item-card:hover { background: #fee2e2; transform: translateY(-1px); }
-        .chat-item-card.resuelto {
-            background: #f8fafc;
-            border-color: var(--border);
-            opacity: 0.85;
-        }
+        .chat-item-card.resuelto { background: #f8fafc; border-color: var(--border); opacity: 0.85; }
         .chat-item-info { flex: 1; min-width: 0; }
-        .chat-item-titulo {
-            font-weight: 800;
-            font-size: 0.94rem;
-            color: var(--dark);
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            flex-wrap: wrap;
-        }
-        .chat-item-preview {
-            margin: 4px 0 0 0;
-            font-size: 0.84rem;
-            color: #475569;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-        .chat-item-meta {
-            display: flex;
-            flex-direction: column;
-            align-items: flex-end;
-            gap: 6px;
-            flex-shrink: 0;
-        }
+        .chat-item-titulo { font-weight: 800; font-size: 0.94rem; color: var(--dark); display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+        .chat-item-preview { margin: 4px 0 0 0; font-size: 0.84rem; color: var(--slate); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .chat-item-meta { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; flex-shrink: 0; }
         .badge-no-leidos {
             background: var(--danger);
             color: white;
@@ -195,28 +179,16 @@
             align-items: center;
             animation: latido 1.4s infinite;
         }
-        .btn-abrir-chat-mini {
-            background: var(--danger);
-            color: white;
-            border: none;
-            padding: 7px 12px;
-            border-radius: 9px;
-            font-size: 0.8rem;
-            font-weight: 700;
-            cursor: pointer;
-            font-family: inherit;
-        }
-        .chat-item-card.resuelto .btn-abrir-chat-mini {
-            background: #64748b;
-        }
+        .btn-abrir-chat-mini { background: var(--danger); color: white; border: none; padding: 7px 12px; border-radius: 10px; font-size: 0.8rem; font-weight: 700; cursor: pointer; font-family: inherit; }
+        .chat-item-card.resuelto .btn-abrir-chat-mini { background: var(--muted); }
 
         /* SEMÁFORO CLIMÁTICO DE PASEOS */
         .clima-widget {
             background: white;
-            border-radius: 16px;
+            border-radius: 20px;
             padding: 16px 18px;
             margin-bottom: 18px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05);
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -229,7 +201,7 @@
         .clima-icono {
             width: 46px;
             height: 46px;
-            border-radius: 12px;
+            border-radius: 14px;
             background: #ecfdf5;
             color: var(--success);
             display: flex;
@@ -240,32 +212,33 @@
         }
         .clima-widget.precaucion .clima-icono { background: #fffbeb; color: var(--warning); }
         .clima-widget.peligro .clima-icono { background: #fef2f2; color: var(--danger); }
-        .clima-info h4 { margin: 0 0 3px 0; font-size: 0.96rem; color: var(--dark); }
-        .clima-info p { margin: 0; font-size: 0.82rem; color: #64748b; line-height: 1.35; }
+        .clima-info h4 { margin: 0 0 3px 0; font-size: 0.98rem; color: var(--dark); }
+        .clima-info p { margin: 0; font-size: 0.83rem; color: var(--muted); line-height: 1.35; }
         .btn-gps {
             background: #f1f5f9;
             border: none;
-            color: #475569;
-            padding: 8px 10px;
-            border-radius: 8px;
+            color: var(--slate);
+            padding: 9px 12px;
+            border-radius: 12px;
             cursor: pointer;
-            font-size: 0.78rem;
+            font-size: 0.8rem;
             font-weight: 700;
             white-space: nowrap;
+            font-family: inherit;
         }
         .btn-gps:hover { background: #e2e8f0; color: var(--dark); }
 
-        /* ALERTAS PREVENTIVAS Y SOS */
+        /* ALERTAS PREVENTIVAS */
         #contenedor-alertas { margin-bottom: 16px; width: 100%; }
         .alerta-smart {
             background: #fffbeb;
             border-left: 5px solid var(--warning);
             padding: 14px 18px;
-            border-radius: 12px;
+            border-radius: 16px;
             display: flex;
             align-items: center;
             gap: 14px;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
             margin-bottom: 10px;
             animation: slideDown 0.4s ease-out;
         }
@@ -273,15 +246,15 @@
         .alerta-icono { font-size: 1.6rem; color: var(--warning); }
         .alerta-smart.critica .alerta-icono { color: var(--danger); animation: latido 1.5s infinite; }
         .alerta-texto h4 { margin: 0 0 3px 0; color: var(--dark); font-size: 1rem; }
-        .alerta-texto p { margin: 0; color: #475569; font-size: 0.88rem; }
+        .alerta-texto p { margin: 0; color: var(--slate); font-size: 0.88rem; }
         @keyframes slideDown { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
         @keyframes latido { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.15); } }
 
         /* CREDENCIAL WALLET */
         .credencial-wallet {
             background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
-            border-radius: 20px;
-            box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+            border-radius: 24px;
+            box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
             overflow: hidden;
             position: relative;
             border: 1px solid var(--border);
@@ -290,7 +263,7 @@
         }
         .credencial-wallet:hover { transform: translateY(-3px); }
         .credencial-header {
-            background: linear-gradient(90deg, var(--primary), #2ab7a9);
+            background: linear-gradient(90deg, var(--primary), var(--accent));
             color: white;
             padding: 20px;
             display: flex;
@@ -310,7 +283,7 @@
             align-items: center;
             font-size: 2.3rem;
             color: #94a3b8;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
             overflow: hidden;
             flex-shrink: 0;
         }
@@ -320,24 +293,24 @@
         .info-principal p { margin: 0; opacity: 0.92; font-size: 0.92rem; text-transform: capitalize; }
 
         .status-badge {
-            background: rgba(255,255,255,0.22);
+            background: rgba(255, 255, 255, 0.22);
             backdrop-filter: blur(5px);
             padding: 5px 12px;
             border-radius: 20px;
             font-size: 0.78rem;
-            font-weight: bold;
+            font-weight: 800;
             display: flex;
             align-items: center;
             gap: 7px;
         }
-        .punto-verde { width: 10px; height: 10px; background: var(--success); border-radius: 50%; box-shadow: 0 0 8px var(--success); }
+        .punto-verde { width: 10px; height: 10px; background: #4ade80; border-radius: 50%; box-shadow: 0 0 8px #4ade80; }
         .punto-rojo { width: 10px; height: 10px; background: var(--danger); border-radius: 50%; box-shadow: 0 0 8px var(--danger); animation: latido 1s infinite; }
 
         .credencial-body { padding: 18px 20px; }
         .grid-datos { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-        .dato-item { background: #f1f5f9; padding: 11px 12px; border-radius: 10px; }
-        .dato-item label { display: block; font-size: 0.72rem; color: #64748b; text-transform: uppercase; font-weight: bold; margin-bottom: 3px; }
-        .dato-item span { font-size: 0.94rem; font-weight: 600; color: var(--dark); text-transform: capitalize; }
+        .dato-item { background: #f1f5f9; padding: 11px 13px; border-radius: 14px; }
+        .dato-item label { display: block; font-size: 0.72rem; color: var(--muted); text-transform: uppercase; font-weight: 800; margin-bottom: 3px; }
+        .dato-item span { font-size: 0.94rem; font-weight: 700; color: var(--dark); text-transform: capitalize; }
 
         .credencial-footer {
             border-top: 1px solid var(--border);
@@ -349,19 +322,13 @@
             gap: 12px;
             flex-wrap: wrap;
         }
-        .qr-link {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            text-decoration: none;
-            color: inherit;
-        }
+        .qr-link { display: flex; align-items: center; gap: 12px; text-decoration: none; color: inherit; }
         .qr-caja {
             width: 62px;
             height: 62px;
             background: white;
             padding: 5px;
-            border-radius: 8px;
+            border-radius: 10px;
             border: 1px solid #cbd5e1;
             display: flex;
             justify-content: center;
@@ -374,43 +341,36 @@
             color: white;
             border: none;
             padding: 11px 16px;
-            border-radius: 10px;
-            font-weight: bold;
+            border-radius: 12px;
+            font-weight: 800;
             cursor: pointer;
             transition: 0.2s;
             display: flex;
             align-items: center;
             gap: 7px;
             font-size: 0.88rem;
+            font-family: inherit;
         }
-        .btn-ver-libreta:hover { background: #2d5059; }
+        .btn-ver-libreta:hover { background: #1e293b; }
 
         /* MODO SOS */
         .credencial-sos { border: 3px solid var(--danger) !important; box-shadow: 0 0 25px rgba(239, 68, 68, 0.35) !important; }
         .credencial-sos .credencial-header { background: linear-gradient(90deg, #ef4444, #b91c1c) !important; }
-        .banner-perdido {
-            background: var(--danger);
-            color: white;
-            text-align: center;
-            font-weight: bold;
-            padding: 10px;
-            font-size: 0.98rem;
-            text-transform: uppercase;
-            letter-spacing: 1.5px;
-        }
+        .banner-perdido { background: var(--danger); color: white; text-align: center; font-weight: 800; padding: 10px; font-size: 0.95rem; text-transform: uppercase; letter-spacing: 1.4px; }
         .btn-sos {
             background: #fee2e2;
             color: var(--danger);
             border: 1px solid #f87171;
             padding: 11px 14px;
-            border-radius: 10px;
-            font-weight: bold;
+            border-radius: 12px;
+            font-weight: 800;
             cursor: pointer;
             transition: 0.2s;
             display: flex;
             align-items: center;
             gap: 7px;
             font-size: 0.88rem;
+            font-family: inherit;
         }
         .btn-sos:hover { background: var(--danger); color: white; }
         .btn-cancelar-sos {
@@ -418,11 +378,12 @@
             color: white;
             border: none;
             width: 100%;
-            padding: 12px;
-            border-radius: 10px;
-            font-weight: bold;
+            padding: 13px;
+            border-radius: 12px;
+            font-weight: 800;
             margin-top: 15px;
             cursor: pointer;
+            font-family: inherit;
         }
 
         .btn-nueva-mascota {
@@ -431,27 +392,28 @@
             color: white;
             border: none;
             padding: 15px;
-            border-radius: 14px;
-            font-size: 1.05rem;
-            font-weight: bold;
+            border-radius: 16px;
+            font-size: 1.02rem;
+            font-weight: 800;
             cursor: pointer;
             display: flex;
             justify-content: center;
             align-items: center;
             gap: 10px;
             margin-bottom: 18px;
-            box-shadow: 0 6px 18px rgba(84, 178, 204, 0.35);
+            box-shadow: 0 8px 20px rgba(56, 178, 172, 0.32);
             transition: 0.2s;
+            font-family: inherit;
         }
-        .btn-nueva-mascota:hover { background: var(--primary-dark); }
+        .btn-nueva-mascota:hover { background: var(--primary-dark); transform: translateY(-1px); }
 
         /* MODALES GENERALES */
         .modal-overlay {
             display: none;
             position: fixed;
             inset: 0;
-            background: rgba(0,0,0,0.7);
-            backdrop-filter: blur(4px);
+            background: rgba(15, 23, 42, 0.72);
+            backdrop-filter: blur(5px);
             justify-content: center;
             align-items: center;
             z-index: 1000;
@@ -460,11 +422,11 @@
         .modal-content {
             background: white;
             padding: 25px;
-            border-radius: 20px;
+            border-radius: 24px;
             width: 100%;
             max-width: 460px;
             position: relative;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
             max-height: 88vh;
             overflow-y: auto;
         }
@@ -472,14 +434,17 @@
             position: absolute;
             top: 14px;
             right: 16px;
-            background: none;
+            background: #f1f5f9;
             border: none;
-            font-size: 1.5rem;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            font-size: 1.1rem;
             cursor: pointer;
-            color: #94a3b8;
+            color: var(--slate);
         }
 
-        /* ================= MODAL CHAT S.O.S. DUEÑO ================= */
+        /* MODAL CHAT S.O.S. DUEÑO */
         .chat-overlay {
             display: none;
             position: fixed;
@@ -492,22 +457,20 @@
             padding: 12px;
         }
         .chat-overlay.abierto { display: flex; }
-
         .chat-box {
             width: 100%;
             max-width: 460px;
             height: 86vh;
             max-height: 680px;
             background: white;
-            border-radius: 22px;
+            border-radius: 24px;
             overflow: hidden;
             display: flex;
             flex-direction: column;
-            box-shadow: 0 25px 50px rgba(0,0,0,0.35);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.35);
         }
-
         .chat-header {
-            background: linear-gradient(135deg, #0f172a 0%, #1e3a40 100%);
+            background: linear-gradient(135deg, #0f172a 0%, #132a3e 100%);
             color: white;
             padding: 16px 18px;
             display: flex;
@@ -518,152 +481,36 @@
         }
         .chat-header h3 { margin: 0; font-size: 1.05rem; display: flex; align-items: center; gap: 8px; }
         .chat-header p { margin: 3px 0 0 0; font-size: 0.78rem; color: #cbd5e1; }
-
-        .dot-live {
-            width: 9px;
-            height: 9px;
-            border-radius: 50%;
-            background: #4ade80;
-            display: inline-block;
-            box-shadow: 0 0 8px #4ade80;
-        }
-
-        .btn-cerrar-chat {
-            background: rgba(255,255,255,0.15);
-            border: none;
-            color: white;
-            width: 34px;
-            height: 34px;
-            border-radius: 50%;
-            cursor: pointer;
-            font-size: 1.05rem;
-            flex-shrink: 0;
-        }
-
-        .chat-mensajes {
-            flex: 1;
-            overflow-y: auto;
-            padding: 16px 14px;
-            background: #f1f5f9;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-
-        .msg-burbuja {
-            max-width: 82%;
-            padding: 10px 13px;
-            border-radius: 16px;
-            font-size: 0.92rem;
-            line-height: 1.42;
-            word-break: break-word;
-            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
-        }
-        .msg-dueno {
-            align-self: flex-end;
-            background: var(--dark);
-            color: white;
-            border-bottom-right-radius: 4px;
-        }
-        .msg-rescatista {
-            align-self: flex-start;
-            background: white;
-            color: var(--dark);
-            border: 1px solid var(--border);
-            border-bottom-left-radius: 4px;
-        }
-        .msg-autor {
-            display: block;
-            font-size: 0.7rem;
-            font-weight: 800;
-            text-transform: uppercase;
-            margin-bottom: 4px;
-            opacity: 0.72;
-        }
-        .msg-hora {
-            display: block;
-            font-size: 0.68rem;
-            opacity: 0.65;
-            margin-top: 5px;
-            text-align: right;
-        }
-
-        .btn-mapa-link {
-            display: inline-flex;
-            align-items: center;
-            gap: 7px;
-            margin-top: 7px;
-            background: #0ea5e9;
-            color: white !important;
-            text-decoration: none;
-            padding: 8px 12px;
-            border-radius: 10px;
-            font-size: 0.82rem;
-            font-weight: 700;
-        }
-
-        .chat-footer {
-            background: white;
-            border-top: 1px solid var(--border);
-            padding: 10px 12px 12px 12px;
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-        }
-
-        .btn-gps-chat {
-            width: 100%;
-            background: #f0f9ff;
-            color: #0284c7;
-            border: 1px solid #bae6fd;
-            padding: 8px 12px;
-            border-radius: 10px;
-            font-weight: 700;
-            font-size: 0.82rem;
-            cursor: pointer;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 8px;
-            font-family: inherit;
-        }
-        .btn-gps-chat:hover { background: #e0f2fe; }
-
+        .dot-live { width: 9px; height: 9px; border-radius: 50%; background: #4ade80; display: inline-block; box-shadow: 0 0 8px #4ade80; }
+        .btn-cerrar-chat { background: rgba(255, 255, 255, 0.15); border: none; color: white; width: 34px; height: 34px; border-radius: 50%; cursor: pointer; font-size: 1.05rem; flex-shrink: 0; }
+        .chat-mensajes { flex: 1; overflow-y: auto; padding: 16px 14px; background: #f1f5f9; display: flex; flex-direction: column; gap: 10px; }
+        .msg-burbuja { max-width: 82%; padding: 10px 13px; border-radius: 16px; font-size: 0.92rem; line-height: 1.42; word-break: break-word; box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06); }
+        .msg-dueno { align-self: flex-end; background: var(--dark); color: white; border-bottom-right-radius: 4px; }
+        .msg-rescatista { align-self: flex-start; background: white; color: var(--dark); border: 1px solid var(--border); border-bottom-left-radius: 4px; }
+        .msg-autor { display: block; font-size: 0.7rem; font-weight: 800; text-transform: uppercase; margin-bottom: 4px; opacity: 0.72; }
+        .msg-hora { display: block; font-size: 0.68rem; opacity: 0.65; margin-top: 5px; text-align: right; }
+        .btn-mapa-link { display: inline-flex; align-items: center; gap: 7px; margin-top: 7px; background: var(--accent); color: white !important; text-decoration: none; padding: 8px 12px; border-radius: 10px; font-size: 0.82rem; font-weight: 700; }
+        .chat-footer { background: white; border-top: 1px solid var(--border); padding: 10px 12px 12px 12px; display: flex; flex-direction: column; gap: 8px; }
+        .btn-gps-chat { width: 100%; background: #f0fdfa; color: var(--primary-dark); border: 1px solid #99f6e4; padding: 8px 12px; border-radius: 12px; font-weight: 700; font-size: 0.82rem; cursor: pointer; display: flex; justify-content: center; align-items: center; gap: 8px; font-family: inherit; }
+        .btn-gps-chat:hover { background: #ccfbf1; }
         .chat-input-row { display: flex; gap: 8px; }
-        .chat-input-row input {
-            flex: 1;
-            padding: 12px 14px;
-            border: 1.5px solid #cbd5e1;
-            border-radius: 12px;
-            font-size: 0.94rem;
-            outline: none;
-            font-family: inherit;
-        }
+        .chat-input-row input { flex: 1; padding: 12px 14px; border: 1.5px solid #cbd5e1; border-radius: 12px; font-size: 0.94rem; outline: none; font-family: inherit; }
         .chat-input-row input:focus { border-color: var(--primary); }
-
-        .btn-enviar-chat {
-            background: var(--primary);
-            color: white;
-            border: none;
-            padding: 0 18px;
-            border-radius: 12px;
-            cursor: pointer;
-            font-size: 1.05rem;
-        }
+        .btn-enviar-chat { background: var(--primary); color: white; border: none; padding: 0 18px; border-radius: 12px; cursor: pointer; font-size: 1.05rem; }
         .btn-enviar-chat:hover { background: var(--primary-dark); }
         .btn-enviar-chat:disabled { opacity: 0.5; cursor: not-allowed; }
 
         /* LIBRETA Y CERTIFICADO */
         .libreta-header { text-align: center; margin-bottom: 18px; border-bottom: 2px solid var(--border); padding-bottom: 14px; }
         .libreta-header h3 { margin: 0; color: var(--dark); font-size: 1.45rem; }
-        .libreta-header p { margin: 5px 0 0 0; color: #64748b; font-size: 0.9rem; }
+        .libreta-header p { margin: 5px 0 0 0; color: var(--muted); font-size: 0.9rem; }
         .btn-emitir-pdf {
-            background: #f0f9ff;
-            color: #0284c7;
-            border: 2px solid #0ea5e9;
+            background: #f0fdfa;
+            color: var(--primary-dark);
+            border: 2px solid var(--primary);
             padding: 12px 15px;
-            border-radius: 10px;
-            font-weight: bold;
+            border-radius: 12px;
+            font-weight: 800;
             cursor: pointer;
             width: 100%;
             margin-bottom: 18px;
@@ -672,16 +519,16 @@
             align-items: center;
             gap: 10px;
             transition: 0.2s;
+            font-family: inherit;
         }
-        .btn-emitir-pdf:hover { background: #0ea5e9; color: white; }
-
-        .timeline-box { background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin-bottom: 14px; }
+        .btn-emitir-pdf:hover { background: var(--primary); color: white; }
+        .timeline-box { background: #f8fafc; border: 1px solid var(--border); border-radius: 16px; padding: 14px; margin-bottom: 14px; }
         .timeline-box h4 { margin: 0 0 10px 0; color: var(--primary-dark); border-bottom: 1px solid #cbd5e1; padding-bottom: 6px; font-size: 0.98rem; }
-        .registro-item { background: white; padding: 12px; border-radius: 8px; border: 1px solid var(--border); margin-bottom: 10px; border-left: 4px solid var(--primary); }
+        .registro-item { background: white; padding: 12px; border-radius: 12px; border: 1px solid var(--border); margin-bottom: 10px; border-left: 4px solid var(--primary); }
         .registro-item.vacuna { border-left-color: var(--success); }
-        .registro-item .fecha { font-size: 0.75rem; color: #94a3b8; font-weight: bold; margin-bottom: 3px; display: block; }
-        .registro-item .titulo { font-size: 0.95rem; font-weight: bold; color: var(--dark); margin: 0 0 4px 0; }
-        .registro-item .detalle { font-size: 0.85rem; color: #475569; margin: 0; line-height: 1.4; }
+        .registro-item .fecha { font-size: 0.75rem; color: #94a3b8; font-weight: 700; margin-bottom: 3px; display: block; }
+        .registro-item .titulo { font-size: 0.95rem; font-weight: 800; color: var(--dark); margin: 0 0 4px 0; }
+        .registro-item .detalle { font-size: 0.85rem; color: var(--slate); margin: 0; line-height: 1.4; }
 
         /* WIZARD */
         .progreso-container { width: 100%; background: #e2e8f0; border-radius: 10px; height: 8px; margin-bottom: 22px; overflow: hidden; }
@@ -690,24 +537,24 @@
         .paso-wizard.activo { display: block; }
         @keyframes fadeIn { from { opacity: 0; transform: translateX(10px); } to { opacity: 1; transform: translateX(0); } }
         .opciones-visuales { display: flex; gap: 12px; margin-bottom: 18px; }
-        .opcion-card { flex: 1; border: 2px solid var(--border); border-radius: 12px; padding: 14px; text-align: center; cursor: pointer; color: #64748b; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+        .opcion-card { flex: 1; border: 2px solid var(--border); border-radius: 14px; padding: 14px; text-align: center; cursor: pointer; color: var(--muted); display: flex; flex-direction: column; align-items: center; gap: 6px; transition: 0.2s; }
         .opcion-card i { font-size: 1.5rem; }
-        .opcion-card.seleccionado { border-color: var(--primary); background: #f0f9fa; color: var(--primary-dark); }
-        .input-form { width: 100%; padding: 13px; margin: 6px 0 14px 0; border: 2px solid var(--border); border-radius: 10px; font-size: 0.98rem; font-family: inherit; outline: none; }
+        .opcion-card.seleccionado { border-color: var(--primary); background: #f0fdfa; color: var(--primary-dark); }
+        .input-form { width: 100%; padding: 13px; margin: 6px 0 14px 0; border: 2px solid var(--border); border-radius: 12px; font-size: 0.96rem; font-family: inherit; outline: none; }
         .input-form:focus { border-color: var(--primary); }
         .wizard-botones { display: flex; justify-content: space-between; gap: 12px; margin-top: 10px; }
-        .btn-wizard { flex: 1; padding: 13px; border-radius: 10px; font-weight: bold; cursor: pointer; border: none; font-size: 0.96rem; }
+        .btn-wizard { flex: 1; padding: 13px; border-radius: 12px; font-weight: 800; cursor: pointer; border: none; font-size: 0.95rem; font-family: inherit; }
         .btn-siguiente { background: var(--primary); color: white; }
-        .btn-atras { background: #f1f5f9; color: #475569; }
+        .btn-atras { background: #f1f5f9; color: var(--slate); }
         .btn-finalizar { background: var(--success); color: white; }
-        .foto-upload-box { border: 2px dashed #cbd5e1; border-radius: 12px; padding: 18px; text-align: center; cursor: pointer; margin-bottom: 18px; position: relative; background: #f8fafc; }
+        .foto-upload-box { border: 2px dashed #cbd5e1; border-radius: 14px; padding: 18px; text-align: center; cursor: pointer; margin-bottom: 18px; position: relative; background: #f8fafc; }
         .foto-upload-box input[type="file"] { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
 
         /* PLANTILLA PDF OFICIAL (OFF-SCREEN) */
         #contenedor-plantilla { position: absolute; top: -9999px; left: 0; z-index: -1000; }
         #plantilla-pdf { width: 794px; background: white; padding: 40px 50px; color: black; font-family: 'Helvetica', Arial, sans-serif; }
         .pdf-header { text-align: center; border-bottom: 4px solid #0f172a; padding-bottom: 20px; margin-bottom: 30px; }
-        .pdf-title { font-size: 32px; color: #0ea5e9; font-weight: 900; margin: 0; letter-spacing: 3px; }
+        .pdf-title { font-size: 32px; color: #38b2ac; font-weight: 900; margin: 0; letter-spacing: 3px; }
         .pdf-subtitle { font-size: 13px; color: #64748b; margin: 5px 0 0 0; font-weight: bold; letter-spacing: 1px; }
         .pdf-row { display: flex; justify-content: space-between; margin-bottom: 25px; gap: 20px; }
         .pdf-col { flex: 1; }
@@ -737,23 +584,24 @@
 <body>
 
     <div class="panel-contenedor">
-        <!-- CABECERA -->
+        <!-- CABECERA LIMPIA (SIN BOTONES DUPLICADOS NI ENLACE CEO EN EL HTML) -->
         <div class="cabecera">
-            <div>
-                <h2>Bepy 🐾</h2>
-                <p id="saludo-usuario" style="margin: 4px 0 0 0; font-size: 0.88rem; color: #64748b;">Mi Panel de Usuario</p>
+            <div class="cabecera-marca">
+                <a href="index.html" title="Ir al inicio">
+                    <img src="logo-bepy.png" alt="Bepy" class="cabecera-logo" onerror="this.style.display='none'">
+                </a>
+                <div>
+                    <h2>Mi Panel</h2>
+                    <p id="saludo-usuario" class="cabecera-sub">Cargando perfil...</p>
+                </div>
             </div>
-            <div class="cabecera-acciones">
-                <a href="panel-admin.html" id="btn-ceo-atajo" class="btn-ceo-atajo"><i class="fa-solid fa-chess-king"></i> Panel CEO</a>
-                <div class="cabecera-acciones">
+            <div class="cabecera-acciones" id="cabecera-acciones">
                 <a href="red.html" class="btn-red-atajo"><i class="fa-solid fa-store"></i> Red y Adopciones</a>
-                <a href="panel-admin.html" id="btn-ceo-atajo" class="btn-ceo-atajo"><i class="fa-solid fa-chess-king"></i> Panel CEO</a>
-                <button id="btn-salir" class="btn-salir">Cerrar Sesión</button>
+                <button id="btn-salir" class="btn-salir"><i class="fa-solid fa-right-from-bracket"></i> Cerrar Sesión</button>
             </div>
-                
         </div>
 
-        <!-- BANDEJA EN VIVO DE CHATS S.O.S. (APARECE AUTOMÁTICAMENTE SI ALGUIEN ESCANEA EL QR Y ESCRIBE) -->
+        <!-- BANDEJA EN VIVO DE CHATS S.O.S. -->
         <div id="bandeja-chats-sos">
             <div class="bandeja-header">
                 <h3><i class="fa-solid fa-comments"></i> Avisos de Reencuentro S.O.S.</h3>
@@ -762,7 +610,7 @@
             <div id="lista-chats-sos"></div>
         </div>
 
-        <!-- SEMÁFORO DE PASEOS (CLIMA EN VIVO SIN API KEY) -->
+        <!-- SEMÁFORO DE PASEOS (CLIMA EN VIVO) -->
         <div class="clima-widget" id="clima-widget">
             <div class="clima-izq">
                 <div class="clima-icono" id="clima-icono"><i class="fa-solid fa-cloud-sun"></i></div>
@@ -786,7 +634,7 @@
 
         <!-- CREDENCIALES WALLET -->
         <div id="contenedor-credenciales">
-            <p style="text-align: center; color: #64748b;"><i class="fa-solid fa-circle-notch fa-spin"></i> Sincronizando tus mascotas...</p>
+            <p style="text-align: center; color: var(--muted);"><i class="fa-solid fa-circle-notch fa-spin"></i> Sincronizando tus mascotas...</p>
         </div>
     </div>
 
@@ -823,8 +671,8 @@
             <button class="btn-cerrar-modal" onclick="document.getElementById('modal-sos').style.display='none'"><i class="fa-solid fa-xmark"></i></button>
             <i class="fa-solid fa-triangle-exclamation" style="font-size: 3.5rem; color: var(--danger); margin-bottom: 12px;"></i>
             <h3 style="color: var(--danger); margin-top: 0; font-size: 1.45rem;">Activar Alerta S.O.S.</h3>
-            <p style="color: #475569; margin-bottom: 8px;">¿Querés reportar a <b id="sos-nombre-mascota">tu mascota</b> como perdida?</p>
-            <p style="font-size: 0.84rem; color: #64748b; margin-bottom: 18px;">Su perfil público QR pasará automáticamente a modo rojo con Chat S.O.S. anónimo para que quien la encuentre te avise al instante.</p>
+            <p style="color: var(--slate); margin-bottom: 8px;">¿Querés reportar a <b id="sos-nombre-mascota">tu mascota</b> como perdida?</p>
+            <p style="font-size: 0.84rem; color: var(--muted); margin-bottom: 18px;">Su perfil público QR pasará automáticamente a modo rojo con Chat S.O.S. anónimo para que quien la encuentre te avise al instante.</p>
 
             <div style="text-align: left;">
                 <label style="font-size: 0.84rem; font-weight: bold; color: var(--dark);">Última ubicación conocida (Barrio / Ciudad):</label>
@@ -874,7 +722,7 @@
 
             <div class="paso-wizard activo" id="paso-1">
                 <h3 style="margin:0 0 5px 0;">Perfil de tu mascota</h3>
-                <p style="color:#64748b; font-size:0.9rem; margin-bottom:15px;">¿A quién vamos a registrar hoy?</p>
+                <p style="color:var(--muted); font-size:0.9rem; margin-bottom:15px;">¿A quién vamos a registrar hoy?</p>
                 <div class="opciones-visuales" id="grupo-especie">
                     <div class="opcion-card seleccionado" data-valor="perro" onclick="seleccionarOpcion(this, 'especie')"><i class="fa-solid fa-dog"></i><strong>Perro</strong></div>
                     <div class="opcion-card" data-valor="gato" onclick="seleccionarOpcion(this, 'especie')"><i class="fa-solid fa-cat"></i><strong>Gato</strong></div>
@@ -882,7 +730,7 @@
                 <input type="hidden" id="mascota-especie" value="perro">
                 <div class="foto-upload-box">
                     <input type="file" id="mascota-foto" accept="image/*">
-                    <div id="preview-text"><i class="fa-solid fa-camera" style="font-size: 2rem; color: #94a3b8;"></i><p style="margin: 6px 0 0 0; color: #64748b;">Subir foto (opcional)</p></div>
+                    <div id="preview-text"><i class="fa-solid fa-camera" style="font-size: 2rem; color: #94a3b8;"></i><p style="margin: 6px 0 0 0; color: var(--muted);">Subir foto (opcional)</p></div>
                     <div id="preview-container" style="display: none;"><img id="foto-preview" style="width:95px; height:95px; border-radius:50%; object-fit:cover;"></div>
                 </div>
                 <button class="btn-wizard btn-siguiente" style="width:100%;" onclick="cambiarPaso(1)">Siguiente</button>
@@ -923,7 +771,7 @@
     <div id="contenedor-plantilla">
         <div id="plantilla-pdf">
             <div class="pdf-header">
-                <h1 class="pdf-title">BEPY GLOBAL</h1>
+                <h1 class="pdf-title">BEPY • ECOSISTEMA DE CUIDADO ANIMAL</h1>
                 <p class="pdf-subtitle">CERTIFICADO SANITARIO DIGITAL UNIFICADO • REPÚBLICA ARGENTINA</p>
             </div>
 
@@ -935,7 +783,7 @@
                             <div class="pdf-data-row"><div class="pdf-data-label">Nombre</div><div class="pdf-data-value" id="pdf-nombre">--</div></div>
                             <div class="pdf-data-row"><div class="pdf-data-label">Especie / Raza</div><div class="pdf-data-value" id="pdf-raza">--</div></div>
                             <div class="pdf-data-row"><div class="pdf-data-label">Edad / Peso</div><div class="pdf-data-value" id="pdf-edadpeso">--</div></div>
-                            <div class="pdf-data-row"><div class="pdf-data-label">Código Bepy Único</div><div class="pdf-data-value" id="pdf-codigo" style="color:#0ea5e9;">--</div></div>
+                            <div class="pdf-data-row"><div class="pdf-data-label">Código Bepy Único</div><div class="pdf-data-value" id="pdf-codigo" style="color:#38b2ac;">--</div></div>
                         </div>
                     </div>
                     <div class="pdf-section">
@@ -1016,7 +864,6 @@
         let datosMascotaAbierta = null;
         let vacunasParaPDF = [];
 
-        // Variables del Chat S.O.S.
         let chatsMap = {};
         let chatAbiertoId = null;
         let unsubListaChats = null;
@@ -1032,8 +879,7 @@
 
         function formatearHora(iso) {
             if (!iso) return '';
-            const d = new Date(iso);
-            return d.toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit' });
+            return new Date(iso).toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit' });
         }
 
         // ==========================================
@@ -1050,15 +896,27 @@
                 const snap = await getDoc(doc(db, "usuarios", user.uid));
                 if (snap.exists()) {
                     perfilUsuarioDoc = snap.data();
-                    if (perfilUsuarioDoc.nombre) {
-                        document.getElementById('saludo-usuario').innerText = `Hola, ${perfilUsuarioDoc.nombre}`;
-                    }
+                    document.getElementById('saludo-usuario').innerText = perfilUsuarioDoc.nombre
+                        ? `Hola, ${perfilUsuarioDoc.nombre}`
+                        : (user.email || 'Mi Panel de Usuario');
+
+                    // Solo inyecta el atajo CEO si Firestore confirma rol admin/ceo
                     const rol = (perfilUsuarioDoc.rol || '').toLowerCase().trim();
-                    if (rol === 'admin' || rol === 'ceo') {
-                        document.getElementById('btn-ceo-atajo').style.display = 'inline-block';
+                    if ((rol === 'admin' || rol === 'ceo') && !document.getElementById('btn-ceo-atajo')) {
+                        const acciones = document.getElementById('cabecera-acciones');
+                        const linkCeo = document.createElement('a');
+                        linkCeo.id = 'btn-ceo-atajo';
+                        linkCeo.href = 'panel-admin.html';
+                        linkCeo.className = 'btn-ceo-atajo';
+                        linkCeo.innerHTML = '<i class="fa-solid fa-chess-king"></i> Panel CEO';
+                        acciones.prepend(linkCeo);
                     }
+                } else {
+                    document.getElementById('saludo-usuario').innerText = user.email || 'Mi Panel de Usuario';
                 }
-            } catch (e) { console.warn("No se pudo leer ficha de usuario:", e); }
+            } catch (e) {
+                console.warn("No se pudo leer ficha de usuario:", e);
+            }
 
             cargarClima(-36.5414, -56.6975, "Costa Atlántica");
             cargarMisMascotas();
@@ -1096,7 +954,6 @@
                     chats.push(data);
                 });
 
-                // Priorizar chats activos arriba y ordenar por más reciente
                 chats.sort((a, b) => {
                     if (a.estado !== b.estado) return a.estado === 'activo' ? -1 : 1;
                     return new Date(b.actualizado_en || 0) - new Date(a.actualizado_en || 0);
@@ -1137,14 +994,10 @@
             document.getElementById('chat-dueno-sub').innerText = `Hablando con: ${chat.rescatista_nombre || 'Rescatista Anónimo'}`;
             document.getElementById('modal-chat-dueno').classList.add('abierto');
 
-            // Marcar mensajes como leídos
             if (Number(chat.no_leidos_dueño || 0) > 0) {
-                try {
-                    await updateDoc(doc(db, "chats_sos", chatId), { no_leidos_dueño: 0 });
-                } catch (e) { console.warn(e); }
+                try { await updateDoc(doc(db, "chats_sos", chatId), { no_leidos_dueño: 0 }); } catch (e) {}
             }
 
-            // Escuchar mensajes en vivo
             if (unsubChatMensajes) unsubChatMensajes();
             const cont = document.getElementById('chat-dueno-mensajes');
             cont.innerHTML = `<p style="text-align:center; color:#64748b;"><i class="fa-solid fa-spinner fa-spin"></i> Cargando mensajes...</p>`;
@@ -1182,10 +1035,8 @@
 
                 cont.scrollTop = cont.scrollHeight;
 
-                // Si entra un mensaje mientras tengo el chat abierto, mantener no leídos en 0
                 if (chatsMap[chatId] && Number(chatsMap[chatId].no_leidos_dueño || 0) > 0) {
-                    try { await updateDoc(doc(db, "chats_sos", chatId), { no_leidos_dueño: 0 }); }
-                    catch (e) {}
+                    try { await updateDoc(doc(db, "chats_sos", chatId), { no_leidos_dueño: 0 }); } catch (e) {}
                 }
             });
         };
@@ -1205,16 +1056,8 @@
             const ahoraISO = new Date().toISOString();
             const nombreDueno = perfilUsuarioDoc?.nombre || 'Dueño/a';
 
-            const payloadMsg = {
-                remitente: 'dueño',
-                autor_nombre: nombreDueno,
-                texto,
-                fecha: ahoraISO
-            };
-            if (coords) {
-                payloadMsg.lat = coords.lat;
-                payloadMsg.lng = coords.lng;
-            }
+            const payloadMsg = { remitente: 'dueño', autor_nombre: nombreDueno, texto, fecha: ahoraISO };
+            if (coords) { payloadMsg.lat = coords.lat; payloadMsg.lng = coords.lng; }
 
             await addDoc(collection(db, "chats_sos", chatAbiertoId, "mensajes"), payloadMsg);
             await updateDoc(doc(db, "chats_sos", chatAbiertoId), {
@@ -1233,7 +1076,6 @@
 
             const btn = document.getElementById('btn-dueno-enviar');
             btn.disabled = true;
-
             try {
                 input.value = '';
                 await enviarRespuestaDueno(texto);
@@ -1248,11 +1090,7 @@
         });
 
         document.getElementById('btn-dueno-gps').addEventListener('click', () => {
-            if (!navigator.geolocation || !chatAbiertoId) {
-                alert("Tu navegador no soporta ubicación GPS.");
-                return;
-            }
-
+            if (!navigator.geolocation || !chatAbiertoId) { alert("Tu navegador no soporta ubicación GPS."); return; }
             const btn = document.getElementById('btn-dueno-gps');
             const textoOriginal = btn.innerHTML;
             btn.disabled = true;
@@ -1324,10 +1162,7 @@
         }
 
         window.actualizarClimaGPS = function() {
-            if (!navigator.geolocation) {
-                alert("Tu navegador no soporta ubicación GPS.");
-                return;
-            }
+            if (!navigator.geolocation) { alert("Tu navegador no soporta ubicación GPS."); return; }
             const btn = document.getElementById('btn-clima-gps');
             btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i>';
             navigator.geolocation.getCurrentPosition(
@@ -1357,10 +1192,10 @@
 
                 if (consulta.empty) {
                     contenedor.innerHTML = `
-                        <div style="text-align:center; padding: 36px 20px; background: white; border-radius: 18px; box-shadow: 0 4px 12px rgba(0,0,0,0.04);">
+                        <div style="text-align:center; padding: 36px 20px; background: white; border-radius: 22px; box-shadow: 0 6px 18px rgba(15,23,42,0.05);">
                             <i class="fa-solid fa-paw" style="font-size: 2.6rem; color: var(--primary); margin-bottom: 10px;"></i>
                             <h3 style="margin: 0 0 6px 0;">Aún no tenés mascotas registradas</h3>
-                            <p style="margin: 0; color: #64748b; font-size: 0.92rem;">Tocá "Cargar nueva mascota" arriba para generar su credencial digital y código QR.</p>
+                            <p style="margin: 0; color: var(--muted); font-size: 0.92rem;">Tocá "Cargar nueva mascota" arriba para generar su credencial digital y código QR.</p>
                         </div>`;
                     return;
                 }
@@ -1377,7 +1212,6 @@
                     let estadoSanitarioHtml = `<div class="punto-verde"></div>Al día`;
                     let mascotaEnRiesgo = false;
 
-                    // CHEQUEO DE VACUNAS
                     if (!estaPerdida) {
                         const qVac = query(collection(db, "vacunas"), where("mascota_id", "==", idMascota));
                         const resVac = await getDocs(qVac);
@@ -1451,7 +1285,7 @@
                             <div class="credencial-footer">
                                 <a href="${urlPublica}" target="_blank" class="qr-link" title="Abrir perfil público S.O.S.">
                                     <div id="qr-${idMascota}" class="qr-caja"></div>
-                                    <div style="font-size: 0.78rem; color: #64748b; line-height:1.3;">
+                                    <div style="font-size: 0.78rem; color: var(--muted); line-height:1.3;">
                                         <strong style="color: var(--dark); display:block;">QR Público S.O.S.</strong>
                                         Tocá o escaneá para abrir
                                     </div>
@@ -1485,7 +1319,7 @@
         }
 
         // ==========================================
-        // FUNCIONES DE EMERGENCIA S.O.S. (SINCRONIZADAS CON CHATS)
+        // FUNCIONES DE EMERGENCIA S.O.S.
         // ==========================================
         const modalSos = document.getElementById('modal-sos');
 
@@ -1536,7 +1370,6 @@
             try {
                 await updateDoc(doc(db, "mascotas", idMascota), { estado_sos: false });
 
-                // Cerrar alertas S.O.S. activas
                 const snapAlertas = await getDocs(query(collection(db, "alertas_sos"), where("mascota_id", "==", idMascota)));
                 for (const alertaDoc of snapAlertas.docs) {
                     if (alertaDoc.data().estado === "Activa") {
@@ -1547,7 +1380,6 @@
                     }
                 }
 
-                // Marcar como resueltos los chats S.O.S. abiertos de esa mascota
                 const snapChats = await getDocs(query(collection(db, "chats_sos"), where("mascota_id", "==", idMascota)));
                 for (const chatDoc of snapChats.docs) {
                     if (chatDoc.data().estado !== "resuelto") {
@@ -1583,7 +1415,6 @@
             contConsultas.innerHTML = '<p style="text-align:center;"><i class="fa-solid fa-spinner fa-spin"></i> Buscando...</p>';
 
             try {
-                // VACUNAS
                 const resVac = await getDocs(query(collection(db, "vacunas"), where("mascota_id", "==", idMascota)));
                 vacunasParaPDF = [];
 
@@ -1609,7 +1440,6 @@
                     });
                 }
 
-                // CONSULTAS MÉDICAS
                 const resCons = await getDocs(query(collection(db, "consultas"), where("mascota_id", "==", idMascota)));
                 if (resCons.empty) {
                     contConsultas.innerHTML = '<p style="color:#94a3b8; font-size:0.85rem; margin:0;">No hay historial clínico registrado.</p>';
@@ -1626,7 +1456,7 @@
                                 <span class="fecha">${fAr}</span>
                                 <h4 class="titulo">${esc(c.motivo || 'Consulta')}</h4>
                                 <p class="detalle"><strong>Dx:</strong> ${esc(c.diagnostico || '-')}</p>
-                                <p class="detalle" style="margin-top:4px; color:#0ea5e9;">Atendido por: ${esc(c.veterinario_email || 'Veterinario')}</p>
+                                <p class="detalle" style="margin-top:4px; color:var(--accent);">Atendido por: ${esc(c.veterinario_email || 'Veterinario')}</p>
                             </div>`;
                     });
                 }
@@ -1681,15 +1511,13 @@
             setTimeout(() => {
                 const elemento = document.getElementById('plantilla-pdf');
                 const nombreArchivo = `Certificado_Bepy_${(datosMascotaAbierta.nombre || 'Mascota').replace(/\s+/g, '_')}.pdf`;
-                const opt = {
+                html2pdf().set({
                     margin: [10, 10, 10, 10],
                     filename: nombreArchivo,
                     image: { type: 'jpeg', quality: 0.98 },
                     html2canvas: { scale: 2, useCORS: true },
                     jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
-                };
-
-                html2pdf().set(opt).from(elemento).save().then(() => {
+                }).from(elemento).save().then(() => {
                     btn.innerHTML = '<i class="fa-solid fa-file-shield"></i> Exportar Certificado Legal (PDF)';
                     btn.disabled = false;
                 });
