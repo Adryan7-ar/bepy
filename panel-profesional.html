@@ -3,36 +3,52 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bepy Vet Hub | Portal Profesional</title>
+    <title>Bepy | Panel Profesional Veterinario</title>
     <meta name="theme-color" content="#0f172a">
+
+    <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+    <link rel="apple-touch-icon" sizes="192x192" href="icon-192.png">
     <link rel="manifest" href="manifest.json">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Quicksand:wght@600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
     <style>
         :root {
-            --primary: #0ea5e9;
-            --primary-dark: #0284c7;
+            --teal: #38b2ac;
+            --teal-dark: #2c9c96;
+            --sky: #0ea5e9;
+            --gold: #f5b82e;
+            --mint: #e2f4f2;
             --dark: #0f172a;
-            --bg: #f1f5f9;
-            --success: #10b981;
-            --warning: #f59e0b;
+            --slate: #475569;
+            --muted: #64748b;
+            --bg: #f1f9f8;
             --danger: #ef4444;
-            --med: #6366f1;
+            --success: #10b981;
             --border: #e2e8f0;
         }
 
         * { box-sizing: border-box; }
 
         body {
-            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
             background: var(--bg);
             color: var(--dark);
             margin: 0;
-            display: flex;
             min-height: 100vh;
+            display: flex;
+            flex-direction: column;
         }
 
-        /* PANTALLA DE VERIFICACIÓN DE ROL */
-        #pantalla-verificacion {
+        h1, h2, h3, h4 { font-family: 'Quicksand', 'Plus Jakarta Sans', sans-serif; }
+
+        /* PANTALLA VERIFICACIÓN */
+        #pantalla-carga {
             position: fixed;
             inset: 0;
             background: var(--dark);
@@ -43,1539 +59,1443 @@
             align-items: center;
             z-index: 9999;
             text-align: center;
-            padding: 20px;
+            padding: 24px;
         }
 
-        .app-shell {
-            display: none;
-            width: 100%;
-            min-height: 100vh;
-        }
-
-        /* SIDEBAR DE NAVEGACIÓN */
-        aside {
-            width: 260px;
+        /* NAVBAR */
+        .navbar {
             background: var(--dark);
             color: white;
-            padding: 24px 18px;
+            padding: 13px 24px;
             display: flex;
-            flex-direction: column;
-            box-shadow: 4px 0 15px rgba(0,0,0,0.1);
-            z-index: 10;
-            flex-shrink: 0;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
             position: sticky;
             top: 0;
-            height: 100vh;
+            z-index: 200;
+            box-shadow: 0 4px 18px rgba(15, 23, 42, 0.22);
         }
 
-        .logo {
-            font-size: 1.35rem;
-            font-weight: 900;
-            margin-bottom: 6px;
-            color: var(--primary);
+        .brand {
             display: flex;
             align-items: center;
             gap: 10px;
-        }
-
-        .vet-badge {
-            font-size: 0.78rem;
-            color: #94a3b8;
-            margin-bottom: 28px;
-            word-break: break-all;
-        }
-
-        .nav-menu {
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-        }
-
-        .nav-link {
-            padding: 13px 15px;
-            cursor: pointer;
-            border-radius: 12px;
-            transition: 0.2s;
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            color: #94a3b8;
-            font-weight: 600;
-            border: none;
-            background: transparent;
-            width: 100%;
-            text-align: left;
-            font-size: 0.95rem;
-            font-family: inherit;
-        }
-
-        .nav-link:hover, .nav-link.active { background: #1e293b; color: white; }
-        .nav-link i { font-size: 1.05rem; width: 20px; text-align: center; }
-
-        .sidebar-footer {
-            margin-top: auto;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-
-        .btn-ceo-atajo {
-            display: none;
-            width: 100%;
-            padding: 11px;
-            border: 1px solid #fbbf24;
-            background: rgba(251, 191, 36, 0.12);
-            color: #fbbf24;
-            border-radius: 10px;
-            cursor: pointer;
-            font-weight: bold;
             text-decoration: none;
-            text-align: center;
-            font-size: 0.9rem;
+            color: white;
+            font-weight: 800;
+            font-size: 1.15rem;
+        }
+        .brand img {
+            height: 36px;
+            width: auto;
+            background: rgba(255, 255, 255, 0.96);
+            padding: 4px 10px;
+            border-radius: 12px;
+        }
+        .pill-pro {
+            background: rgba(56, 178, 172, 0.2);
+            color: #99f6e4;
+            border: 1px solid rgba(56, 178, 172, 0.45);
+            padding: 4px 10px;
+            border-radius: 99px;
+            font-size: 0.72rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
         }
 
-        .btn-salir {
-            width: 100%;
-            padding: 11px;
-            border: none;
-            background: var(--danger);
+        .nav-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+        .btn-nav {
+            background: rgba(255, 255, 255, 0.1);
             color: white;
-            border-radius: 10px;
+            text-decoration: none;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            padding: 8px 13px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 0.84rem;
             cursor: pointer;
-            font-weight: bold;
-            font-size: 0.95rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            font-family: inherit;
+            transition: 0.2s;
         }
-        .btn-salir:hover { background: #dc2626; }
+        .btn-nav:hover { background: var(--teal); color: var(--dark); border-color: var(--teal); }
+        .btn-nav.salir { color: #fca5a5; border-color: rgba(239, 68, 68, 0.4); }
+        .btn-nav.salir:hover { background: var(--danger); color: white; border-color: var(--danger); }
 
         /* CONTENEDOR PRINCIPAL */
-        main {
+        .wrap {
+            max-width: 1160px;
+            width: 100%;
+            margin: 22px auto 46px auto;
+            padding: 0 18px;
             flex: 1;
-            padding: 32px;
-            overflow-y: auto;
-            min-width: 0;
         }
 
-        .section { display: none; animation: fadeIn 0.35s ease; max-width: 1050px; margin: 0 auto; }
-        .section.active { display: block; }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
-
-        /* CARDS Y DASHBOARD */
-        .card {
+        /* BANNER GUARDIA 24 HS EN VIVO */
+        .guardia-banner {
             background: white;
-            padding: 24px;
-            border-radius: 16px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
-            border: 1px solid var(--border);
-            margin-bottom: 22px;
-        }
-
-        .grid-stats {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-            gap: 18px;
-            margin-bottom: 24px;
-        }
-
-        .stat-card {
-            background: white;
-            padding: 22px;
-            border-radius: 16px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
-            border: 1px solid var(--border);
-            border-left: 5px solid var(--primary);
-        }
-
-        .stat-card h4 { margin: 0 0 8px 0; color: #64748b; font-size: 0.82rem; text-transform: uppercase; }
-        .stat-card .numero { font-size: 2.1rem; font-weight: 900; color: var(--dark); margin: 0; }
-
-        .form-grid-2 {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 14px;
-        }
-
-        .check-guardia {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            background: #fef2f2;
-            border: 1px solid #fecaca;
-            padding: 12px 14px;
-            border-radius: 10px;
-            margin: 6px 0 16px 0;
-            font-weight: 700;
-            color: #991b1b;
-            cursor: pointer;
-        }
-        .check-guardia input { width: 18px; height: 18px; accent-color: var(--danger); }
-
-        .preview-clinica-wrap {
-            display: flex;
-            align-items: center;
-            gap: 16px;
-            margin-bottom: 16px;
-            flex-wrap: wrap;
-        }
-        .preview-clinica-img {
-            width: 80px;
-            height: 80px;
-            border-radius: 14px;
-            background: #e2e8f0;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            overflow: hidden;
-            color: #64748b;
-            font-size: 2rem;
-            border: 2px solid var(--border);
-        }
-        .preview-clinica-img img { width: 100%; height: 100%; object-fit: cover; }
-
-        /* BUSCADOR CLÍNICO */
-        .buscador-box {
-            background: white;
-            padding: 28px;
-            border-radius: 16px;
-            box-shadow: 0 10px 30px rgba(14, 165, 233, 0.08);
-            margin-bottom: 26px;
-            text-align: center;
-            border: 2px dashed #bae6fd;
-        }
-
-        .input-group {
-            display: flex;
-            gap: 10px;
-            max-width: 500px;
-            margin: 15px auto 0 auto;
-        }
-
-        .input-buscar {
-            flex: 1;
-            padding: 14px 18px;
-            font-size: 1.05rem;
-            border: 2px solid var(--border);
-            border-radius: 12px;
-            outline: none;
-            text-transform: uppercase;
-            font-weight: bold;
-            color: var(--primary-dark);
-            letter-spacing: 1px;
-        }
-        .input-buscar:focus { border-color: var(--primary); }
-
-        .btn-buscar {
-            background: var(--primary);
-            color: white;
-            border: none;
-            padding: 0 24px;
-            border-radius: 12px;
-            font-size: 1.15rem;
-            cursor: pointer;
-            transition: 0.2s;
-        }
-        .btn-buscar:hover { background: var(--primary-dark); }
-
-        /* FICHA CLÍNICA */
-        #resultado-clinico { display: none; }
-
-        .ficha-medica {
-            background: white;
-            border-radius: 16px;
-            overflow: hidden;
-            box-shadow: 0 15px 35px rgba(0,0,0,0.06);
-            border: 1px solid var(--border);
-        }
-
-        .banner-sos-vet {
-            background: var(--danger);
-            color: white;
-            padding: 12px 20px;
-            font-weight: bold;
-            text-align: center;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .ficha-header {
-            background: #f8fafc;
-            padding: 22px 26px;
-            border-bottom: 1px solid var(--border);
+            border: 1.5px solid var(--border);
+            border-left: 6px solid var(--teal);
+            border-radius: 22px;
+            padding: 18px 22px;
+            margin-bottom: 20px;
             display: flex;
             justify-content: space-between;
             align-items: center;
             gap: 16px;
             flex-wrap: wrap;
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+            transition: all 0.3s ease;
+        }
+        .guardia-banner.activa {
+            background: linear-gradient(135deg, #fff5f5 0%, #ffffff 70%);
+            border-color: rgba(239, 68, 68, 0.4);
+            border-left-color: var(--danger);
+            box-shadow: 0 10px 28px rgba(239, 68, 68, 0.12);
         }
 
-        .paciente-info { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
-
-        .foto-paciente {
-            width: 84px;
-            height: 84px;
-            border-radius: 50%;
-            background: #e2e8f0;
-            border: 4px solid white;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-            overflow: hidden;
+        .guardia-info { display: flex; align-items: center; gap: 15px; }
+        .pin-preview-wrap {
+            position: relative;
+            width: 54px;
+            height: 54px;
             display: flex;
-            justify-content: center;
             align-items: center;
-            font-size: 2.3rem;
-            color: #94a3b8;
+            justify-content: center;
             flex-shrink: 0;
         }
-        .foto-paciente img { width: 100%; height: 100%; object-fit: cover; }
-
-        .datos-principales h2 { margin: 0 0 4px 0; font-size: 1.8rem; text-transform: capitalize; }
-        .datos-principales p { margin: 0; color: #64748b; font-size: 0.95rem; text-transform: capitalize; }
-
-        .alerta-critica {
-            background: #fef2f2;
-            border-left: 5px solid var(--danger);
-            padding: 14px 18px;
-            margin: 18px 26px 0 26px;
-            border-radius: 10px;
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            color: #7f1d1d;
-        }
-
-        .ficha-body {
-            padding: 24px 26px;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 26px;
-        }
-
-        .seccion-titulo {
-            font-size: 1rem;
-            color: var(--dark);
-            font-weight: bold;
-            margin-bottom: 14px;
-            border-bottom: 2px solid var(--border);
-            padding-bottom: 8px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .lista-datos {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-            max-height: 380px;
-            overflow-y: auto;
-            padding-right: 4px;
-        }
-
-        .vacuna-item {
-            background: white;
-            border: 1px solid var(--border);
-            padding: 12px 14px;
-            border-radius: 10px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-left: 4px solid var(--primary);
-        }
-
-        .historial-item {
-            background: #f8fafc;
-            border: 1px solid var(--border);
-            padding: 14px;
-            border-radius: 10px;
-            border-left: 4px solid var(--med);
-        }
-
-        .historial-header { display: flex; justify-content: space-between; margin-bottom: 6px; align-items: center; }
-        .historial-fecha { font-size: 0.74rem; font-weight: bold; color: var(--med); background: #e0e7ff; padding: 3px 8px; border-radius: 6px; }
-        .historial-motivo { font-size: 0.98rem; font-weight: bold; color: var(--dark); margin: 0 0 4px 0; }
-
-        .btn-ver-detalle {
-            background: white;
-            border: 1px solid #cbd5e1;
-            color: #475569;
-            padding: 6px 12px;
-            border-radius: 6px;
-            font-size: 0.8rem;
-            font-weight: bold;
-            cursor: pointer;
-            margin-top: 10px;
-            width: 100%;
-            transition: 0.2s;
-        }
-        .btn-ver-detalle:hover { background: var(--med); color: white; border-color: var(--med); }
-
-        .acciones-medicas {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 14px;
-            padding: 20px 26px;
-            background: #f8fafc;
-            border-top: 1px solid var(--border);
-        }
-
-        .btn-medico {
-            padding: 14px;
-            border-radius: 10px;
-            font-weight: bold;
-            font-size: 0.95rem;
-            border: none;
-            cursor: pointer;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 9px;
-            color: white;
-            transition: 0.2s;
-        }
-        .btn-consulta { background: var(--med); } .btn-consulta:hover { background: #4f46e5; }
-        .btn-vacuna { background: var(--primary); } .btn-vacuna:hover { background: var(--primary-dark); }
-
-        .msj-error { color: var(--danger); text-align: center; margin-top: 14px; font-weight: bold; display: none; }
-
-        /* MODALES */
-        .modal-overlay {
+        .pin-preview-wrap img { width: 46px; height: 46px; object-fit: contain; position: relative; z-index: 2; }
+        .halo-delicado {
             display: none;
-            position: fixed;
-            inset: 0;
-            background: rgba(15, 23, 42, 0.7);
-            backdrop-filter: blur(4px);
-            justify-content: center;
-            align-items: center;
-            z-index: 1000;
-            padding: 20px;
-        }
-
-        .modal-content {
-            background: white;
-            padding: 26px;
-            border-radius: 20px;
-            width: 100%;
-            max-width: 540px;
-            position: relative;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
-            max-height: 90vh;
-            overflow-y: auto;
-        }
-
-        .btn-cerrar-modal {
             position: absolute;
-            top: 14px;
-            right: 16px;
-            background: none;
-            border: none;
-            font-size: 1.5rem;
-            cursor: pointer;
-            color: #94a3b8;
+            inset: 2px;
+            border-radius: 50%;
+            background: rgba(239, 68, 68, 0.22);
+            border: 2px solid rgba(239, 68, 68, 0.55);
+            animation: pulsoDelicado 2.1s infinite ease-in-out;
+            z-index: 1;
+        }
+        .guardia-banner.activa .halo-delicado { display: block; }
+        @keyframes pulsoDelicado {
+            0%, 100% { transform: scale(0.92); opacity: 0.85; box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.45); }
+            50% { transform: scale(1.16); opacity: 0.35; box-shadow: 0 0 14px 4px rgba(239, 68, 68, 0.25); }
         }
 
-        .input-form {
-            width: 100%;
-            padding: 12px;
-            margin: 5px 0 14px 0;
+        .guardia-info h2 { margin: 0 0 3px 0; font-size: 1.2rem; display: flex; align-items: center; gap: 8px; }
+        .guardia-info p { margin: 0; font-size: 0.86rem; color: var(--muted); }
+
+        /* SWITCH MODERNO */
+        .switch-wrap { display: flex; align-items: center; gap: 12px; }
+        .switch-label { font-weight: 800; font-size: 0.86rem; color: var(--slate); }
+        .guardia-banner.activa .switch-label { color: #b91c1c; }
+
+        .switch { position: relative; display: inline-block; width: 62px; height: 34px; }
+        .switch input { opacity: 0; width: 0; height: 0; }
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            inset: 0;
+            background-color: #cbd5e1;
+            transition: 0.3s;
+            border-radius: 99px;
+        }
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 26px;
+            width: 26px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: 0.3s;
+            border-radius: 50%;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+        }
+        input:checked + .slider { background-color: var(--danger); }
+        input:checked + .slider:before { transform: translateX(28px); }
+
+        /* PESTAÑAS PRINCIPALES */
+        .tabs-pro {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        .tab-pro {
+            background: white;
             border: 2px solid var(--border);
-            border-radius: 10px;
-            font-size: 0.95rem;
+            color: var(--slate);
+            padding: 15px 18px;
+            border-radius: 18px;
+            font-weight: 800;
+            font-size: 0.98rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            font-family: inherit;
+            transition: 0.2s;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+        }
+        .tab-pro:hover { border-color: var(--teal); color: var(--teal-dark); }
+        .tab-pro.activo {
+            background: var(--dark);
+            color: white;
+            border-color: var(--dark);
+            box-shadow: 0 10px 24px rgba(15, 23, 42, 0.16);
+        }
+        .tab-pro.activo i { color: var(--teal); }
+
+        .vista-seccion { display: none; animation: fadeIn 0.28s ease; }
+        .vista-seccion.activa { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* TARJETAS Y FORMULARIOS */
+        .card {
+            background: white;
+            border-radius: 24px;
+            padding: 24px;
+            border: 1px solid var(--border);
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+            margin-bottom: 20px;
+        }
+        .card h3 { margin: 0 0 6px 0; font-size: 1.28rem; display: flex; align-items: center; gap: 9px; }
+        .card-sub { margin: 0 0 18px 0; font-size: 0.88rem; color: var(--muted); }
+
+        /* BUSCADOR DE PACIENTES */
+        .search-bar { display: flex; gap: 10px; flex-wrap: wrap; }
+        .search-input-wrap { flex: 1; min-width: 220px; position: relative; }
+        .search-input-wrap i { position: absolute; left: 15px; top: 50%; transform: translateY(-50%); color: #94a3b8; }
+        .input-pro {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 14px;
+            font-size: 0.94rem;
+            font-family: inherit;
             outline: none;
+            background: #f8fafc;
+            transition: 0.2s;
+        }
+        .search-input-wrap .input-pro { padding-left: 42px; }
+        .input-pro:focus { border-color: var(--teal); background: white; box-shadow: 0 0 0 3px rgba(56, 178, 172, 0.14); }
+
+        .btn-pro {
+            background: var(--teal);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 14px;
+            font-weight: 800;
+            font-size: 0.92rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-family: inherit;
+            transition: 0.2s;
+        }
+        .btn-pro:hover { background: var(--teal-dark); transform: translateY(-1px); }
+        .btn-pro.dark { background: var(--dark); }
+        .btn-pro.dark:hover { background: #1e293b; }
+        .btn-pro.soft { background: #f0fdfa; color: var(--teal-dark); border: 1.5px solid #99f6e4; }
+        .btn-pro.soft:hover { background: #ccfbf1; }
+        .btn-pro:disabled { opacity: 0.6; cursor: not-allowed; }
+
+        .resultados-busqueda {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 12px;
+            margin-top: 16px;
+        }
+        .pac-mini {
+            background: #f8fafc;
+            border: 1.5px solid var(--border);
+            border-radius: 16px;
+            padding: 12px 14px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .pac-mini:hover { border-color: var(--teal); background: #f0fdfa; transform: translateY(-2px); }
+        .pac-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: var(--mint);
+            color: var(--teal-dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+        .pac-avatar img { width: 100%; height: 100%; object-fit: cover; }
+
+        /* FICHA DEL PACIENTE ACTIVO */
+        .paciente-activo { display: none; }
+        .paciente-activo.visible { display: block; animation: fadeIn 0.3s ease; }
+
+        .ficha-top {
+            background: linear-gradient(135deg, var(--dark) 0%, #16324a 100%);
+            color: white;
+            border-radius: 22px;
+            padding: 22px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-bottom: 18px;
+        }
+        .ficha-identidad { display: flex; align-items: center; gap: 16px; }
+        .ficha-foto {
+            width: 78px;
+            height: 78px;
+            border-radius: 50%;
+            border: 3px solid var(--teal);
+            background: #1e293b;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.2rem;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+        .ficha-foto img { width: 100%; height: 100%; object-fit: cover; }
+        .ficha-identidad h2 { margin: 0 0 4px 0; font-size: 1.65rem; text-transform: capitalize; }
+        .ficha-meta { font-size: 0.88rem; color: #cbd5e1; text-transform: capitalize; }
+        .ficha-code {
+            display: inline-block;
+            margin-top: 6px;
+            background: rgba(56, 178, 172, 0.22);
+            color: #99f6e4;
+            padding: 4px 10px;
+            border-radius: 8px;
+            font-weight: 800;
+            font-size: 0.8rem;
+        }
+
+        .alerta-medica-box {
+            background: #fef2f2;
+            border: 1.5px solid #fecaca;
+            border-left: 5px solid var(--danger);
+            border-radius: 16px;
+            padding: 13px 16px;
+            margin-bottom: 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        /* SUB-TABS CLÍNICOS */
+        .subtabs-clinica {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 18px;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 12px;
+        }
+        .subtab-btn {
+            background: #f1f5f9;
+            color: var(--slate);
+            border: none;
+            padding: 10px 15px;
+            border-radius: 12px;
+            font-weight: 800;
+            font-size: 0.86rem;
+            cursor: pointer;
+            font-family: inherit;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            transition: 0.2s;
+        }
+        .subtab-btn.activo { background: var(--teal); color: white; }
+
+        .clinica-panel { display: none; }
+        .clinica-panel.activo { display: block; animation: fadeIn 0.22s ease; }
+
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+        .field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 12px; }
+        .field label { font-size: 0.76rem; font-weight: 800; text-transform: uppercase; color: var(--slate); letter-spacing: 0.4px; }
+
+        /* HISTORIAL EN LÍNEA DE TIEMPO */
+        .timeline-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+        .timeline-col { background: #f8fafc; border: 1px solid var(--border); border-radius: 18px; padding: 16px; }
+        .timeline-col h4 { margin: 0 0 12px 0; font-size: 1rem; color: var(--dark); display: flex; align-items: center; gap: 8px; }
+        .hist-item {
+            background: white;
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--teal);
+            border-radius: 12px;
+            padding: 12px;
+            margin-bottom: 10px;
+        }
+        .hist-item.vac { border-left-color: var(--success); }
+        .hist-fecha { font-size: 0.74rem; color: var(--muted); font-weight: 700; display: block; margin-bottom: 4px; }
+        .hist-titulo { font-weight: 800; font-size: 0.94rem; margin: 0 0 4px 0; }
+        .hist-desc { font-size: 0.84rem; color: var(--slate); margin: 0; line-height: 1.45; }
+
+        /* MI CLÍNICA + VISTA PREVIA */
+        .clinica-layout { display: grid; grid-template-columns: 1.35fr 0.9fr; gap: 22px; align-items: start; }
+
+        .logo-uploader {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            background: #f8fafc;
+            border: 1.5px dashed #cbd5e1;
+            border-radius: 16px;
+            padding: 14px;
+            margin-bottom: 14px;
+            position: relative;
+        }
+        .logo-uploader input[type="file"] { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+        .logo-thumb {
+            width: 68px;
+            height: 68px;
+            border-radius: 16px;
+            background: var(--mint);
+            color: var(--teal-dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+        .logo-thumb img { width: 100%; height: 100%; object-fit: cover; }
+
+        .horarios-presets { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+        .chip-horario {
+            background: #f0fdfa;
+            color: var(--teal-dark);
+            border: 1px solid #99f6e4;
+            padding: 5px 10px;
+            border-radius: 99px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            cursor: pointer;
             font-family: inherit;
         }
-        .input-form:focus { border-color: var(--primary); }
-        textarea.input-form { resize: vertical; min-height: 75px; }
-        .input-label { font-size: 0.78rem; color: #64748b; font-weight: bold; text-transform: uppercase; display: block; }
+        .chip-horario:hover { background: var(--teal); color: white; }
 
-        .btn-guardar {
-            width: 100%;
-            background: var(--med);
-            color: white;
-            border: none;
-            padding: 13px 20px;
-            border-radius: 10px;
-            font-size: 0.98rem;
-            font-weight: bold;
-            cursor: pointer;
-            margin-top: 8px;
-            transition: 0.2s;
-        }
-        .btn-guardar-vacuna { background: var(--primary); }
+        #mapa-clinica { height: 240px; width: 100%; border-radius: 16px; border: 1.5px solid var(--border); margin-top: 10px; z-index: 1; }
 
-        .detalle-seccion {
-            background: #f8fafc;
-            border: 1px solid var(--border);
-            padding: 14px;
-            border-radius: 10px;
-            margin-bottom: 12px;
-        }
-        .detalle-seccion h5 { margin: 0 0 8px 0; color: var(--dark); font-size: 0.82rem; text-transform: uppercase; border-bottom: 1px solid #cbd5e1; padding-bottom: 5px; }
-        .detalle-seccion p { margin: 0; color: #334155; font-size: 0.93rem; line-height: 1.5; white-space: pre-wrap; }
-
-        .blog-post, .promo-item {
+        /* PREVIEW TARJETA PÚBLICA (COMO SE VE EN RED.HTML) */
+        .preview-sticky { position: sticky; top: 82px; }
+        .preview-card {
             background: white;
-            padding: 18px 20px;
-            border-radius: 12px;
+            border-radius: 22px;
+            overflow: hidden;
             border: 1px solid var(--border);
-            border-left: 4px solid var(--primary);
-            margin-bottom: 14px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+            box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
         }
-        .promo-item {
-            border-left-color: var(--success);
+        .preview-media {
+            height: 170px;
+            background: linear-gradient(135deg, var(--mint) 0%, #bae6fd 100%);
             display: flex;
-            justify-content: space-between;
             align-items: center;
-            gap: 15px;
+            justify-content: center;
+            color: var(--teal-dark);
+            font-size: 3rem;
+            position: relative;
+            overflow: hidden;
         }
-        .btn-borrar-mini {
-            background: #fee2e2;
-            color: var(--danger);
-            border: none;
-            padding: 8px 11px;
-            border-radius: 8px;
-            cursor: pointer;
-            font-size: 0.9rem;
+        .preview-media img { width: 100%; height: 100%; object-fit: cover; }
+        .prev-pill {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: rgba(15, 23, 42, 0.86);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 10px;
+            font-size: 0.72rem;
+            font-weight: 800;
+            text-transform: uppercase;
         }
+        .prev-pill.guardia { background: var(--danger); }
+        .prev-promo {
+            position: absolute;
+            bottom: 12px;
+            right: 12px;
+            background: #fef3c7;
+            color: #92400e;
+            border: 1px solid #fde68a;
+            padding: 5px 10px;
+            border-radius: 10px;
+            font-size: 0.75rem;
+            font-weight: 800;
+            display: none;
+        }
+        .preview-body { padding: 18px; }
+        .preview-body h4 { margin: 0 0 4px 0; font-size: 1.2rem; }
+        .preview-esp { color: var(--teal-dark); font-size: 0.84rem; font-weight: 700; margin: 0 0 10px 0; }
+        .preview-row { display: flex; gap: 8px; font-size: 0.84rem; color: var(--muted); margin-bottom: 6px; }
+        .preview-row i { color: var(--teal); width: 16px; text-align: center; margin-top: 2px; }
 
-        /* RESPONSIVE CELULAR Y TABLET */
-        @media (max-width: 860px) {
-            .app-shell { flex-direction: column; }
-            aside {
-                width: 100%;
-                height: auto;
-                position: static;
-                padding: 16px;
-            }
-            .vet-badge { margin-bottom: 14px; }
-            .nav-menu {
-                flex-direction: row;
-                overflow-x: auto;
-                padding-bottom: 6px;
-            }
-            .nav-link { width: auto; white-space: nowrap; padding: 10px 14px; font-size: 0.88rem; }
-            .sidebar-footer { flex-direction: row; margin-top: 12px; }
-            main { padding: 18px; }
-            .ficha-body, .acciones-medicas, .form-grid-2 { grid-template-columns: 1fr; }
+        /* TOAST */
+        #toast {
+            position: fixed;
+            bottom: 22px;
+            left: 50%;
+            transform: translateX(-50%) translateY(90px);
+            background: var(--dark);
+            color: white;
+            padding: 12px 20px;
+            border-radius: 14px;
+            font-weight: 700;
+            font-size: 0.88rem;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+            opacity: 0;
+            transition: 0.25s;
+            z-index: 3000;
+        }
+        #toast.visible { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+        @media (max-width: 900px) {
+            .clinica-layout, .timeline-grid { grid-template-columns: 1fr; }
+            .preview-sticky { position: static; }
+        }
+        @media (max-width: 640px) {
+            .tabs-pro, .grid-2, .grid-3 { grid-template-columns: 1fr; }
+            .card { padding: 18px; }
         }
     </style>
 </head>
 <body>
 
-    <!-- PANTALLA DE SEGURIDAD -->
-    <div id="pantalla-verificacion">
-        <i class="fa-solid fa-user-doctor fa-beat" style="font-size: 3.4rem; color: var(--primary); margin-bottom: 16px;"></i>
-        <h2 style="margin: 0 0 8px 0;">Verificando credenciales profesionales...</h2>
-        <p id="texto-verificacion" style="color: #94a3b8; margin: 0;">Conectando con Bepy Vet Hub</p>
+<div id="pantalla-carga">
+    <i class="fa-solid fa-stethoscope fa-beat" style="font-size: 3rem; color: var(--teal); margin-bottom: 14px;"></i>
+    <h2 style="margin: 0 0 6px 0;">Ingresando al Consultorio Digital Bepy...</h2>
+    <p id="texto-carga" style="margin: 0; color: #94a3b8;">Validando credencial profesional</p>
+</div>
+
+<nav class="navbar">
+    <a href="index.html" class="brand">
+        <img src="logo-bepy.png" alt="Bepy" onerror="this.style.display='none'">
+        <span>Consultorio</span>
+        <span class="pill-pro">Veterinario</span>
+    </a>
+    <div class="nav-right">
+        <a href="red.html" class="btn-nav"><i class="fa-solid fa-map-location-dot"></i> Ver Mapa Público</a>
+        <button id="btn-salir" class="btn-nav salir"><i class="fa-solid fa-right-from-bracket"></i> Salir</button>
+    </div>
+</nav>
+
+<main class="wrap">
+    <!-- INTERRUPTOR DE GUARDIA 24 HS EN VIVO -->
+    <section class="guardia-banner" id="guardia-banner">
+        <div class="guardia-info">
+            <div class="pin-preview-wrap">
+                <span class="halo-delicado"></span>
+                <img id="img-pin-guardia" src="pin-vet-bepy.png" alt="Pin veterinaria Bepy">
+            </div>
+            <div>
+                <h2 id="titulo-guardia">Guardia 24 hs desactivada</h2>
+                <p id="sub-guardia">Activá este interruptor cuando estés de turno para destacarte con pulso rojo en el mapa de Bepy.</p>
+            </div>
+        </div>
+        <div class="switch-wrap">
+            <span class="switch-label" id="label-switch-guardia">OFF</span>
+            <label class="switch" title="Activar o desactivar Guardia 24 hs">
+                <input type="checkbox" id="toggle-guardia">
+                <span class="slider"></span>
+            </label>
+        </div>
+    </section>
+
+    <!-- NAVEGACIÓN PRINCIPAL -->
+    <div class="tabs-pro">
+        <button type="button" class="tab-pro activo" id="tab-btn-pacientes" onclick="cambiarVista('pacientes')">
+            <i class="fa-solid fa-notes-medical"></i> Atención de Pacientes y Libreta
+        </button>
+        <button type="button" class="tab-pro" id="tab-btn-clinica" onclick="cambiarVista('clinica')">
+            <i class="fa-solid fa-hospital"></i> Mi Clínica, Horarios y Promos
+        </button>
     </div>
 
-    <div class="app-shell" id="app-shell">
-        <aside>
-            <div class="logo"><i class="fa-solid fa-paw"></i> Bepy Vet Hub</div>
-            <div class="vet-badge" id="vet-email-label">Profesional</div>
+    <!-- ======================================================= -->
+    <!-- VISTA 1: ATENCIÓN DE PACIENTES Y LIBRETA VETERINARIA    -->
+    <!-- ======================================================= -->
+    <section class="vista-seccion activa" id="vista-pacientes">
+        <div class="card">
+            <h3><i class="fa-solid fa-qrcode" style="color: var(--teal);"></i> Buscar Paciente en Consultorio</h3>
+            <p class="card-sub">Ingresá el Código Bepy del collar (ej: <strong>BEPY-A4X1</strong>), pegá el enlace del QR o buscá por nombre de la mascota.</p>
 
-            <div class="nav-menu">
-                <button class="nav-link active" id="nav-dashboard" onclick="showSection('dashboard', this)"><i class="fa-solid fa-house"></i> Dashboard</button>
-                <button class="nav-link" id="nav-pacientes" onclick="showSection('pacientes', this)"><i class="fa-solid fa-stethoscope"></i> Fichas Clínicas</button>
-                <button class="nav-link" id="nav-clinica" onclick="showSection('clinica', this)"><i class="fa-solid fa-hospital"></i> Mi Clínica (Red)</button>
-                <button class="nav-link" id="nav-comunidad" onclick="showSection('comunidad', this)"><i class="fa-solid fa-comments"></i> Comunidad</button>
-                <button class="nav-link" id="nav-promos" onclick="showSection('promos', this)"><i class="fa-solid fa-tags"></i> Promociones</button>
+            <form class="search-bar" id="form-buscar-paciente">
+                <div class="search-input-wrap">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="input-buscar-pac" class="input-pro" placeholder="Código BEPY-XXXX, nombre de mascota o link QR...">
+                </div>
+                <button type="submit" class="btn-pro" id="btn-buscar-pac">
+                    <i class="fa-solid fa-search"></i> Buscar Paciente
+                </button>
+            </form>
+
+            <div class="resultados-busqueda" id="resultados-busqueda"></div>
+        </div>
+
+        <!-- FICHA COMPLETA DEL PACIENTE SELECCIONADO -->
+        <div class="paciente-activo" id="paciente-activo">
+            <div class="ficha-top">
+                <div class="ficha-identidad">
+                    <div class="ficha-foto" id="pac-foto"><i class="fa-solid fa-dog"></i></div>
+                    <div>
+                        <h2 id="pac-nombre">Mascota</h2>
+                        <div class="ficha-meta" id="pac-meta">Especie • Raza • Edad • Peso</div>
+                        <span class="ficha-code" id="pac-codigo">BEPY-XXXX</span>
+                    </div>
+                </div>
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                    <a id="pac-link-qr" href="#" target="_blank" class="btn-nav"><i class="fa-solid fa-arrow-up-right-from-square"></i> Perfil QR</a>
+                    <button type="button" class="btn-nav" onclick="cerrarPaciente()"><i class="fa-solid fa-xmark"></i> Cambiar paciente</button>
+                </div>
             </div>
 
-            <div class="sidebar-footer">
-                <a href="panel-admin.html" id="btn-ceo-atajo" class="btn-ceo-atajo"><i class="fa-solid fa-chess-king"></i> Panel CEO</a>
-                <button id="btn-salir" class="btn-salir"><i class="fa-solid fa-arrow-right-from-bracket"></i> Salir</button>
+            <!-- ALERTA MÉDICA EDITABLE -->
+            <div class="alerta-medica-box">
+                <div>
+                    <strong style="color:#b91c1c; font-size:0.86rem; text-transform:uppercase;"><i class="fa-solid fa-triangle-exclamation"></i> Alerta Médica / Alergias:</strong>
+                    <div id="pac-alerta-texto" style="font-size:0.94rem; color:var(--dark); margin-top:3px;">Sin alertas registradas</div>
+                </div>
+                <button type="button" class="btn-pro soft" style="padding:8px 13px; font-size:0.8rem;" onclick="editarAlertaPaciente()">
+                    <i class="fa-solid fa-pen"></i> Actualizar alerta
+                </button>
             </div>
-        </aside>
 
-        <main>
-            <!-- SECCIÓN 1: DASHBOARD -->
-            <section id="dashboard" class="section active">
-                <h1 style="margin-top: 0;">Panel de Control Profesional</h1>
-                <div class="grid-stats">
-                    <div class="stat-card">
-                        <h4>Pacientes en la Red</h4>
-                        <p class="numero" id="stat-total">--</p>
+            <div class="card">
+                <div class="subtabs-clinica">
+                    <button type="button" class="subtab-btn activo" data-sub="consulta" onclick="cambiarSubClinica('consulta')">
+                        <i class="fa-solid fa-stethoscope"></i> Nueva Consulta
+                    </button>
+                    <button type="button" class="subtab-btn" data-sub="vacuna" onclick="cambiarSubClinica('vacuna')">
+                        <i class="fa-solid fa-syringe"></i> Vacuna / Desparasitación
+                    </button>
+                    <button type="button" class="subtab-btn" data-sub="historial" onclick="cambiarSubClinica('historial')">
+                        <i class="fa-solid fa-book-medical"></i> Libreta Completa (<span id="count-hist">0</span>)
+                    </button>
+                </div>
+
+                <!-- FORMULARIO NUEVA CONSULTA CLÍNICA -->
+                <form class="clinica-panel activo" id="panel-sub-consulta">
+                    <div class="grid-3">
+                        <div class="field">
+                            <label>Motivo de consulta *</label>
+                            <input type="text" id="cons-motivo" class="input-pro" placeholder="Ej: Control anual, vómitos, otitis..." required>
+                        </div>
+                        <div class="field">
+                            <label>Peso actual (kg)</label>
+                            <input type="number" step="0.1" min="0" id="cons-peso" class="input-pro" placeholder="Actualiza la ficha">
+                        </div>
+                        <div class="field">
+                            <label>Temperatura (°C)</label>
+                            <input type="number" step="0.1" min="34" max="43" id="cons-temp" class="input-pro" placeholder="Ej: 38.5">
+                        </div>
                     </div>
-                    <div class="stat-card" style="border-left-color: var(--med);">
-                        <h4>Consultas Firmadas (Tuyas)</h4>
-                        <p class="numero" id="stat-consultas">--</p>
+
+                    <div class="grid-2">
+                        <div class="field">
+                            <label>Diagnóstico clínico *</label>
+                            <textarea id="cons-diagnostico" class="input-pro" rows="3" placeholder="Hallazgos al examen físico y diagnóstico..." required></textarea>
+                        </div>
+                        <div class="field">
+                            <label>Tratamiento / Medicación indicada</label>
+                            <textarea id="cons-tratamiento" class="input-pro" rows="3" placeholder="Fármacos, dosis, frecuencia y dieta..."></textarea>
+                        </div>
                     </div>
-                    <div class="stat-card" style="border-left-color: var(--success);">
-                        <h4>Estado del Sistema</h4>
-                        <p class="numero" style="font-size: 1.15rem; color: var(--success); margin-top: 12px;"><i class="fa-solid fa-circle-check"></i> En línea</p>
+
+                    <div class="grid-2">
+                        <div class="field">
+                            <label>Próximo control (opcional)</label>
+                            <input type="date" id="cons-control" class="input-pro">
+                        </div>
+                        <div class="field">
+                            <label>Observaciones para el dueño</label>
+                            <input type="text" id="cons-obs" class="input-pro" placeholder="Ej: Reposo 48 hs, controlar hidratación">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-pro" id="btn-guardar-consulta">
+                        <i class="fa-solid fa-floppy-disk"></i> Guardar en Libreta Digital
+                    </button>
+                </form>
+
+                <!-- FORMULARIO VACUNA / DESPARASITACIÓN -->
+                <form class="clinica-panel" id="panel-sub-vacuna">
+                    <div class="grid-2">
+                        <div class="field">
+                            <label>Categoría *</label>
+                            <select id="vac-cat" class="input-pro" onchange="actualizarSugerenciasVacuna()">
+                                <option value="Vacuna">💉 Vacuna</option>
+                                <option value="Desparasitación Interna">💊 Desparasitación Interna</option>
+                                <option value="Desparasitación Externa">🛡️ Pipeta / Comprimido Antipulgas</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label>Nombre / Tipo aplicado *</label>
+                            <input type="text" id="vac-tipo" class="input-pro" placeholder="Ej: Antirrábica, Séxtuple, Triple Felina..." required>
+                        </div>
+                    </div>
+
+                    <div class="grid-2">
+                        <div class="field">
+                            <label>Laboratorio / Marca</label>
+                            <input type="text" id="vac-lab" class="input-pro" placeholder="Ej: Zoetis, Biogénesis, Bravecto...">
+                        </div>
+                        <div class="field">
+                            <label>Nº de Lote / Serie</label>
+                            <input type="text" id="vac-lote" class="input-pro" placeholder="Ej: L-2026-441">
+                        </div>
+                    </div>
+
+                    <div class="grid-2">
+                        <div class="field">
+                            <label>Fecha de aplicación *</label>
+                            <input type="date" id="vac-fecha" class="input-pro" required>
+                        </div>
+                        <div class="field">
+                            <label>Próximo refuerzo / Vencimiento *</label>
+                            <input type="date" id="vac-vencimiento" class="input-pro" required>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-pro" id="btn-guardar-vacuna">
+                        <i class="fa-solid fa-shield-dog"></i> Registrar con Sello Profesional
+                    </button>
+                </form>
+
+                <!-- HISTORIAL COMPLETO DEL PACIENTE -->
+                <div class="clinica-panel" id="panel-sub-historial">
+                    <div class="timeline-grid">
+                        <div class="timeline-col">
+                            <h4><i class="fa-solid fa-syringe" style="color: var(--success);"></i> Vacunas y Desparasitaciones</h4>
+                            <div id="hist-vacunas"></div>
+                        </div>
+                        <div class="timeline-col">
+                            <h4><i class="fa-solid fa-notes-medical" style="color: var(--sky);"></i> Consultas e Historia Clínica</h4>
+                            <div id="hist-consultas"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================================================= -->
+    <!-- VISTA 2: MI CLÍNICA, HORARIOS, PROMOS, LOGO Y MAPA      -->
+    <!-- ======================================================= -->
+    <section class="vista-seccion" id="vista-clinica">
+        <div class="clinica-layout">
+            <form class="card" id="form-clinica">
+                <h3><i class="fa-solid fa-hospital-user" style="color: var(--teal);"></i> Perfil Público de tu Veterinaria</h3>
+                <p class="card-sub">Esta información se muestra automáticamente a los dueños en <strong>Red y Adopciones</strong> y en el mapa interactivo.</p>
+
+                <!-- LOGO / FOTO DE LA CLÍNICA -->
+                <div class="logo-uploader">
+                    <input type="file" id="clinica-logo-file" accept="image/*">
+                    <div class="logo-thumb" id="clinica-logo-thumb"><i class="fa-solid fa-camera"></i></div>
+                    <div>
+                        <strong style="display:block; font-size:0.94rem;">Logo o foto de tu veterinaria</strong>
+                        <span style="font-size:0.82rem; color:var(--muted);">Tocá acá para subir JPG o PNG (se optimiza automáticamente).</span>
                     </div>
                 </div>
 
-                <div class="card">
-                    <h3 style="margin-top: 0;"><i class="fa-solid fa-lightbulb" style="color:var(--warning);"></i> Consejos para el Profesional Bepy</h3>
-                    <p style="color: #475569; line-height: 1.6; margin-bottom: 16px;">Mantené actualizados los registros de vacunación y tu perfil público en <strong>Mi Clínica (Red)</strong> para que los dueños de tu zona te encuentren y saquen turno directo por WhatsApp.</p>
-                    <div style="display:flex; gap:10px; flex-wrap:wrap;">
-                        <button class="btn-guardar" style="width: auto; background: var(--primary);" onclick="showSection('pacientes', document.getElementById('nav-pacientes'))">
-                            <i class="fa-solid fa-magnifying-glass"></i> Buscar paciente por Código Bepy
-                        </button>
-                        <button class="btn-guardar" style="width: auto; background: var(--dark);" onclick="showSection('clinica', document.getElementById('nav-clinica'))">
-                            <i class="fa-solid fa-hospital"></i> Configurar Mi Clínica en la Red
-                        </button>
+                <div class="grid-2">
+                    <div class="field">
+                        <label>Nombre de la Clínica / Veterinario *</label>
+                        <input type="text" id="cli-nombre" class="input-pro" placeholder="Ej: Veterinaria Costa Sur" required>
+                    </div>
+                    <div class="field">
+                        <label>Matrícula Profesional (M.P. / M.N.) *</label>
+                        <input type="text" id="cli-matricula" class="input-pro" placeholder="Ej: M.P. 14285" required>
                     </div>
                 </div>
-            </section>
 
-            <!-- SECCIÓN 2: CLÍNICA (PACIENTES) -->
-            <section id="pacientes" class="section">
-                <div class="buscador-box">
-                    <h3 style="margin-top:0; color:var(--dark);">Buscador de Pacientes</h3>
-                    <p style="color: #64748b; margin-bottom: 0;">Ingresá el Código Bepy de la credencial digital o chapita QR (Ej: BEPY-A4X1)</p>
-                    <div class="input-group">
-                        <input type="text" id="input-codigo" class="input-buscar" placeholder="BEPY-..." autocomplete="off">
-                        <button id="btn-buscar" class="btn-buscar" aria-label="Buscar"><i class="fa-solid fa-magnifying-glass"></i></button>
+                <div class="grid-2">
+                    <div class="field">
+                        <label>Especialidad / Servicios</label>
+                        <input type="text" id="cli-especialidad" class="input-pro" placeholder="Ej: Clínica general, cirugía y ecografías">
                     </div>
-                    <div id="msj-error" class="msj-error">No se encontró ningún paciente con ese código.</div>
-                </div>
-
-                <div id="resultado-clinico">
-                    <div class="ficha-medica">
-                        <div id="banner-sos-container"></div>
-                        <div class="ficha-header">
-                            <div class="paciente-info">
-                                <div class="foto-paciente" id="ficha-foto"></div>
-                                <div class="datos-principales">
-                                    <h2 id="ficha-nombre">--</h2>
-                                    <p id="ficha-subtitulo">--</p>
-                                    <p style="font-size: 0.9rem; font-weight:bold; margin-top:6px; color: var(--dark);">
-                                        Peso actual: <span id="ficha-peso" style="color:var(--primary-dark);">--</span> | Estado: <span id="ficha-reproduccion">--</span>
-                                    </p>
-                                </div>
-                            </div>
-                            <div style="text-align: right;">
-                                <span style="font-size: 0.74rem; color: #64748b; font-weight: bold; text-transform: uppercase;">Código Paciente</span><br>
-                                <span id="ficha-codigo" style="font-size: 1.2rem; color: var(--primary); font-weight: 900;"></span><br>
-                                <a id="link-perfil-publico" href="#" target="_blank" style="font-size: 0.8rem; color: var(--med); font-weight: 700; text-decoration: none;">
-                                    Ver perfil S.O.S. <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                                </a>
-                            </div>
-                        </div>
-
-                        <div id="contenedor-alerta"></div>
-
-                        <div class="ficha-body">
-                            <div>
-                                <div class="seccion-titulo">
-                                    <span><i class="fa-solid fa-file-medical" style="color: var(--med);"></i> Historial Clínico</span>
-                                </div>
-                                <div class="lista-datos" id="contenedor-consultas">
-                                    <p style="color: #94a3b8; font-size: 0.9rem; text-align: center; margin: 10px 0;">No hay consultas previas.</p>
-                                </div>
-                            </div>
-                            <div>
-                                <div class="seccion-titulo">
-                                    <span><i class="fa-solid fa-syringe" style="color: var(--primary);"></i> Vacunas Aplicadas</span>
-                                </div>
-                                <div class="lista-datos" id="contenedor-vacunas">
-                                    <p style="color: #94a3b8; font-size: 0.9rem; text-align: center; margin: 10px 0;">Libreta vacía.</p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="acciones-medicas">
-                            <button class="btn-medico btn-consulta" id="btn-abrir-consulta">
-                                <i class="fa-solid fa-notes-medical"></i> Registrar Nueva Consulta
-                            </button>
-                            <button class="btn-medico btn-vacuna" id="btn-abrir-vacuna">
-                                <i class="fa-solid fa-syringe"></i> Aplicar Vacuna
-                            </button>
-                        </div>
+                    <div class="field">
+                        <label>WhatsApp / Teléfono de turnos *</label>
+                        <input type="tel" id="cli-whatsapp" class="input-pro" placeholder="Ej: 5492246123456" required>
                     </div>
                 </div>
-            </section>
 
-            <!-- SECCIÓN 3: MI CLÍNICA EN LA RED (CONECTADA A red.html) -->
-            <section id="clinica" class="section">
-                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:16px;">
-                    <h1 style="margin: 0;">Mi Clínica en la Red Bepy 🏥</h1>
-                    <a href="red.html" target="_blank" style="background:var(--dark); color:white; text-decoration:none; padding:10px 15px; border-radius:10px; font-weight:bold; font-size:0.86rem;">
-                        <i class="fa-solid fa-arrow-up-right-from-square"></i> Ver en red.html
-                    </a>
+                <div class="grid-2">
+                    <div class="field">
+                        <label>Dirección exacta *</label>
+                        <input type="text" id="cli-direccion" class="input-pro" placeholder="Ej: Calle 32 Nº 450" required>
+                    </div>
+                    <div class="field">
+                        <label>Localidad *</label>
+                        <input type="text" id="cli-localidad" class="input-pro" placeholder="Ej: Santa Teresita" required>
+                    </div>
                 </div>
 
-                <div class="card">
-                    <p style="color:#64748b; margin-top:0;">Completá estos datos para aparecer en la guía pública de Veterinarias Adheridas en <strong>bepy.com.ar/red.html</strong>.</p>
-
-                    <div class="preview-clinica-wrap">
-                        <div class="preview-clinica-img" id="clinica-foto-preview">
-                            <i class="fa-solid fa-user-doctor"></i>
-                        </div>
-                        <div>
-                            <label class="input-label">Logo o foto del consultorio (opcional)</label>
-                            <input type="file" id="clinica-foto-input" accept="image/*" style="margin-top:6px;">
-                        </div>
+                <!-- HORARIOS DE ATENCIÓN -->
+                <div class="field">
+                    <label>Horarios de atención</label>
+                    <div class="horarios-presets">
+                        <button type="button" class="chip-horario" onclick="aplicarHorario('Lun a Vie 9 a 19 hs | Sáb 9 a 13 hs')">Horario corrido</button>
+                        <button type="button" class="chip-horario" onclick="aplicarHorario('Lun a Sáb 9 a 13 hs y 16 a 20 hs')">Horario cortado</button>
+                        <button type="button" class="chip-horario" onclick="aplicarHorario('Abierto todos los días • Guardias 24 hs')">24 hs todos los días</button>
                     </div>
+                    <input type="text" id="cli-horarios" class="input-pro" placeholder="Ej: Lun a Vie 9 a 19 hs | Sáb 9 a 13 hs">
+                </div>
 
-                    <div class="form-grid-2">
-                        <div>
-                            <label class="input-label">Nombre de la Clínica / Consultorio *</label>
-                            <input type="text" id="cli-clinica" class="input-form" placeholder="Ej: Veterinaria de la Costa">
-                        </div>
-                        <div>
-                            <label class="input-label">Nombre del Profesional *</label>
-                            <input type="text" id="cli-nombre" class="input-form" placeholder="Ej: Dr. Juan Pérez">
-                        </div>
-                    </div>
-
-                    <div class="form-grid-2">
-                        <div>
-                            <label class="input-label">Matrícula Profesional</label>
-                            <input type="text" id="cli-matricula" class="input-form" placeholder="Ej: MP 12345">
-                        </div>
-                        <div>
-                            <label class="input-label">Especialidad</label>
-                            <input type="text" id="cli-especialidad" class="input-form" placeholder="Ej: Clínica General y Cirugía">
-                        </div>
-                    </div>
-
-                    <div class="form-grid-2">
-                        <div>
-                            <label class="input-label">Localidad *</label>
-                            <input type="text" id="cli-localidad" class="input-form" placeholder="Ej: Santa Teresita">
-                        </div>
-                        <div>
-                            <label class="input-label">Dirección</label>
-                            <input type="text" id="cli-direccion" class="input-form" placeholder="Ej: Calle 32 N° 450">
-                        </div>
-                    </div>
-
-                    <div class="form-grid-2">
-                        <div>
-                            <label class="input-label">Horarios de Atención</label>
-                            <input type="text" id="cli-horarios" class="input-form" placeholder="Ej: Lun a Sáb 9 a 19 hs">
-                        </div>
-                        <div>
-                            <label class="input-label">WhatsApp para Turnos (con código país)</label>
-                            <input type="text" id="cli-whatsapp" class="input-form" placeholder="Ej: 5492246123456">
-                        </div>
-                    </div>
-
-                    <label class="check-guardia">
-                        <input type="checkbox" id="cli-guardia">
-                        <span>Ofrecemos Guardia Veterinaria 24 hs</span>
+                <!-- PROMOCIONES VIGENTES -->
+                <div class="field" style="background:#fffbeb; border:1px solid #fde68a; border-radius:16px; padding:14px;">
+                    <label style="color:#92400e;"><i class="fa-solid fa-tag"></i> Promoción o Beneficio Bepy vigente (Opcional)</label>
+                    <input type="text" id="cli-promo" class="input-pro" style="background:white;" placeholder="Ej: 15% OFF en vacunación mostrando tu libreta Bepy">
+                    <label style="display:flex; align-items:center; gap:8px; text-transform:none; font-size:0.84rem; color:#78350f; margin-top:4px; cursor:pointer;">
+                        <input type="checkbox" id="cli-promo-activa" style="width:16px; height:16px;">
+                        Mostrar esta promoción destacada en mi ficha pública
                     </label>
-
-                    <button id="btn-guardar-clinica" class="btn-guardar" style="background: var(--primary);">
-                        <i class="fa-solid fa-floppy-disk"></i> Publicar / Actualizar Mi Ficha en la Red
-                    </button>
-                    <p id="msj-clinica" style="font-weight: bold; margin: 12px 0 0 0; text-align: center;"></p>
                 </div>
-            </section>
 
-            <!-- SECCIÓN 4: COMUNIDAD BEPY -->
-            <section id="comunidad" class="section">
-                <h1 style="margin-top: 0;">Comunidad Bepy 📢</h1>
-                <div class="card">
-                    <h3 style="margin-top:0; color:var(--dark); font-size: 1.08rem;"><i class="fa-solid fa-pen-nib" style="color:var(--primary);"></i> Publicar Consejo o Novedad Profesional</h3>
-                    <textarea id="blog-input" class="input-form" placeholder="Escribí una recomendación clínica, campaña de vacunación o aviso para la comunidad..."></textarea>
-                    <button id="btn-postear" class="btn-guardar" style="width: auto; padding: 10px 24px;"><i class="fa-solid fa-paper-plane"></i> Publicar en el Muro</button>
+                <!-- UBICACIÓN EN EL MAPA -->
+                <div class="field">
+                    <label>Ubicación exacta en el mapa de Bepy</label>
+                    <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+                        <button type="button" class="btn-pro soft" onclick="capturarGpsClinica()">
+                            <i class="fa-solid fa-location-crosshairs"></i> Usar mi ubicación actual
+                        </button>
+                        <small id="cli-coords-txt" style="color:var(--muted);">Tocá el mapa o arrastrá el pin hasta la puerta de tu clínica.</small>
+                    </div>
+                    <div id="mapa-clinica"></div>
                 </div>
-                <div id="muro-comunidad">
-                    <p style="text-align: center; color: #94a3b8;">Cargando publicaciones...</p>
+
+                <button type="submit" class="btn-pro" id="btn-guardar-clinica" style="width:100%; margin-top:8px;">
+                    <i class="fa-solid fa-floppy-disk"></i> Guardar Perfil y Publicar en Red Bepy
+                </button>
+            </form>
+
+            <!-- VISTA PREVIA EN VIVO DE LA TARJETA PÚBLICA -->
+            <aside class="preview-sticky">
+                <div style="font-size:0.78rem; font-weight:800; text-transform:uppercase; color:var(--muted); margin-bottom:10px; letter-spacing:0.6px;">
+                    <i class="fa-solid fa-eye"></i> Así te ven los dueños en Bepy
                 </div>
-            </section>
-
-            <!-- SECCIÓN 5: PROMOCIONES -->
-            <section id="promos" class="section">
-                <h1 style="margin-top: 0;">Promociones de la Clínica 🏷️</h1>
-                <div class="card">
-                    <p style="color: #64748b; margin-top: 0;">Publicá beneficios exclusivos para dueños de mascotas de tu zona.</p>
-                    <label class="input-label">Título de la Promoción *</label>
-                    <input type="text" id="promo-titulo" class="input-form" placeholder="Ej: 20% OFF en vacunación antirrábica">
-                    <label class="input-label">Descripción y condiciones</label>
-                    <textarea id="promo-desc" class="input-form" placeholder="Ej: Válido martes y jueves presentando tu credencial Bepy..."></textarea>
-                    <button id="btn-guardar-promo" class="btn-guardar" style="width: auto; padding: 11px 24px; background: var(--success);">
-                        <i class="fa-solid fa-tag"></i> Activar Promoción en Red
-                    </button>
-                    <p id="msj-promo" style="font-weight: bold; margin: 10px 0 0 0; font-size: 0.9rem;"></p>
+                <div class="preview-card">
+                    <div class="preview-media" id="prev-media">
+                        <i class="fa-solid fa-user-doctor"></i>
+                        <span class="prev-pill" id="prev-pill-estado">Veterinaria</span>
+                        <span class="prev-promo" id="prev-promo-badge"><i class="fa-solid fa-tag"></i> <span></span></span>
+                    </div>
+                    <div class="preview-body">
+                        <h4 id="prev-nombre">Tu Veterinaria</h4>
+                        <p class="preview-esp" id="prev-esp">Clínica Veterinaria</p>
+                        <div class="preview-row"><i class="fa-solid fa-location-dot"></i><span id="prev-dir">Dirección • Localidad</span></div>
+                        <div class="preview-row"><i class="fa-solid fa-clock"></i><span id="prev-hor">Horarios de atención</span></div>
+                        <div class="preview-row"><i class="fa-brands fa-whatsapp"></i><span id="prev-tel">WhatsApp de turnos</span></div>
+                    </div>
                 </div>
-                <div id="lista-promos">
-                    <p style="text-align: center; color: #94a3b8;">Cargando tus promociones...</p>
-                </div>
-            </section>
-        </main>
-    </div>
-
-    <!-- MODAL 1: NUEVA CONSULTA -->
-    <div id="modal-consulta" class="modal-overlay">
-        <div class="modal-content">
-            <button class="btn-cerrar-modal" onclick="document.getElementById('modal-consulta').style.display='none'"><i class="fa-solid fa-xmark"></i></button>
-            <h3 style="color: var(--med); margin-top:0;"><i class="fa-solid fa-user-doctor"></i> Ficha de Consulta Médica</h3>
-
-            <div style="display: flex; gap: 14px; flex-wrap: wrap;">
-                <div style="flex: 2; min-width: 200px;">
-                    <label class="input-label">Motivo de la visita *</label>
-                    <input type="text" id="cons-motivo" class="input-form" placeholder="Ej: Control general / Vómitos">
-                </div>
-                <div style="flex: 1; min-width: 110px;">
-                    <label class="input-label">Peso hoy (Kg)</label>
-                    <input type="number" step="0.1" min="0" id="cons-peso" class="input-form" placeholder="Ej: 15.2">
-                </div>
-            </div>
-
-            <label class="input-label">Anamnesis / Síntomas</label>
-            <textarea id="cons-sintomas" class="input-form" placeholder="Describí los síntomas reportados..."></textarea>
-
-            <label class="input-label">Diagnóstico *</label>
-            <textarea id="cons-diagnostico" class="input-form" placeholder="Diagnóstico presuntivo o definitivo..."></textarea>
-
-            <label class="input-label">Tratamiento e Indicaciones</label>
-            <textarea id="cons-tratamiento" class="input-form" placeholder="Medicamentos y pautas de cuidado..."></textarea>
-
-            <button id="btn-guardar-consulta" class="btn-guardar"><i class="fa-solid fa-floppy-disk"></i> Firmar y Guardar Historial</button>
-            <p id="msj-consulta" style="text-align: center; font-weight: bold; margin-top: 10px;"></p>
+            </aside>
         </div>
-    </div>
+    </section>
+</main>
 
-    <!-- MODAL 2: DETALLE DE CONSULTA PASADA -->
-    <div id="modal-detalle-consulta" class="modal-overlay">
-        <div class="modal-content">
-            <button class="btn-cerrar-modal" onclick="document.getElementById('modal-detalle-consulta').style.display='none'"><i class="fa-solid fa-xmark"></i></button>
-            <h3 style="color: var(--dark); margin-top:0;"><i class="fa-solid fa-file-medical"></i> Detalle de Consulta</h3>
-            <p style="color: #64748b; font-size: 0.85rem; margin-top: -5px; margin-bottom: 18px;" id="det-meta">Fecha • Profesional</p>
+<div id="toast"></div>
 
-            <div class="detalle-seccion">
-                <h5>Motivo y Evaluación Inicial</h5>
-                <p><strong>Motivo:</strong> <span id="det-motivo"></span></p>
-                <p style="margin-top: 4px;"><strong>Peso registrado:</strong> <span id="det-peso"></span> kg</p>
-            </div>
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+    import { getAuth, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+    import {
+        getFirestore,
+        collection,
+        doc,
+        getDoc,
+        setDoc,
+        addDoc,
+        updateDoc,
+        getDocs,
+        query,
+        where,
+        onSnapshot
+    } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
-            <div class="detalle-seccion">
-                <h5>Síntomas Reportados</h5>
-                <p id="det-sintomas"></p>
-            </div>
+    const firebaseConfig = {
+        apiKey: "AIzaSyBoTDAAebxyRcg0-qneHllYHC7IE-wI68Y",
+        authDomain: "bepy-salud-mascota.firebaseapp.com",
+        projectId: "bepy-salud-mascota"
+    };
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app, "bepy-data");
 
-            <div class="detalle-seccion" style="border-left: 4px solid var(--med);">
-                <h5>Diagnóstico</h5>
-                <p id="det-diagnostico"></p>
-            </div>
+    let userActual = null;
+    let clinicaData = {};
+    let logoBase64 = "";
+    let coordsClinica = { lat: -36.5414, lng: -56.6975 };
+    let mapaCli = null;
+    let pinCli = null;
 
-            <div class="detalle-seccion" style="border-left: 4px solid var(--success);">
-                <h5>Tratamiento Indicado</h5>
-                <p id="det-tratamiento"></p>
-            </div>
+    let pacienteActual = null;
+    let unsubVacunas = null;
+    let unsubConsultas = null;
 
-            <button class="btn-guardar" style="background: white; color: var(--dark); border: 2px solid #cbd5e1;" onclick="document.getElementById('modal-detalle-consulta').style.display='none'">Cerrar Historial</button>
-        </div>
-    </div>
+    function esc(t) { return String(t ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+    function toast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('visible');
+        setTimeout(() => el.classList.remove('visible'), 2800);
+    }
 
-    <!-- MODAL 3: APLICAR VACUNA -->
-    <div id="modal-vacuna" class="modal-overlay">
-        <div class="modal-content">
-            <button class="btn-cerrar-modal" onclick="document.getElementById('modal-vacuna').style.display='none'"><i class="fa-solid fa-xmark"></i></button>
-            <h3 style="color: var(--primary); margin-top:0;"><i class="fa-solid fa-syringe"></i> Aplicar Vacuna</h3>
+    // Fechas por defecto para vacunas (hoy + 1 año)
+    function initFechasVacuna() {
+        const hoy = new Date();
+        const prox = new Date();
+        prox.setFullYear(prox.getFullYear() + 1);
+        document.getElementById('vac-fecha').value = hoy.toISOString().slice(0, 10);
+        document.getElementById('vac-vencimiento').value = prox.toISOString().slice(0, 10);
+    }
+    initFechasVacuna();
 
-            <label class="input-label">Tipo de Vacuna *</label>
-            <select id="vacuna-tipo" class="input-form">
-                <option value="" disabled selected>Seleccioná una vacuna...</option>
-                <optgroup label="Perros">
-                    <option value="Antirrábica">Antirrábica</option>
-                    <option value="Séxtuple">Séxtuple (Múltiple)</option>
-                    <option value="Quíntuple">Quíntuple</option>
-                    <option value="Tos de las Perreras">Tos de las Perreras</option>
-                </optgroup>
-                <optgroup label="Gatos">
-                    <option value="Antirrábica">Antirrábica</option>
-                    <option value="Triple Felina">Triple Felina</option>
-                    <option value="Leucemia Felina">Leucemia Felina (FeLV)</option>
-                </optgroup>
-            </select>
+    // ==========================================
+    // VERIFICACIÓN DE ACCESO PROFESIONAL / CEO
+    // ==========================================
+    onAuthStateChanged(auth, async (user) => {
+        if (!user) { window.location.href = "index.html"; return; }
+        try {
+            const uSnap = await getDoc(doc(db, "usuarios", user.uid));
+            const uData = uSnap.exists() ? uSnap.data() : {};
+            const rol = (uData.rol || 'usuario').toLowerCase().trim();
 
-            <div style="display: flex; gap: 14px; flex-wrap: wrap;">
-                <div style="flex: 1; min-width: 140px;">
-                    <label class="input-label">Fecha Aplicación</label>
-                    <input type="date" id="vacuna-fecha" class="input-form">
-                </div>
-                <div style="flex: 1; min-width: 140px;">
-                    <label class="input-label" style="color: var(--success);">Vencimiento (1 Año)</label>
-                    <input type="date" id="vacuna-vencimiento" class="input-form" style="background: #f8fafc;">
-                </div>
-            </div>
-
-            <button id="btn-guardar-vacuna" class="btn-guardar btn-guardar-vacuna">Firmar y Guardar Vacuna</button>
-            <p id="msj-vacuna" style="text-align: center; font-weight: bold; margin-top: 10px;"></p>
-        </div>
-    </div>
-
-    <!-- CEREBRO FIREBASE UNIFICADO -->
-    <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-        import { getAuth, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
-        import {
-            getFirestore,
-            collection,
-            query,
-            where,
-            getDocs,
-            getDoc,
-            addDoc,
-            setDoc,
-            doc,
-            updateDoc,
-            deleteDoc
-        } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
-
-        const firebaseConfig = {
-            apiKey: "AIzaSyBoTDAAebxyRcg0-qneHllYHC7IE-wI68Y",
-            authDomain: "bepy-salud-mascota.firebaseapp.com",
-            projectId: "bepy-salud-mascota"
-        };
-        const app = initializeApp(firebaseConfig);
-        const auth = getAuth(app);
-        const db = getFirestore(app, "bepy-data");
-
-        let profesionalActual = null;
-        let perfilProfesional = null;
-        let fotoClinicaBase64 = null;
-        let mascotaActualId = null;
-        let consultasLocales = [];
-
-        function esc(texto) {
-            return String(texto ?? '')
-                .replace(/&/g, '&amp;')
-                .replace(/</g, '&lt;')
-                .replace(/>/g, '&gt;')
-                .replace(/"/g, '&quot;');
-        }
-
-        // =====================================
-        // GUARDIA DE SEGURIDAD (VET / ADMIN)
-        // =====================================
-        onAuthStateChanged(auth, async (user) => {
-            if (!user) {
-                window.location.href = "index.html";
+            if (!['profesional', 'veterinario', 'admin', 'ceo'].includes(rol)) {
+                document.getElementById('texto-carga').innerText = "Acceso exclusivo para veterinarios. Redirigiendo...";
+                setTimeout(() => { window.location.href = "panel-usuario.html"; }, 1200);
                 return;
             }
 
-            try {
-                const snap = await getDoc(doc(db, "usuarios", user.uid));
-                const data = snap.exists() ? snap.data() : {};
-                const rol = (data.rol || 'usuario').toString().toLowerCase().trim();
+            userActual = user;
+            await cargarPerfilClinica(uData);
+            document.getElementById('pantalla-carga').style.display = 'none';
+        } catch (err) {
+            console.error(err);
+            document.getElementById('texto-carga').innerText = "Error de conexión. Volviendo al inicio...";
+            setTimeout(() => { window.location.href = "index.html"; }, 1500);
+        }
+    });
 
-                if (!['profesional', 'veterinario', 'admin', 'ceo'].includes(rol)) {
-                    document.getElementById('texto-verificacion').innerText = "Acceso exclusivo para veterinarios. Redirigiendo...";
-                    setTimeout(() => { window.location.href = "panel-usuario.html"; }, 1200);
-                    return;
-                }
+    document.getElementById('btn-salir').addEventListener('click', async () => {
+        await signOut(auth);
+        window.location.href = "index.html";
+    });
 
-                profesionalActual = user;
-                perfilProfesional = data;
-                document.getElementById('vet-email-label').innerText = data.nombre ? `Dr/a. ${data.nombre}` : user.email;
-
-                if (rol === 'admin' || rol === 'ceo') {
-                    document.getElementById('btn-ceo-atajo').style.display = 'block';
-                }
-
-                document.getElementById('pantalla-verificacion').style.display = 'none';
-                document.getElementById('app-shell').style.display = 'flex';
-
-                cargarMiClinica();
-                cargarEstadisticasRed();
-                cargarBlogComunidad();
-                cargarMisPromociones();
-
-                // Si viene con ?id=BEPY-XXXX en la URL, busca directo al paciente
-                const paramId = new URLSearchParams(window.location.search).get('id');
-                if (paramId) {
-                    showSection('pacientes', document.getElementById('nav-pacientes'));
-                    document.getElementById('input-codigo').value = paramId;
-                    buscarPaciente();
-                }
-            } catch (err) {
-                console.error("Error validando profesional:", err);
-                window.location.href = "index.html";
-            }
-        });
-
-        document.getElementById('btn-salir').addEventListener('click', async () => {
-            await signOut(auth);
-            window.location.href = "index.html";
-        });
-
-        window.showSection = function(id, el) {
-            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
-            document.querySelectorAll('.nav-link').forEach(n => n.classList.remove('active'));
-            document.getElementById(id).classList.add('active');
-            if (el) el.classList.add('active');
+    // ==========================================
+    // CARGA Y GUARDADO DE PERFIL DE CLÍNICA
+    // ==========================================
+    async function cargarPerfilClinica(uData) {
+        const snap = await getDoc(doc(db, "profesionales", userActual.uid));
+        clinicaData = snap.exists() ? snap.data() : {
+            clinica: uData.nombre || '',
+            localidad: uData.localidad || '',
+            email: userActual.email,
+            guardia: false
         };
 
-        document.querySelectorAll('.modal-overlay').forEach(overlay => {
-            overlay.addEventListener('click', (e) => {
-                if (e.target === overlay) overlay.style.display = 'none';
-            });
-        });
+        document.getElementById('cli-nombre').value = clinicaData.clinica || clinicaData.nombre || '';
+        document.getElementById('cli-matricula').value = clinicaData.matricula || '';
+        document.getElementById('cli-especialidad').value = clinicaData.especialidad || '';
+        document.getElementById('cli-whatsapp').value = clinicaData.whatsapp || clinicaData.telefono || '';
+        document.getElementById('cli-direccion').value = clinicaData.direccion || '';
+        document.getElementById('cli-localidad').value = clinicaData.localidad || '';
+        document.getElementById('cli-horarios').value = clinicaData.horarios || '';
+        document.getElementById('cli-promo').value = clinicaData.promo || '';
+        document.getElementById('cli-promo-activa').checked = Boolean(clinicaData.promo_activa);
 
-        // =====================================
-        // 0. MI CLÍNICA EN LA RED (profesionales/{uid})
-        // =====================================
-        async function cargarMiClinica() {
-            try {
-                const snap = await getDoc(doc(db, "profesionales", profesionalActual.uid));
-                if (snap.exists()) {
-                    const p = snap.data();
-                    document.getElementById('cli-clinica').value = p.clinica || '';
-                    document.getElementById('cli-nombre').value = p.nombre || perfilProfesional?.nombre || '';
-                    document.getElementById('cli-matricula').value = p.matricula || '';
-                    document.getElementById('cli-especialidad').value = p.especialidad || '';
-                    document.getElementById('cli-localidad').value = p.localidad || perfilProfesional?.localidad || '';
-                    document.getElementById('cli-direccion').value = p.direccion || '';
-                    document.getElementById('cli-horarios').value = p.horarios || '';
-                    document.getElementById('cli-whatsapp').value = p.whatsapp || '';
-                    document.getElementById('cli-guardia').checked = p.guardia === true;
-                    if (p.matricula) perfilProfesional.matricula = p.matricula;
-                    if (p.fotoBase64) {
-                        fotoClinicaBase64 = p.fotoBase64;
-                        document.getElementById('clinica-foto-preview').innerHTML = `<img src="${p.fotoBase64}" alt="Clínica">`;
-                    }
-                } else {
-                    document.getElementById('cli-nombre').value = perfilProfesional?.nombre || '';
-                    document.getElementById('cli-localidad').value = perfilProfesional?.localidad || '';
-                }
-            } catch (e) {
-                console.warn("No se pudo cargar perfil de clínica:", e);
-            }
+        logoBase64 = clinicaData.fotoBase64 || '';
+        if (logoBase64) {
+            document.getElementById('clinica-logo-thumb').innerHTML = `<img src="${logoBase64}" alt="Logo clínica">`;
         }
 
-        document.getElementById('clinica-foto-input').addEventListener('change', function(e) {
-            const file = e.target.files[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = function(ev) {
-                const img = new Image();
-                img.onload = function() {
-                    const canvas = document.createElement('canvas');
-                    canvas.width = 320;
-                    canvas.height = img.height * (320 / img.width);
-                    canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
-                    fotoClinicaBase64 = canvas.toDataURL('image/jpeg', 0.8);
-                    document.getElementById('clinica-foto-preview').innerHTML = `<img src="${fotoClinicaBase64}" alt="Clínica">`;
-                };
-                img.src = ev.target.result;
+        if (clinicaData.lat && clinicaData.lng) {
+            coordsClinica = { lat: Number(clinicaData.lat), lng: Number(clinicaData.lng) };
+            document.getElementById('cli-coords-txt').textContent = `Ubicación guardada (${coordsClinica.lat.toFixed(4)}, ${coordsClinica.lng.toFixed(4)})`;
+        }
+
+        actualizarUIGuardia(Boolean(clinicaData.guardia));
+        actualizarPreviewClinica();
+    }
+
+    // INTERRUPTOR EN VIVO DE GUARDIA 24 HS
+    function actualizarUIGuardia(activa) {
+        const banner = document.getElementById('guardia-banner');
+        const toggle = document.getElementById('toggle-guardia');
+        const imgPin = document.getElementById('img-pin-guardia');
+        toggle.checked = activa;
+        banner.classList.toggle('activa', activa);
+        imgPin.src = activa ? 'pin-vet-24h.png' : 'pin-vet-bepy.png';
+        document.getElementById('label-switch-guardia').textContent = activa ? 'ACTIVA 24 HS' : 'OFF';
+        document.getElementById('titulo-guardia').textContent = activa ? 'Guardia 24 hs ACTIVA en el mapa' : 'Guardia 24 hs desactivada';
+        document.getElementById('sub-guardia').textContent = activa
+            ? 'Tu clínica aparece destacada con pulso rojo en Red Bepy y en el filtro de urgencias 24 hs.'
+            : 'Activá este interruptor cuando estés de turno para destacarte con pulso rojo en el mapa de Bepy.';
+        actualizarPreviewClinica();
+    }
+
+    document.getElementById('toggle-guardia').addEventListener('change', async (e) => {
+        const activa = e.target.checked;
+        actualizarUIGuardia(activa);
+        try {
+            await setDoc(doc(db, "profesionales", userActual.uid), {
+                guardia: activa,
+                actualizado_en: new Date().toISOString()
+            }, { merge: true });
+            await updateDoc(doc(db, "usuarios", userActual.uid), { guardia: activa }).catch(() => {});
+            clinicaData.guardia = activa;
+            toast(activa ? "🚨 Guardia 24 hs activada en el mapa en vivo." : "Guardia 24 hs desactivada.");
+        } catch (err) {
+            console.error(err);
+            actualizarUIGuardia(!activa);
+            toast("No se pudo actualizar la guardia. Revisá tu conexión.");
+        }
+    });
+
+    // SUBIDA DE LOGO COMPRIMIDO
+    document.getElementById('clinica-logo-file').addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+            const img = new Image();
+            img.onload = () => {
+                const canvas = document.createElement('canvas');
+                const maxW = 420;
+                const scale = Math.min(1, maxW / img.width);
+                canvas.width = img.width * scale;
+                canvas.height = img.height * scale;
+                canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+                logoBase64 = canvas.toDataURL('image/jpeg', 0.82);
+                document.getElementById('clinica-logo-thumb').innerHTML = `<img src="${logoBase64}" alt="Logo">`;
+                actualizarPreviewClinica();
             };
-            reader.readAsDataURL(file);
-        });
+            img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+    });
 
-        document.getElementById('btn-guardar-clinica').addEventListener('click', async () => {
-            const clinica = document.getElementById('cli-clinica').value.trim();
-            const nombre = document.getElementById('cli-nombre').value.trim();
-            const localidad = document.getElementById('cli-localidad').value.trim();
-            const msj = document.getElementById('msj-clinica');
+    // PREVIEW EN VIVO DE LA TARJETA
+    function actualizarPreviewClinica() {
+        const nombre = document.getElementById('cli-nombre').value.trim() || 'Tu Veterinaria';
+        const mat = document.getElementById('cli-matricula').value.trim();
+        const esp = document.getElementById('cli-especialidad').value.trim() || (mat ? `Mat. ${mat}` : 'Clínica Veterinaria');
+        const dir = document.getElementById('cli-direccion').value.trim();
+        const loc = document.getElementById('cli-localidad').value.trim();
+        const hor = document.getElementById('cli-horarios').value.trim() || 'Consultar turnos';
+        const tel = document.getElementById('cli-whatsapp').value.trim() || 'WhatsApp de turnos';
+        const promo = document.getElementById('cli-promo').value.trim();
+        const promoOn = document.getElementById('cli-promo-activa').checked;
+        const guardia = document.getElementById('toggle-guardia').checked;
 
-            if (!clinica || !nombre || !localidad) {
-                msj.style.color = "var(--danger)";
-                msj.innerText = "Completá al menos Nombre de la Clínica, Profesional y Localidad.";
-                return;
-            }
+        document.getElementById('prev-nombre').textContent = nombre;
+        document.getElementById('prev-esp').textContent = esp;
+        document.getElementById('prev-dir').textContent = [dir, loc].filter(Boolean).join(' • ') || 'Costa Atlántica';
+        document.getElementById('prev-hor').textContent = hor;
+        document.getElementById('prev-tel').textContent = tel;
 
-            const btn = document.getElementById('btn-guardar-clinica');
-            btn.disabled = true;
-            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Guardando...';
-
-            const matricula = document.getElementById('cli-matricula').value.trim();
-            try {
-                await setDoc(doc(db, "profesionales", profesionalActual.uid), {
-                    uid: profesionalActual.uid,
-                    email: profesionalActual.email,
-                    clinica,
-                    nombre,
-                    matricula,
-                    especialidad: document.getElementById('cli-especialidad').value.trim() || 'Clínica Veterinaria',
-                    localidad,
-                    direccion: document.getElementById('cli-direccion').value.trim(),
-                    horarios: document.getElementById('cli-horarios').value.trim(),
-                    whatsapp: document.getElementById('cli-whatsapp').value.trim(),
-                    guardia: document.getElementById('cli-guardia').checked,
-                    fotoBase64: fotoClinicaBase64 || null,
-                    actualizado_en: new Date().toISOString()
-                }, { merge: true });
-
-                if (matricula) perfilProfesional.matricula = matricula;
-                msj.style.color = "var(--success)";
-                msj.innerText = "¡Listo! Tu clínica ya está publicada y visible en red.html.";
-            } catch (e) {
-                console.error(e);
-                msj.style.color = "var(--danger)";
-                msj.innerText = "Error al guardar la ficha de tu clínica.";
-            } finally {
-                btn.disabled = false;
-                btn.innerHTML = '<i class="fa-solid fa-floppy-disk"></i> Publicar / Actualizar Mi Ficha en la Red';
-            }
-        });
-
-        // =====================================
-        // 1. BUSCADOR Y FICHA CLÍNICA
-        // =====================================
-        const btnBuscar = document.getElementById('btn-buscar');
-        const inputCodigo = document.getElementById('input-codigo');
-        const resultadoDiv = document.getElementById('resultado-clinico');
-
-        inputCodigo.addEventListener('keypress', (e) => { if (e.key === 'Enter') buscarPaciente(); });
-        btnBuscar.addEventListener('click', buscarPaciente);
-
-        async function buscarPaciente() {
-            const codigo = inputCodigo.value.trim().toUpperCase();
-            if (!codigo) return;
-
-            resultadoDiv.style.display = 'none';
-            document.getElementById('msj-error').style.display = 'none';
-            btnBuscar.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i>';
-
-            try {
-                const q = query(collection(db, "mascotas"), where("codigo_bepy", "==", codigo));
-                const consulta = await getDocs(q);
-
-                if (consulta.empty) {
-                    mascotaActualId = null;
-                    document.getElementById('msj-error').style.display = 'block';
-                    return;
-                }
-
-                const docPac = consulta.docs[0];
-                mascotaActualId = docPac.id;
-                dibujarFichaClinica(docPac.data());
-
-                cargarHistorialClinico();
-                cargarHistorialVacunas();
-            } catch (error) {
-                console.error(error);
-                document.getElementById('msj-error').innerText = "Error de conexión al buscar paciente.";
-                document.getElementById('msj-error').style.display = 'block';
-            } finally {
-                btnBuscar.innerHTML = '<i class="fa-solid fa-magnifying-glass"></i>';
+        const media = document.getElementById('prev-media');
+        const oldImg = media.querySelector('img');
+        const oldIcon = media.querySelector('i.fa-user-doctor');
+        if (logoBase64) {
+            if (oldIcon) oldIcon.style.display = 'none';
+            if (oldImg) oldImg.src = logoBase64;
+            else {
+                const img = document.createElement('img');
+                img.src = logoBase64;
+                media.prepend(img);
             }
         }
 
-        function dibujarFichaClinica(datos) {
-            document.getElementById('ficha-nombre').innerText = datos.nombre || 'Sin nombre';
-            document.getElementById('ficha-subtitulo').innerText = `${datos.especie || 'Mascota'} • ${datos.raza || 'Mestizo'} • ${datos.edad || '-'} años`;
-            document.getElementById('ficha-codigo').innerText = datos.codigo_bepy || '--';
-            document.getElementById('ficha-peso').innerText = datos.peso ? `${datos.peso} kg` : 'Sin dato';
-            document.getElementById('ficha-reproduccion').innerText = datos.reproduccion || 'Sin definir';
-            document.getElementById('link-perfil-publico').href = `perfil-publico.html?id=${encodeURIComponent(datos.codigo_bepy || '')}`;
+        const pill = document.getElementById('prev-pill-estado');
+        pill.textContent = guardia ? '🚨 Guardia 24 hs' : 'Veterinaria';
+        pill.classList.toggle('guardia', guardia);
 
-            const bannerSos = document.getElementById('banner-sos-container');
-            if (datos.estado_sos === true) {
-                bannerSos.innerHTML = `<div class="banner-sos-vet"><i class="fa-solid fa-triangle-exclamation"></i> ATENCIÓN: ESTA MASCOTA TIENE ALERTA S.O.S. ACTIVA (PERDIDA)</div>`;
-            } else {
-                bannerSos.innerHTML = "";
-            }
-
-            const contFoto = document.getElementById('ficha-foto');
-            if (datos.fotoBase64) {
-                contFoto.innerHTML = `<img src="${datos.fotoBase64}" alt="${esc(datos.nombre)}">`;
-            } else {
-                contFoto.innerHTML = `<i class="fa-solid ${datos.especie === 'gato' ? 'fa-cat' : 'fa-dog'}"></i>`;
-            }
-
-            const contAlerta = document.getElementById('contenedor-alerta');
-            if (datos.alerta_medica && datos.alerta_medica.trim() !== '') {
-                contAlerta.innerHTML = `
-                    <div class="alerta-critica">
-                        <i class="fa-solid fa-triangle-exclamation" style="font-size:1.5rem;"></i>
-                        <div>
-                            <strong style="display:block; font-size:0.82rem; text-transform:uppercase;">Alerta Médica</strong>
-                            <span style="font-size: 0.98rem; font-weight:bold;">${esc(datos.alerta_medica)}</span>
-                        </div>
-                    </div>`;
-            } else {
-                contAlerta.innerHTML = "";
-            }
-
-            resultadoDiv.style.display = 'block';
+        const promoBadge = document.getElementById('prev-promo-badge');
+        if (promoOn && promo) {
+            promoBadge.style.display = 'inline-block';
+            promoBadge.querySelector('span').textContent = promo;
+        } else {
+            promoBadge.style.display = 'none';
         }
+    }
 
-        // =====================================
-        // 2. HISTORIAL CLÍNICO
-        // =====================================
-        document.getElementById('btn-abrir-consulta').addEventListener('click', () => {
-            if (!mascotaActualId) return;
-            document.getElementById('msj-consulta').innerText = "";
-            document.getElementById('modal-consulta').style.display = 'flex';
+    ['cli-nombre', 'cli-matricula', 'cli-especialidad', 'cli-direccion', 'cli-localidad', 'cli-horarios', 'cli-whatsapp', 'cli-promo', 'cli-promo-activa'].forEach(id => {
+        document.getElementById(id).addEventListener('input', actualizarPreviewClinica);
+        document.getElementById(id).addEventListener('change', actualizarPreviewClinica);
+    });
+
+    window.aplicarHorario = function(txt) {
+        document.getElementById('cli-horarios').value = txt;
+        actualizarPreviewClinica();
+    };
+
+    // MAPA DE UBICACIÓN DE LA CLÍNICA
+    function initMapaClinica() {
+        if (mapaCli) { mapaCli.invalidateSize(); return; }
+        mapaCli = L.map('mapa-clinica').setView([coordsClinica.lat, coordsClinica.lng], 13);
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '&copy; OpenStreetMap',
+            maxZoom: 19
+        }).addTo(mapaCli);
+
+        const ic = L.icon({ iconUrl: 'pin-vet-bepy.png', iconSize: [38, 38], iconAnchor: [19, 38] });
+        pinCli = L.marker([coordsClinica.lat, coordsClinica.lng], { icon: ic, draggable: true }).addTo(mapaCli);
+
+        pinCli.on('dragend', () => {
+            const p = pinCli.getLatLng();
+            coordsClinica = { lat: p.lat, lng: p.lng };
+            document.getElementById('cli-coords-txt').textContent = `Ubicación marcada (${p.lat.toFixed(4)}, ${p.lng.toFixed(4)})`;
         });
-
-        document.getElementById('btn-guardar-consulta').addEventListener('click', async () => {
-            if (!mascotaActualId) return;
-            const motivo = document.getElementById('cons-motivo').value.trim();
-            const diagnostico = document.getElementById('cons-diagnostico').value.trim();
-            const sintomas = document.getElementById('cons-sintomas').value.trim() || "Sin observaciones";
-            const tratamiento = document.getElementById('cons-tratamiento').value.trim() || "Sin tratamiento específico";
-            const peso = document.getElementById('cons-peso').value.trim();
-
-            const btn = document.getElementById('btn-guardar-consulta');
-            const msj = document.getElementById('msj-consulta');
-
-            if (!motivo || !diagnostico) {
-                msj.innerText = "Motivo y Diagnóstico son obligatorios.";
-                msj.style.color = "var(--danger)";
-                return;
-            }
-
-            btn.innerHTML = "<i class='fa-solid fa-spinner fa-spin'></i> Guardando...";
-            btn.disabled = true;
-
-            try {
-                await addDoc(collection(db, "consultas"), {
-                    mascota_id: mascotaActualId,
-                    veterinario_uid: profesionalActual.uid,
-                    veterinario_email: profesionalActual.email,
-                    fecha: new Date().toISOString(),
-                    motivo,
-                    sintomas,
-                    diagnostico,
-                    tratamiento,
-                    peso: peso || "--"
-                });
-
-                // Intenta actualizar peso en ficha de mascota sin bloquear si las reglas restringen edición
-                if (peso) {
-                    try {
-                        await updateDoc(doc(db, "mascotas", mascotaActualId), { peso });
-                        document.getElementById('ficha-peso').innerText = `${peso} kg`;
-                    } catch (e) { console.warn("Peso registrado solo en consulta:", e.code); }
-                }
-
-                msj.innerText = "¡Consulta guardada y sellada!";
-                msj.style.color = "var(--success)";
-
-                setTimeout(() => {
-                    document.getElementById('modal-consulta').style.display = 'none';
-                    btn.innerHTML = '<i class="fa-solid fa-floppy-disk"></i> Firmar y Guardar Historial';
-                    btn.disabled = false;
-                    ['motivo', 'peso', 'sintomas', 'diagnostico', 'tratamiento'].forEach(id => document.getElementById('cons-' + id).value = '');
-                    msj.innerText = "";
-                    cargarHistorialClinico();
-                    cargarEstadisticasRed();
-                }, 900);
-            } catch (error) {
-                console.error(error);
-                msj.innerText = "Error al guardar: " + error.message;
-                msj.style.color = "var(--danger)";
-                btn.innerHTML = '<i class="fa-solid fa-floppy-disk"></i> Firmar y Guardar Historial';
-                btn.disabled = false;
-            }
+        mapaCli.on('click', (e) => {
+            pinCli.setLatLng(e.latlng);
+            coordsClinica = { lat: e.latlng.lat, lng: e.latlng.lng };
+            document.getElementById('cli-coords-txt').textContent = `Ubicación marcada (${e.latlng.lat.toFixed(4)}, ${e.latlng.lng.toFixed(4)})`;
         });
+    }
 
-        async function cargarHistorialClinico() {
-            const cont = document.getElementById('contenedor-consultas');
-            cont.innerHTML = '<p style="text-align:center; color:#94a3b8;"><i class="fa-solid fa-spinner fa-spin"></i> Cargando...</p>';
-
-            try {
-                const q = query(collection(db, "consultas"), where("mascota_id", "==", mascotaActualId));
-                const res = await getDocs(q);
-
-                if (res.empty) {
-                    cont.innerHTML = '<p style="color: #94a3b8; font-size: 0.9rem; text-align: center; margin: 10px 0;">No hay consultas previas.</p>';
-                    return;
+    window.capturarGpsClinica = function() {
+        if (!navigator.geolocation) { toast("Tu dispositivo no permite GPS."); return; }
+        navigator.geolocation.getCurrentPosition(
+            (pos) => {
+                coordsClinica = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+                if (mapaCli && pinCli) {
+                    mapaCli.setView([coordsClinica.lat, coordsClinica.lng], 16);
+                    pinCli.setLatLng([coordsClinica.lat, coordsClinica.lng]);
                 }
+                document.getElementById('cli-coords-txt').textContent = `✅ GPS capturado (${coordsClinica.lat.toFixed(4)}, ${coordsClinica.lng.toFixed(4)})`;
+                toast("Ubicación capturada.");
+            },
+            () => toast("No se otorgó permiso de GPS."),
+            { enableHighAccuracy: true, timeout: 10000 }
+        );
+    };
 
-                consultasLocales = [];
-                res.forEach(d => { const data = d.data(); data.id = d.id; consultasLocales.push(data); });
-                consultasLocales.sort((a, b) => new Date(b.fecha || 0) - new Date(a.fecha || 0));
+    document.getElementById('form-clinica').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const btn = document.getElementById('btn-guardar-clinica');
+        btn.disabled = true;
+        btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Guardando...';
 
-                cont.innerHTML = "";
-                consultasLocales.forEach(c => {
-                    const fechaAr = c.fecha ? new Date(c.fecha).toLocaleDateString('es-AR') : '-';
-                    const vetName = (c.veterinario_email || 'Veterinario').split('@')[0];
-
-                    cont.innerHTML += `
-                        <div class="historial-item">
-                            <div class="historial-header">
-                                <span class="historial-fecha"><i class="fa-regular fa-calendar"></i> ${esc(fechaAr)}</span>
-                            </div>
-                            <h4 class="historial-motivo">${esc(c.motivo)}</h4>
-                            <p style="font-size:0.8rem; color:#64748b; margin:0;"><i class="fa-solid fa-stethoscope"></i> Dr/a. ${esc(vetName)}</p>
-                            <button class="btn-ver-detalle" onclick="window.abrirDetalleConsulta('${esc(c.id)}')">Ver Detalle Completo</button>
-                        </div>
-                    `;
-                });
-            } catch (e) {
-                console.error(e);
-                cont.innerHTML = '<p style="color:var(--danger); text-align:center;">Error al cargar historial.</p>';
-            }
-        }
-
-        window.abrirDetalleConsulta = function(id) {
-            const c = consultasLocales.find(x => x.id === id);
-            if (!c) return;
-            const fechaAr = c.fecha ? new Date(c.fecha).toLocaleDateString('es-AR', { year: 'numeric', month: 'long', day: 'numeric' }) : '-';
-
-            document.getElementById('det-meta').innerText = `${fechaAr} • Atendido por: ${c.veterinario_email || 'Veterinario'}`;
-            document.getElementById('det-motivo').innerText = c.motivo || '-';
-            document.getElementById('det-peso').innerText = c.peso || '--';
-            document.getElementById('det-sintomas').innerText = c.sintomas || '-';
-            document.getElementById('det-diagnostico').innerText = c.diagnostico || '-';
-            document.getElementById('det-tratamiento').innerText = c.tratamiento || '-';
-
-            document.getElementById('modal-detalle-consulta').style.display = 'flex';
+        const payload = {
+            uid: userActual.uid,
+            email: userActual.email,
+            clinica: document.getElementById('cli-nombre').value.trim(),
+            nombre: document.getElementById('cli-nombre').value.trim(),
+            matricula: document.getElementById('cli-matricula').value.trim(),
+            especialidad: document.getElementById('cli-especialidad').value.trim() || 'Clínica Veterinaria',
+            whatsapp: document.getElementById('cli-whatsapp').value.trim(),
+            direccion: document.getElementById('cli-direccion').value.trim(),
+            localidad: document.getElementById('cli-localidad').value.trim(),
+            horarios: document.getElementById('cli-horarios').value.trim() || 'Consultar turnos',
+            promo: document.getElementById('cli-promo').value.trim(),
+            promo_activa: document.getElementById('cli-promo-activa').checked,
+            guardia: document.getElementById('toggle-guardia').checked,
+            fotoBase64: logoBase64,
+            lat: coordsClinica.lat,
+            lng: coordsClinica.lng,
+            actualizado_en: new Date().toISOString()
         };
 
-        // =====================================
-        // 3. VACUNAS (CON FECHA LOCAL SEGURA)
-        // =====================================
-        const modalVacuna = document.getElementById('modal-vacuna');
+        try {
+            await setDoc(doc(db, "profesionales", userActual.uid), payload, { merge: true });
+            await updateDoc(doc(db, "usuarios", userActual.uid), {
+                nombre: payload.clinica,
+                localidad: payload.localidad,
+                lat: payload.lat,
+                lng: payload.lng,
+                guardia: payload.guardia
+            }).catch(() => {});
+            clinicaData = { ...clinicaData, ...payload };
+            toast("✅ Perfil de clínica actualizado en Red Bepy.");
+        } catch (err) {
+            console.error(err);
+            toast("Error al guardar: " + err.message);
+        } finally {
+            btn.disabled = false;
+            btn.innerHTML = '<i class="fa-solid fa-floppy-disk"></i> Guardar Perfil y Publicar en Red Bepy';
+        }
+    });
 
-        function hoyLocalISO() {
-            const d = new Date();
-            const yyyy = d.getFullYear();
-            const mm = String(d.getMonth() + 1).padStart(2, '0');
-            const dd = String(d.getDate()).padStart(2, '0');
-            return `${yyyy}-${mm}-${dd}`;
+    // ==========================================
+    // NAVEGACIÓN DE VISTAS Y SUBTABS
+    // ==========================================
+    window.cambiarVista = function(vista) {
+        document.getElementById('tab-btn-pacientes').classList.toggle('activo', vista === 'pacientes');
+        document.getElementById('tab-btn-clinica').classList.toggle('activo', vista === 'clinica');
+        document.getElementById('vista-pacientes').classList.toggle('activa', vista === 'pacientes');
+        document.getElementById('vista-clinica').classList.toggle('activa', vista === 'clinica');
+        if (vista === 'clinica') setTimeout(initMapaClinica, 80);
+    };
+
+    window.cambiarSubClinica = function(sub) {
+        document.querySelectorAll('.subtab-btn').forEach(b => b.classList.toggle('activo', b.getAttribute('data-sub') === sub));
+        document.querySelectorAll('.clinica-panel').forEach(p => p.classList.remove('activo'));
+        document.getElementById(`panel-sub-${sub}`).classList.add('activo');
+    };
+
+    window.actualizarSugerenciasVacuna = function() {
+        const cat = document.getElementById('vac-cat').value;
+        const inp = document.getElementById('vac-tipo');
+        const hoy = new Date();
+        const prox = new Date();
+        if (cat === 'Vacuna') {
+            inp.placeholder = "Ej: Antirrábica, Séxtuple, Triple Felina...";
+            prox.setFullYear(prox.getFullYear() + 1);
+        } else if (cat === 'Desparasitación Interna') {
+            inp.placeholder = "Ej: Antiparasitario interno amplio espectro";
+            prox.setMonth(prox.getMonth() + 3);
+        } else {
+            inp.placeholder = "Ej: Pipeta / Comprimido antipulgas y garrapatas";
+            prox.setMonth(prox.getMonth() + 1);
+        }
+        document.getElementById('vac-vencimiento').value = prox.toISOString().slice(0, 10);
+    };
+
+    // ==========================================
+    // BÚSQUEDA DE PACIENTES Y LIBRETA EN VIVO
+    // ==========================================
+    document.getElementById('form-buscar-paciente').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        let qTxt = document.getElementById('input-buscar-pac').value.trim();
+        if (!qTxt) return;
+
+        // Si pegan una URL de QR (ej: .../perfil-publico.html?id=BEPY-A4X1), extraer el código
+        if (qTxt.includes('id=')) {
+            const match = qTxt.match(/[?&]id=([^&]+)/i);
+            if (match) qTxt = decodeURIComponent(match[1]);
         }
 
-        function calcVencimiento(fechaBase) {
-            if (!fechaBase) return;
-            const f = new Date(fechaBase + 'T12:00:00');
-            f.setFullYear(f.getFullYear() + 1);
-            const yyyy = f.getFullYear();
-            const mm = String(f.getMonth() + 1).padStart(2, '0');
-            const dd = String(f.getDate()).padStart(2, '0');
-            document.getElementById('vacuna-vencimiento').value = `${yyyy}-${mm}-${dd}`;
-        }
+        const btn = document.getElementById('btn-buscar-pac');
+        const cont = document.getElementById('resultados-busqueda');
+        btn.disabled = true;
+        cont.innerHTML = `<p style="color:var(--muted);"><i class="fa-solid fa-spinner fa-spin"></i> Buscando en bepy-data...</p>`;
 
-        document.getElementById('btn-abrir-vacuna').addEventListener('click', () => {
-            if (!mascotaActualId) return;
-            const hoy = hoyLocalISO();
-            document.getElementById('vacuna-fecha').value = hoy;
-            calcVencimiento(hoy);
-            document.getElementById('msj-vacuna').innerText = "";
-            modalVacuna.style.display = 'flex';
-        });
+        try {
+            const snap = await getDocs(collection(db, "mascotas"));
+            const term = qTxt.toLowerCase();
+            const encontrados = [];
 
-        document.getElementById('vacuna-fecha').addEventListener('change', (e) => calcVencimiento(e.target.value));
+            snap.forEach(d => {
+                const m = { id: d.id, ...d.data() };
+                const cod = (m.codigo_bepy || '').toLowerCase();
+                const nom = (m.nombre || '').toLowerCase();
+                if (cod === term || cod.includes(term) || nom.includes(term)) encontrados.push(m);
+            });
 
-        document.getElementById('btn-guardar-vacuna').addEventListener('click', async () => {
-            if (!mascotaActualId) return;
-            const tipo = document.getElementById('vacuna-tipo').value;
-            const fApp = document.getElementById('vacuna-fecha').value;
-            const fVenc = document.getElementById('vacuna-vencimiento').value;
-            const btn = document.getElementById('btn-guardar-vacuna');
-            const msj = document.getElementById('msj-vacuna');
-
-            if (!tipo) {
-                msj.innerText = "Elegí una vacuna.";
-                msj.style.color = "var(--danger)";
+            if (encontrados.length === 0) {
+                cont.innerHTML = `<p style="color:var(--muted);">No se encontraron mascotas con "<strong>${esc(qTxt)}</strong>".</p>`;
                 return;
             }
 
-            btn.innerHTML = "<i class='fa-solid fa-spinner fa-spin'></i> Guardando...";
-            btn.disabled = true;
-
-            try {
-                await addDoc(collection(db, "vacunas"), {
-                    mascota_id: mascotaActualId,
-                    veterinario_uid: profesionalActual.uid,
-                    veterinario_email: profesionalActual.email,
-                    matricula: perfilProfesional?.matricula || 'Red Bepy',
-                    tipo: tipo,
-                    fecha_aplicacion: fApp,
-                    fecha_vencimiento: fVenc
-                });
-
-                msj.innerText = "¡Vacuna firmada y guardada!";
-                msj.style.color = "var(--success)";
-
-                setTimeout(() => {
-                    modalVacuna.style.display = 'none';
-                    btn.innerHTML = 'Firmar y Guardar Vacuna';
-                    btn.disabled = false;
-                    document.getElementById('vacuna-tipo').value = "";
-                    msj.innerText = "";
-                    cargarHistorialVacunas();
-                }, 900);
-            } catch (error) {
-                console.error(error);
-                msj.innerText = "Error al guardar vacuna.";
-                msj.style.color = "var(--danger)";
-                btn.innerHTML = 'Firmar y Guardar Vacuna';
-                btn.disabled = false;
-            }
-        });
-
-        async function cargarHistorialVacunas() {
-            const cont = document.getElementById('contenedor-vacunas');
-            cont.innerHTML = '<p style="text-align:center; color:#94a3b8;"><i class="fa-solid fa-spinner fa-spin"></i> Cargando...</p>';
-
-            try {
-                const q = query(collection(db, "vacunas"), where("mascota_id", "==", mascotaActualId));
-                const res = await getDocs(q);
-                if (res.empty) {
-                    cont.innerHTML = '<p style="color: #94a3b8; font-size: 0.9rem; text-align: center; margin: 10px 0;">Libreta vacía.</p>';
-                    return;
-                }
-
-                const vac = [];
-                res.forEach(d => vac.push(d.data()));
-                vac.sort((a, b) => new Date(b.fecha_aplicacion || 0) - new Date(a.fecha_aplicacion || 0));
-
-                cont.innerHTML = "";
-                vac.forEach(d => {
-                    const fa = d.fecha_aplicacion ? new Date(d.fecha_aplicacion + 'T12:00:00').toLocaleDateString('es-AR') : '-';
-                    const fv = d.fecha_vencimiento ? new Date(d.fecha_vencimiento + 'T12:00:00').toLocaleDateString('es-AR') : '-';
-                    cont.innerHTML += `
-                        <div class="vacuna-item">
-                            <div>
-                                <h4 style="margin:0 0 3px 0; font-size:0.92rem;"><i class="fa-solid fa-vial" style="color:var(--primary);"></i> ${esc(d.tipo)}</h4>
-                                <p style="margin:0; font-size:0.8rem; color:#64748b;">Aplicada: ${esc(fa)} • Vence: <strong>${esc(fv)}</strong></p>
-                            </div>
-                        </div>`;
-                });
-            } catch (error) {
-                console.error(error);
-                cont.innerHTML = '<p style="color:var(--danger); text-align:center;">Error al cargar vacunas.</p>';
-            }
-        }
-
-        // =====================================
-        // 4. ESTADÍSTICAS, COMUNIDAD Y PROMOS
-        // =====================================
-        async function cargarEstadisticasRed() {
-            try {
-                const [resMascotas, resMisCons] = await Promise.all([
-                    getDocs(collection(db, "mascotas")),
-                    getDocs(query(collection(db, "consultas"), where("veterinario_email", "==", profesionalActual.email)))
-                ]);
-                document.getElementById('stat-total').innerText = resMascotas.size;
-                document.getElementById('stat-consultas').innerText = resMisCons.size;
-            } catch (e) { console.error(e); }
-        }
-
-        document.getElementById('btn-postear').addEventListener('click', async () => {
-            const input = document.getElementById('blog-input');
-            const contenido = input.value.trim();
-            if (!contenido) return;
-            const btn = document.getElementById('btn-postear');
-            btn.disabled = true;
-
-            try {
-                await addDoc(collection(db, "novedades_veterinarias"), {
-                    contenido,
-                    autor: profesionalActual.email,
-                    autor_nombre: perfilProfesional?.nombre || profesionalActual.email.split('@')[0],
-                    fecha: new Date().toISOString()
-                });
-                input.value = "";
-                cargarBlogComunidad();
-            } catch (e) {
-                console.error(e);
-                alert("No se pudo publicar en este momento.");
-            } finally {
-                btn.disabled = false;
-            }
-        });
-
-        async function cargarBlogComunidad() {
-            const cont = document.getElementById('muro-comunidad');
-            try {
-                const res = await getDocs(collection(db, "novedades_veterinarias"));
-                if (res.empty) {
-                    cont.innerHTML = '<p style="color:#94a3b8; text-align:center;">Aún no hay publicaciones en la comunidad.</p>';
-                    return;
-                }
-
-                const posts = [];
-                res.forEach(d => posts.push(d.data()));
-                posts.sort((a, b) => new Date(b.fecha || 0) - new Date(a.fecha || 0));
-
-                cont.innerHTML = "";
-                posts.forEach(p => {
-                    const fecha = p.fecha ? new Date(p.fecha).toLocaleDateString('es-AR') : '-';
-                    const vetName = p.autor_nombre || (p.autor || 'Profesional').split('@')[0];
-                    cont.innerHTML += `
-                        <div class="blog-post">
-                            <div style="display:flex; justify-content:space-between; margin-bottom:8px; font-size:0.8rem; color:#64748b;">
-                                <span><i class="fa-solid fa-user-doctor"></i> Dr/a. ${esc(vetName)}</span>
-                                <span>${esc(fecha)}</span>
-                            </div>
-                            <p style="margin:0; color:#334155; line-height:1.5; white-space:pre-wrap;">${esc(p.contenido)}</p>
-                        </div>
-                    `;
-                });
-            } catch (e) {
-                console.error(e);
-                cont.innerHTML = '<p style="color:var(--danger); text-align:center;">Error al cargar publicaciones.</p>';
-            }
-        }
-
-        // PROMOCIONES REALES
-        document.getElementById('btn-guardar-promo').addEventListener('click', async () => {
-            const titulo = document.getElementById('promo-titulo').value.trim();
-            const descripcion = document.getElementById('promo-desc').value.trim();
-            const msj = document.getElementById('msj-promo');
-
-            if (!titulo) {
-                msj.style.color = "var(--danger)";
-                msj.innerText = "Ingresá un título para la promoción.";
+            if (encontrados.length === 1) {
+                cont.innerHTML = '';
+                seleccionarPaciente(encontrados[0]);
                 return;
             }
 
-            const btn = document.getElementById('btn-guardar-promo');
-            btn.disabled = true;
+            cont.innerHTML = encontrados.slice(0, 8).map(m => `
+                <div class="pac-mini" onclick='window.seleccionarPacienteObj(${JSON.stringify(m).replace(/'/g, "&#39;")})'>
+                    <div class="pac-avatar">
+                        ${m.fotoBase64 ? `<img src="${m.fotoBase64}" alt="${esc(m.nombre)}">` : `<i class="fa-solid ${m.especie === 'gato' ? 'fa-cat' : 'fa-dog'}"></i>`}
+                    </div>
+                    <div>
+                        <strong style="display:block; text-transform:capitalize;">${esc(m.nombre || 'Sin nombre')}</strong>
+                        <small style="color:var(--teal-dark); font-weight:800;">${esc(m.codigo_bepy || 'SIN-ID')}</small>
+                        <small style="color:var(--muted); display:block; text-transform:capitalize;">${esc(m.especie || '')} • ${esc(m.raza || 'Mestizo')}</small>
+                    </div>
+                </div>`).join('');
+        } catch (err) {
+            console.error(err);
+            cont.innerHTML = `<p style="color:var(--danger);">Error al buscar pacientes.</p>`;
+        } finally {
+            btn.disabled = false;
+        }
+    });
 
-            try {
-                await addDoc(collection(db, "promociones"), {
-                    titulo,
-                    descripcion,
-                    profesional_uid: profesionalActual.uid,
-                    profesional_email: profesionalActual.email,
-                    localidad: perfilProfesional?.localidad || 'Costa Atlántica',
-                    activa: true,
-                    fecha_creacion: new Date().toISOString()
-                });
-                document.getElementById('promo-titulo').value = "";
-                document.getElementById('promo-desc').value = "";
-                msj.style.color = "var(--success)";
-                msj.innerText = "¡Promoción publicada en la red!";
-                cargarMisPromociones();
-            } catch (e) {
-                console.error(e);
-                msj.style.color = "var(--danger)";
-                msj.innerText = "Error al guardar promoción.";
-            } finally {
-                btn.disabled = false;
-            }
+    window.seleccionarPacienteObj = function(m) { seleccionarPaciente(m); };
+
+    function seleccionarPaciente(m) {
+        pacienteActual = m;
+        document.getElementById('resultados-busqueda').innerHTML = '';
+        document.getElementById('paciente-activo').classList.add('visible');
+
+        document.getElementById('pac-foto').innerHTML = m.fotoBase64
+            ? `<img src="${m.fotoBase64}" alt="${esc(m.nombre)}">`
+            : `<i class="fa-solid ${m.especie === 'gato' ? 'fa-cat' : 'fa-dog'}"></i>`;
+        document.getElementById('pac-nombre').textContent = m.nombre || 'Sin nombre';
+        document.getElementById('pac-meta').textContent = `${m.especie || 'Mascota'} • ${m.raza || 'Mestizo'} • ${m.edad || '-'} años • ${m.peso || '-'} kg`;
+        document.getElementById('pac-codigo').textContent = m.codigo_bepy || 'SIN-ID';
+        document.getElementById('pac-link-qr').href = `perfil-publico.html?id=${encodeURIComponent(m.codigo_bepy || '')}`;
+        document.getElementById('pac-alerta-texto').textContent = m.alerta_medica || 'Sin alertas médicas registradas.';
+
+        escucharHistorialPaciente(m.id);
+    }
+
+    window.cerrarPaciente = function() {
+        pacienteActual = null;
+        if (unsubVacunas) unsubVacunas();
+        if (unsubConsultas) unsubConsultas();
+        document.getElementById('paciente-activo').classList.remove('visible');
+        document.getElementById('input-buscar-pac').value = '';
+        document.getElementById('input-buscar-pac').focus();
+    };
+
+    window.editarAlertaPaciente = async function() {
+        if (!pacienteActual) return;
+        const nueva = prompt("Actualizá la alerta médica o alergias de " + (pacienteActual.nombre || 'la mascota') + ":", pacienteActual.alerta_medica || '');
+        if (nueva === null) return;
+        try {
+            await updateDoc(doc(db, "mascotas", pacienteActual.id), { alerta_medica: nueva.trim() });
+            pacienteActual.alerta_medica = nueva.trim();
+            document.getElementById('pac-alerta-texto').textContent = pacienteActual.alerta_medica || 'Sin alertas médicas registradas.';
+            toast("Alerta médica actualizada en el perfil del paciente.");
+        } catch (err) { toast("Error al actualizar alerta: " + err.message); }
+    };
+
+    function escucharHistorialPaciente(mascotaId) {
+        if (unsubVacunas) unsubVacunas();
+        if (unsubConsultas) unsubConsultas();
+        let totalV = 0, totalC = 0;
+
+        unsubVacunas = onSnapshot(query(collection(db, "vacunas"), where("mascota_id", "==", mascotaId)), (snap) => {
+            const lista = [];
+            snap.forEach(d => lista.push(d.data()));
+            lista.sort((a, b) => new Date(b.fecha_aplicacion || 0) - new Date(a.fecha_aplicacion || 0));
+            totalV = lista.length;
+            document.getElementById('count-hist').textContent = totalV + totalC;
+
+            const cont = document.getElementById('hist-vacunas');
+            cont.innerHTML = lista.length === 0
+                ? `<p style="color:var(--muted); font-size:0.86rem;">Sin vacunas ni desparasitaciones registradas.</p>`
+                : lista.map(v => `
+                    <div class="hist-item vac">
+                        <span class="hist-fecha">Aplicada: ${esc(v.fecha_aplicacion || '-')} • Vence: ${esc(v.fecha_vencimiento || '-')}</span>
+                        <h5 class="hist-titulo">${esc(v.tipo || 'Vacuna')}</h5>
+                        <p class="hist-desc">${[v.laboratorio ? 'Lab: ' + v.laboratorio : '', v.lote ? 'Lote: ' + v.lote : '', v.matricula ? 'Mat: ' + v.matricula : ''].filter(Boolean).join(' • ') || esc(v.veterinario_email || '')}</p>
+                    </div>`).join('');
         });
 
-        async function cargarMisPromociones() {
-            const cont = document.getElementById('lista-promos');
-            try {
-                const q = query(collection(db, "promociones"), where("profesional_uid", "==", profesionalActual.uid));
-                const res = await getDocs(q);
+        unsubConsultas = onSnapshot(query(collection(db, "consultas"), where("mascota_id", "==", mascotaId)), (snap) => {
+            const lista = [];
+            snap.forEach(d => lista.push(d.data()));
+            lista.sort((a, b) => new Date(b.fecha || 0) - new Date(a.fecha || 0));
+            totalC = lista.length;
+            document.getElementById('count-hist').textContent = totalV + totalC;
 
-                if (res.empty) {
-                    cont.innerHTML = '<p style="color:#94a3b8; text-align:center;">Todavía no publicaste promociones activas.</p>';
-                    return;
-                }
+            const cont = document.getElementById('hist-consultas');
+            cont.innerHTML = lista.length === 0
+                ? `<p style="color:var(--muted); font-size:0.86rem;">Sin consultas registradas todavía.</p>`
+                : lista.map(c => `
+                    <div class="hist-item">
+                        <span class="hist-fecha">${c.fecha ? new Date(c.fecha).toLocaleDateString('es-AR') : '-'} ${c.peso ? '• ' + esc(c.peso) + ' kg' : ''} ${c.temperatura ? '• ' + esc(c.temperatura) + '°C' : ''}</span>
+                        <h5 class="hist-titulo">${esc(c.motivo || 'Consulta')}</h5>
+                        <p class="hist-desc"><strong>Dx:</strong> ${esc(c.diagnostico || '-')}</p>
+                        ${c.tratamiento ? `<p class="hist-desc"><strong>Tratamiento:</strong> ${esc(c.tratamiento)}</p>` : ''}
+                        ${c.observaciones ? `<p class="hist-desc"><strong>Indicaciones:</strong> ${esc(c.observaciones)}</p>` : ''}
+                    </div>`).join('');
+        });
+    }
 
-                cont.innerHTML = "";
-                res.forEach(d => {
-                    const p = d.data();
-                    cont.innerHTML += `
-                        <div class="promo-item">
-                            <div>
-                                <h4 style="margin:0 0 4px 0; color:var(--dark);">${esc(p.titulo)}</h4>
-                                <p style="margin:0; font-size:0.88rem; color:#64748b;">${esc(p.descripcion || 'Sin detalles adicionales')}</p>
-                            </div>
-                            <button class="btn-borrar-mini" title="Eliminar promoción" onclick="window.eliminarPromo('${esc(d.id)}')"><i class="fa-solid fa-trash-can"></i></button>
-                        </div>`;
-                });
-            } catch (e) {
-                console.error(e);
-                cont.innerHTML = '<p style="color:#94a3b8; text-align:center;">No se pudieron cargar las promociones.</p>';
-            }
-        }
+    // GUARDAR CONSULTA CLÍNICA
+    document.getElementById('panel-sub-consulta').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!pacienteActual) return;
+        const btn = document.getElementById('btn-guardar-consulta');
+        btn.disabled = true;
 
-        window.eliminarPromo = async function(id) {
-            if (!confirm("¿Dar de baja esta promoción?")) return;
-            try {
-                await deleteDoc(doc(db, "promociones", id));
-                cargarMisPromociones();
-            } catch (e) { alert("Error al eliminar."); }
+        const peso = document.getElementById('cons-peso').value.trim();
+        const payload = {
+            mascota_id: pacienteActual.id,
+            mascota_nombre: pacienteActual.nombre || '',
+            fecha: new Date().toISOString(),
+            motivo: document.getElementById('cons-motivo').value.trim(),
+            peso: peso || null,
+            temperatura: document.getElementById('cons-temp').value.trim() || null,
+            diagnostico: document.getElementById('cons-diagnostico').value.trim(),
+            tratamiento: document.getElementById('cons-tratamiento').value.trim(),
+            proximo_control: document.getElementById('cons-control').value || null,
+            observaciones: document.getElementById('cons-obs').value.trim(),
+            clinica: clinicaData.clinica || '',
+            matricula: clinicaData.matricula || '',
+            veterinario_email: userActual.email,
+            veterinario_uid: userActual.uid
         };
-    </script>
+
+        try {
+            await addDoc(collection(db, "consultas"), payload);
+            if (peso) {
+                await updateDoc(doc(db, "mascotas", pacienteActual.id), { peso });
+                pacienteActual.peso = peso;
+                document.getElementById('pac-meta').textContent = `${pacienteActual.especie || 'Mascota'} • ${pacienteActual.raza || 'Mestizo'} • ${pacienteActual.edad || '-'} años • ${peso} kg`;
+            }
+            e.target.reset();
+            toast("✅ Consulta guardada en la libreta digital del paciente.");
+        } catch (err) {
+            console.error(err);
+            toast("Error al guardar consulta: " + err.message);
+        } finally {
+            btn.disabled = false;
+        }
+    });
+
+    // GUARDAR VACUNA / DESPARASITACIÓN
+    document.getElementById('panel-sub-vacuna').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!pacienteActual) return;
+        const btn = document.getElementById('btn-guardar-vacuna');
+        btn.disabled = true;
+
+        const cat = document.getElementById('vac-cat').value;
+        const nombreVac = document.getElementById('vac-tipo').value.trim();
+        const tipoFinal = cat === 'Vacuna' ? nombreVac : `${cat}: ${nombreVac}`;
+
+        const payload = {
+            mascota_id: pacienteActual.id,
+            mascota_nombre: pacienteActual.nombre || '',
+            categoria: cat,
+            tipo: tipoFinal,
+            laboratorio: document.getElementById('vac-lab').value.trim(),
+            lote: document.getElementById('vac-lote').value.trim(),
+            fecha_aplicacion: document.getElementById('vac-fecha').value,
+            fecha_vencimiento: document.getElementById('vac-vencimiento').value,
+            clinica: clinicaData.clinica || '',
+            matricula: clinicaData.matricula || 'Validado Bepy',
+            veterinario_email: userActual.email,
+            veterinario_uid: userActual.uid
+        };
+
+        try {
+            await addDoc(collection(db, "vacunas"), payload);
+            e.target.reset();
+            initFechasVacuna();
+            toast("✅ Vacuna registrada con sello profesional.");
+        } catch (err) {
+            console.error(err);
+            toast("Error al registrar vacuna: " + err.message);
+        } finally {
+            btn.disabled = false;
+        }
+    });
+</script>
 </body>
 </html>
