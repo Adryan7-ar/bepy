@@ -47,7 +47,6 @@
 
         h1, h2, h3, h4 { font-family: 'Quicksand', 'Plus Jakarta Sans', sans-serif; }
 
-        /* PANTALLA VERIFICACIÓN */
         #pantalla-carga {
             position: fixed;
             inset: 0;
@@ -107,7 +106,6 @@
         }
 
         .nav-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-
         .btn-nav {
             background: rgba(255, 255, 255, 0.1);
             color: white;
@@ -128,23 +126,22 @@
         .btn-nav.salir { color: #fca5a5; border-color: rgba(239, 68, 68, 0.4); }
         .btn-nav.salir:hover { background: var(--danger); color: white; border-color: var(--danger); }
 
-        /* CONTENEDOR PRINCIPAL */
         .wrap {
-            max-width: 1160px;
+            max-width: 1180px;
             width: 100%;
             margin: 22px auto 46px auto;
             padding: 0 18px;
             flex: 1;
         }
 
-        /* BANNER GUARDIA 24 HS EN VIVO */
+        /* BANNER GUARDIA 24 HS */
         .guardia-banner {
             background: white;
             border: 1.5px solid var(--border);
             border-left: 6px solid var(--teal);
             border-radius: 22px;
             padding: 18px 22px;
-            margin-bottom: 20px;
+            margin-bottom: 18px;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -187,40 +184,43 @@
             50% { transform: scale(1.16); opacity: 0.35; box-shadow: 0 0 14px 4px rgba(239, 68, 68, 0.25); }
         }
 
-        .guardia-info h2 { margin: 0 0 3px 0; font-size: 1.2rem; display: flex; align-items: center; gap: 8px; }
-        .guardia-info p { margin: 0; font-size: 0.86rem; color: var(--muted); }
+        .guardia-info h2 { margin: 0 0 3px 0; font-size: 1.18rem; }
+        .guardia-info p { margin: 0; font-size: 0.85rem; color: var(--muted); }
 
-        /* SWITCH MODERNO */
         .switch-wrap { display: flex; align-items: center; gap: 12px; }
-        .switch-label { font-weight: 800; font-size: 0.86rem; color: var(--slate); }
+        .switch-label { font-weight: 800; font-size: 0.84rem; color: var(--slate); }
         .guardia-banner.activa .switch-label { color: #b91c1c; }
 
-        .switch { position: relative; display: inline-block; width: 62px; height: 34px; }
+        .switch { position: relative; display: inline-block; width: 58px; height: 32px; }
+        .switch.mini { width: 42px; height: 24px; }
         .switch input { opacity: 0; width: 0; height: 0; }
         .slider {
             position: absolute;
             cursor: pointer;
             inset: 0;
             background-color: #cbd5e1;
-            transition: 0.3s;
+            transition: 0.25s;
             border-radius: 99px;
         }
         .slider:before {
             position: absolute;
             content: "";
-            height: 26px;
-            width: 26px;
+            height: 24px;
+            width: 24px;
             left: 4px;
             bottom: 4px;
             background-color: white;
-            transition: 0.3s;
+            transition: 0.25s;
             border-radius: 50%;
-            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
         }
-        input:checked + .slider { background-color: var(--danger); }
-        input:checked + .slider:before { transform: translateX(28px); }
+        .switch.mini .slider:before { height: 18px; width: 18px; left: 3px; bottom: 3px; }
+        input:checked + .slider { background-color: var(--teal); }
+        #toggle-guardia:checked + .slider { background-color: var(--danger); }
+        input:checked + .slider:before { transform: translateX(26px); }
+        .switch.mini input:checked + .slider:before { transform: translateX(18px); }
 
-        /* PESTAÑAS PRINCIPALES */
+        /* TABS PRINCIPALES */
         .tabs-pro {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
@@ -234,7 +234,7 @@
             padding: 15px 18px;
             border-radius: 18px;
             font-weight: 800;
-            font-size: 0.98rem;
+            font-size: 0.96rem;
             cursor: pointer;
             display: flex;
             align-items: center;
@@ -253,11 +253,10 @@
         }
         .tab-pro.activo i { color: var(--teal); }
 
-        .vista-seccion { display: none; animation: fadeIn 0.28s ease; }
+        .vista-seccion { display: none; animation: fadeIn 0.25s ease; }
         .vista-seccion.activa { display: block; }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
 
-        /* TARJETAS Y FORMULARIOS */
         .card {
             background: white;
             border-radius: 24px;
@@ -266,19 +265,19 @@
             box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
             margin-bottom: 20px;
         }
-        .card h3 { margin: 0 0 6px 0; font-size: 1.28rem; display: flex; align-items: center; gap: 9px; }
-        .card-sub { margin: 0 0 18px 0; font-size: 0.88rem; color: var(--muted); }
+        .card h3 { margin: 0 0 6px 0; font-size: 1.26rem; display: flex; align-items: center; gap: 9px; }
+        .card-sub { margin: 0 0 18px 0; font-size: 0.87rem; color: var(--muted); }
 
-        /* BUSCADOR DE PACIENTES */
+        /* INPUTS Y BOTONES */
         .search-bar { display: flex; gap: 10px; flex-wrap: wrap; }
         .search-input-wrap { flex: 1; min-width: 220px; position: relative; }
         .search-input-wrap i { position: absolute; left: 15px; top: 50%; transform: translateY(-50%); color: #94a3b8; }
         .input-pro {
             width: 100%;
-            padding: 12px 14px;
+            padding: 11px 13px;
             border: 1.5px solid #cbd5e1;
             border-radius: 14px;
-            font-size: 0.94rem;
+            font-size: 0.92rem;
             font-family: inherit;
             outline: none;
             background: #f8fafc;
@@ -291,10 +290,10 @@
             background: var(--teal);
             color: white;
             border: none;
-            padding: 12px 20px;
+            padding: 12px 18px;
             border-radius: 14px;
             font-weight: 800;
-            font-size: 0.92rem;
+            font-size: 0.9rem;
             cursor: pointer;
             display: inline-flex;
             align-items: center;
@@ -305,17 +304,13 @@
         }
         .btn-pro:hover { background: var(--teal-dark); transform: translateY(-1px); }
         .btn-pro.dark { background: var(--dark); }
-        .btn-pro.dark:hover { background: #1e293b; }
         .btn-pro.soft { background: #f0fdfa; color: var(--teal-dark); border: 1.5px solid #99f6e4; }
         .btn-pro.soft:hover { background: #ccfbf1; }
+        .btn-pro.gold { background: var(--gold); color: var(--dark); }
         .btn-pro:disabled { opacity: 0.6; cursor: not-allowed; }
 
-        .resultados-busqueda {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-            gap: 12px;
-            margin-top: 16px;
-        }
+        /* PACIENTES */
+        .resultados-busqueda { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; margin-top: 16px; }
         .pac-mini {
             background: #f8fafc;
             border: 1.5px solid var(--border);
@@ -329,21 +324,11 @@
         }
         .pac-mini:hover { border-color: var(--teal); background: #f0fdfa; transform: translateY(-2px); }
         .pac-avatar {
-            width: 48px;
-            height: 48px;
-            border-radius: 50%;
-            background: var(--mint);
-            color: var(--teal-dark);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.4rem;
-            overflow: hidden;
-            flex-shrink: 0;
+            width: 48px; height: 48px; border-radius: 50%; background: var(--mint); color: var(--teal-dark);
+            display: flex; align-items: center; justify-content: center; font-size: 1.4rem; overflow: hidden; flex-shrink: 0;
         }
         .pac-avatar img { width: 100%; height: 100%; object-fit: cover; }
 
-        /* FICHA DEL PACIENTE ACTIVO */
         .paciente-activo { display: none; }
         .paciente-activo.visible { display: block; animation: fadeIn 0.3s ease; }
 
@@ -361,31 +346,13 @@
         }
         .ficha-identidad { display: flex; align-items: center; gap: 16px; }
         .ficha-foto {
-            width: 78px;
-            height: 78px;
-            border-radius: 50%;
-            border: 3px solid var(--teal);
-            background: #1e293b;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 2.2rem;
-            overflow: hidden;
-            flex-shrink: 0;
+            width: 76px; height: 76px; border-radius: 50%; border: 3px solid var(--teal); background: #1e293b;
+            display: flex; align-items: center; justify-content: center; font-size: 2.1rem; overflow: hidden; flex-shrink: 0;
         }
         .ficha-foto img { width: 100%; height: 100%; object-fit: cover; }
-        .ficha-identidad h2 { margin: 0 0 4px 0; font-size: 1.65rem; text-transform: capitalize; }
+        .ficha-identidad h2 { margin: 0 0 4px 0; font-size: 1.6rem; text-transform: capitalize; }
         .ficha-meta { font-size: 0.88rem; color: #cbd5e1; text-transform: capitalize; }
-        .ficha-code {
-            display: inline-block;
-            margin-top: 6px;
-            background: rgba(56, 178, 172, 0.22);
-            color: #99f6e4;
-            padding: 4px 10px;
-            border-radius: 8px;
-            font-weight: 800;
-            font-size: 0.8rem;
-        }
+        .ficha-code { display: inline-block; margin-top: 6px; background: rgba(56, 178, 172, 0.22); color: #99f6e4; padding: 4px 10px; border-radius: 8px; font-weight: 800; font-size: 0.8rem; }
 
         .alerta-medica-box {
             background: #fef2f2;
@@ -401,30 +368,8 @@
             flex-wrap: wrap;
         }
 
-        /* SUB-TABS CLÍNICOS */
-        .subtabs-clinica {
-            display: flex;
-            gap: 8px;
-            flex-wrap: wrap;
-            margin-bottom: 18px;
-            border-bottom: 1px solid var(--border);
-            padding-bottom: 12px;
-        }
-        .subtab-btn {
-            background: #f1f5f9;
-            color: var(--slate);
-            border: none;
-            padding: 10px 15px;
-            border-radius: 12px;
-            font-weight: 800;
-            font-size: 0.86rem;
-            cursor: pointer;
-            font-family: inherit;
-            display: inline-flex;
-            align-items: center;
-            gap: 7px;
-            transition: 0.2s;
-        }
+        .subtabs-clinica { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; border-bottom: 1px solid var(--border); padding-bottom: 12px; }
+        .subtab-btn { background: #f1f5f9; color: var(--slate); border: none; padding: 10px 15px; border-radius: 12px; font-weight: 800; font-size: 0.86rem; cursor: pointer; font-family: inherit; display: inline-flex; align-items: center; gap: 7px; }
         .subtab-btn.activo { background: var(--teal); color: white; }
 
         .clinica-panel { display: none; }
@@ -432,74 +377,170 @@
 
         .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
         .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-        .field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 12px; }
-        .field label { font-size: 0.76rem; font-weight: 800; text-transform: uppercase; color: var(--slate); letter-spacing: 0.4px; }
+        .field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 14px; }
+        .field label { font-size: 0.75rem; font-weight: 800; text-transform: uppercase; color: var(--slate); letter-spacing: 0.4px; }
 
-        /* HISTORIAL EN LÍNEA DE TIEMPO */
         .timeline-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
         .timeline-col { background: #f8fafc; border: 1px solid var(--border); border-radius: 18px; padding: 16px; }
         .timeline-col h4 { margin: 0 0 12px 0; font-size: 1rem; color: var(--dark); display: flex; align-items: center; gap: 8px; }
-        .hist-item {
-            background: white;
-            border: 1px solid var(--border);
-            border-left: 4px solid var(--teal);
-            border-radius: 12px;
-            padding: 12px;
-            margin-bottom: 10px;
-        }
+        .hist-item { background: white; border: 1px solid var(--border); border-left: 4px solid var(--teal); border-radius: 12px; padding: 12px; margin-bottom: 10px; }
         .hist-item.vac { border-left-color: var(--success); }
         .hist-fecha { font-size: 0.74rem; color: var(--muted); font-weight: 700; display: block; margin-bottom: 4px; }
         .hist-titulo { font-weight: 800; font-size: 0.94rem; margin: 0 0 4px 0; }
         .hist-desc { font-size: 0.84rem; color: var(--slate); margin: 0; line-height: 1.45; }
 
-        /* MI CLÍNICA + VISTA PREVIA */
-        .clinica-layout { display: grid; grid-template-columns: 1.35fr 0.9fr; gap: 22px; align-items: start; }
+        /* MI CLÍNICA */
+        .clinica-layout { display: grid; grid-template-columns: 1.45fr 0.85fr; gap: 22px; align-items: start; }
 
         .logo-uploader {
-            display: flex;
-            align-items: center;
-            gap: 16px;
-            background: #f8fafc;
-            border: 1.5px dashed #cbd5e1;
-            border-radius: 16px;
-            padding: 14px;
-            margin-bottom: 14px;
-            position: relative;
+            display: flex; align-items: center; gap: 16px; background: #f8fafc; border: 1.5px dashed #cbd5e1;
+            border-radius: 16px; padding: 14px; margin-bottom: 16px; position: relative;
         }
         .logo-uploader input[type="file"] { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
         .logo-thumb {
-            width: 68px;
-            height: 68px;
-            border-radius: 16px;
-            background: var(--mint);
-            color: var(--teal-dark);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.8rem;
-            overflow: hidden;
-            flex-shrink: 0;
+            width: 66px; height: 66px; border-radius: 16px; background: var(--mint); color: var(--teal-dark);
+            display: flex; align-items: center; justify-content: center; font-size: 1.7rem; overflow: hidden; flex-shrink: 0;
         }
         .logo-thumb img { width: 100%; height: 100%; object-fit: cover; }
 
-        .horarios-presets { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
-        .chip-horario {
-            background: #f0fdfa;
-            color: var(--teal-dark);
-            border: 1px solid #99f6e4;
-            padding: 5px 10px;
-            border-radius: 99px;
-            font-size: 0.75rem;
+        /* CHECKLIST DE SERVICIOS CON TILDE */
+        .servicios-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+            gap: 8px;
+        }
+        .serv-chip {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 11px;
+            border-radius: 12px;
+            border: 1.5px solid var(--border);
+            background: #f8fafc;
+            cursor: pointer;
+            font-size: 0.82rem;
             font-weight: 700;
+            color: var(--slate);
+            transition: 0.18s;
+            user-select: none;
+        }
+        .serv-chip input { display: none; }
+        .serv-check {
+            width: 18px; height: 18px; border-radius: 6px; border: 1.5px solid #cbd5e1; background: white;
+            display: inline-flex; align-items: center; justify-content: center; font-size: 0.7rem; color: transparent; flex-shrink: 0; transition: 0.18s;
+        }
+        .serv-chip.activo { background: #f0fdfa; border-color: var(--teal); color: var(--dark); }
+        .serv-chip.activo .serv-check { background: var(--teal); border-color: var(--teal); color: white; }
+
+        /* HORARIOS ESTILO PEDIDOSYA */
+        .horarios-box {
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 14px;
+        }
+        .horarios-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 10px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+        }
+        .dia-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 9px 10px;
+            border-radius: 12px;
+            background: white;
+            border: 1px solid var(--border);
+            margin-bottom: 7px;
+            flex-wrap: wrap;
+        }
+        .dia-row.cerrado { opacity: 0.6; background: #f1f5f9; }
+        .dia-left { display: flex; align-items: center; gap: 10px; min-width: 125px; }
+        .dia-nombre { font-weight: 800; font-size: 0.86rem; color: var(--dark); }
+        .dia-turnos { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; flex: 1; justify-content: flex-end; }
+        .select-hora {
+            padding: 6px 8px;
+            border-radius: 10px;
+            border: 1.5px solid #cbd5e1;
+            background: #f8fafc;
+            font-family: inherit;
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--dark);
+            cursor: pointer;
+        }
+        .btn-cortado {
+            background: transparent;
+            border: 1px dashed var(--teal);
+            color: var(--teal-dark);
+            padding: 5px 8px;
+            border-radius: 8px;
+            font-size: 0.74rem;
+            font-weight: 800;
             cursor: pointer;
             font-family: inherit;
         }
-        .chip-horario:hover { background: var(--teal); color: white; }
+        .btn-cortado:hover { background: #f0fdfa; }
 
-        #mapa-clinica { height: 240px; width: 100%; border-radius: 16px; border: 1.5px solid var(--border); margin-top: 10px; z-index: 1; }
+        /* BENEFICIOS CON VIGENCIA AUTOMÁTICA */
+        .beneficios-box {
+            background: #fffbeb;
+            border: 1.5px solid #fde68a;
+            border-radius: 18px;
+            padding: 16px;
+            margin-bottom: 16px;
+        }
+        .ben-form-row { display: grid; grid-template-columns: 1.3fr 0.9fr auto; gap: 8px; margin-top: 8px; }
+        .ben-lista { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+        .ben-item {
+            background: white;
+            border: 1px solid #fde68a;
+            border-radius: 12px;
+            padding: 10px 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+        .ben-item.vencido { opacity: 0.6; border-color: var(--border); background: #f8fafc; }
+        .ben-tag {
+            display: inline-block;
+            font-size: 0.7rem;
+            font-weight: 800;
+            padding: 3px 8px;
+            border-radius: 99px;
+            text-transform: uppercase;
+            margin-right: 6px;
+        }
+        .ben-tag.flash { background: #fee2e2; color: #b91c1c; }
+        .ben-tag.semana { background: #e0f2fe; color: #0369a1; }
+        .ben-tag.mes { background: #dcfce7; color: #15803d; }
+        .btn-del-ben { background: transparent; border: none; color: var(--danger); cursor: pointer; font-size: 0.95rem; padding: 4px 6px; }
 
-        /* PREVIEW TARJETA PÚBLICA (COMO SE VE EN RED.HTML) */
-        .preview-sticky { position: sticky; top: 82px; }
+        #mapa-clinica { height: 230px; width: 100%; border-radius: 16px; border: 1.5px solid var(--border); margin-top: 10px; z-index: 1; }
+
+        /* PREVIEW + MÉTRICA DE CLICS */
+        .preview-sticky { position: sticky; top: 82px; display: flex; flex-direction: column; gap: 14px; }
+        .kpi-clics {
+            background: linear-gradient(135deg, var(--dark) 0%, #16324a 100%);
+            color: white;
+            border-radius: 20px;
+            padding: 16px 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+        .kpi-clics strong { font-size: 1.8rem; color: var(--gold); display: block; line-height: 1; }
+        .kpi-clics span { font-size: 0.78rem; color: #cbd5e1; }
+
         .preview-card {
             background: white;
             border-radius: 22px;
@@ -508,7 +549,7 @@
             box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
         }
         .preview-media {
-            height: 170px;
+            height: 165px;
             background: linear-gradient(135deg, var(--mint) 0%, #bae6fd 100%);
             display: flex;
             align-items: center;
@@ -519,63 +560,33 @@
             overflow: hidden;
         }
         .preview-media img { width: 100%; height: 100%; object-fit: cover; }
-        .prev-pill {
-            position: absolute;
-            top: 12px;
-            left: 12px;
-            background: rgba(15, 23, 42, 0.86);
-            color: white;
-            padding: 5px 10px;
-            border-radius: 10px;
-            font-size: 0.72rem;
-            font-weight: 800;
-            text-transform: uppercase;
-        }
+        .prev-pill { position: absolute; top: 12px; left: 12px; background: rgba(15, 23, 42, 0.86); color: white; padding: 5px 10px; border-radius: 10px; font-size: 0.72rem; font-weight: 800; text-transform: uppercase; }
         .prev-pill.guardia { background: var(--danger); }
-        .prev-promo {
-            position: absolute;
-            bottom: 12px;
-            right: 12px;
-            background: #fef3c7;
-            color: #92400e;
-            border: 1px solid #fde68a;
-            padding: 5px 10px;
-            border-radius: 10px;
-            font-size: 0.75rem;
-            font-weight: 800;
-            display: none;
-        }
-        .preview-body { padding: 18px; }
-        .preview-body h4 { margin: 0 0 4px 0; font-size: 1.2rem; }
-        .preview-esp { color: var(--teal-dark); font-size: 0.84rem; font-weight: 700; margin: 0 0 10px 0; }
-        .preview-row { display: flex; gap: 8px; font-size: 0.84rem; color: var(--muted); margin-bottom: 6px; }
+        .prev-promo { position: absolute; bottom: 12px; right: 12px; background: #fef3c7; color: #92400e; border: 1px solid #fde68a; padding: 5px 10px; border-radius: 10px; font-size: 0.74rem; font-weight: 800; display: none; }
+        .preview-body { padding: 16px 18px 18px 18px; }
+        .preview-body h4 { margin: 0 0 6px 0; font-size: 1.18rem; }
+        .prev-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 10px; }
+        .prev-tag { background: #f0fdfa; color: var(--teal-dark); border: 1px solid #99f6e4; padding: 2px 8px; border-radius: 8px; font-size: 0.7rem; font-weight: 700; }
+        .preview-row { display: flex; gap: 8px; font-size: 0.83rem; color: var(--muted); margin-bottom: 6px; }
         .preview-row i { color: var(--teal); width: 16px; text-align: center; margin-top: 2px; }
+        .prev-btn-contacto {
+            width: 100%; margin-top: 10px; background: var(--teal); color: white; border: none; padding: 10px;
+            border-radius: 12px; font-weight: 800; font-size: 0.84rem; cursor: pointer; font-family: inherit;
+        }
 
-        /* TOAST */
         #toast {
-            position: fixed;
-            bottom: 22px;
-            left: 50%;
-            transform: translateX(-50%) translateY(90px);
-            background: var(--dark);
-            color: white;
-            padding: 12px 20px;
-            border-radius: 14px;
-            font-weight: 700;
-            font-size: 0.88rem;
-            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
-            opacity: 0;
-            transition: 0.25s;
-            z-index: 3000;
+            position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%) translateY(90px);
+            background: var(--dark); color: white; padding: 12px 20px; border-radius: 14px; font-weight: 700;
+            font-size: 0.88rem; box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35); opacity: 0; transition: 0.25s; z-index: 3000;
         }
         #toast.visible { transform: translateX(-50%) translateY(0); opacity: 1; }
 
-        @media (max-width: 900px) {
+        @media (max-width: 920px) {
             .clinica-layout, .timeline-grid { grid-template-columns: 1fr; }
             .preview-sticky { position: static; }
         }
         @media (max-width: 640px) {
-            .tabs-pro, .grid-2, .grid-3 { grid-template-columns: 1fr; }
+            .tabs-pro, .grid-2, .grid-3, .ben-form-row { grid-template-columns: 1fr; }
             .card { padding: 18px; }
         }
     </style>
@@ -622,13 +633,12 @@
         </div>
     </section>
 
-    <!-- NAVEGACIÓN PRINCIPAL -->
     <div class="tabs-pro">
         <button type="button" class="tab-pro activo" id="tab-btn-pacientes" onclick="cambiarVista('pacientes')">
             <i class="fa-solid fa-notes-medical"></i> Atención de Pacientes y Libreta
         </button>
         <button type="button" class="tab-pro" id="tab-btn-clinica" onclick="cambiarVista('clinica')">
-            <i class="fa-solid fa-hospital"></i> Mi Clínica, Horarios y Promos
+            <i class="fa-solid fa-hospital"></i> Mi Clínica, Horarios y Beneficios
         </button>
     </div>
 
@@ -653,7 +663,6 @@
             <div class="resultados-busqueda" id="resultados-busqueda"></div>
         </div>
 
-        <!-- FICHA COMPLETA DEL PACIENTE SELECCIONADO -->
         <div class="paciente-activo" id="paciente-activo">
             <div class="ficha-top">
                 <div class="ficha-identidad">
@@ -670,10 +679,9 @@
                 </div>
             </div>
 
-            <!-- ALERTA MÉDICA EDITABLE -->
             <div class="alerta-medica-box">
                 <div>
-                    <strong style="color:#b91c1c; font-size:0.86rem; text-transform:uppercase;"><i class="fa-solid fa-triangle-exclamation"></i> Alerta Médica / Alergias:</strong>
+                    <strong style="color:#b91c1c; font-size:0.84rem; text-transform:uppercase;"><i class="fa-solid fa-triangle-exclamation"></i> Alerta Médica / Alergias:</strong>
                     <div id="pac-alerta-texto" style="font-size:0.94rem; color:var(--dark); margin-top:3px;">Sin alertas registradas</div>
                 </div>
                 <button type="button" class="btn-pro soft" style="padding:8px 13px; font-size:0.8rem;" onclick="editarAlertaPaciente()">
@@ -694,7 +702,6 @@
                     </button>
                 </div>
 
-                <!-- FORMULARIO NUEVA CONSULTA CLÍNICA -->
                 <form class="clinica-panel activo" id="panel-sub-consulta">
                     <div class="grid-3">
                         <div class="field">
@@ -738,7 +745,6 @@
                     </button>
                 </form>
 
-                <!-- FORMULARIO VACUNA / DESPARASITACIÓN -->
                 <form class="clinica-panel" id="panel-sub-vacuna">
                     <div class="grid-2">
                         <div class="field">
@@ -782,7 +788,6 @@
                     </button>
                 </form>
 
-                <!-- HISTORIAL COMPLETO DEL PACIENTE -->
                 <div class="clinica-panel" id="panel-sub-historial">
                     <div class="timeline-grid">
                         <div class="timeline-col">
@@ -800,15 +805,15 @@
     </section>
 
     <!-- ======================================================= -->
-    <!-- VISTA 2: MI CLÍNICA, HORARIOS, PROMOS, LOGO Y MAPA      -->
+    <!-- VISTA 2: MI CLÍNICA, SERVICIOS, HORARIOS Y BENEFICIOS   -->
     <!-- ======================================================= -->
     <section class="vista-seccion" id="vista-clinica">
         <div class="clinica-layout">
             <form class="card" id="form-clinica">
                 <h3><i class="fa-solid fa-hospital-user" style="color: var(--teal);"></i> Perfil Público de tu Veterinaria</h3>
-                <p class="card-sub">Esta información se muestra automáticamente a los dueños en <strong>Red y Adopciones</strong> y en el mapa interactivo.</p>
+                <p class="card-sub">Tu teléfono queda protegido y solo se muestra cuando el dueño hace clic en tu perfil (sumando estadísticas de interés).</p>
 
-                <!-- LOGO / FOTO DE LA CLÍNICA -->
+                <!-- LOGO -->
                 <div class="logo-uploader">
                     <input type="file" id="clinica-logo-file" accept="image/*">
                     <div class="logo-thumb" id="clinica-logo-thumb"><i class="fa-solid fa-camera"></i></div>
@@ -829,18 +834,11 @@
                     </div>
                 </div>
 
-                <div class="grid-2">
+                <div class="grid-3">
                     <div class="field">
-                        <label>Especialidad / Servicios</label>
-                        <input type="text" id="cli-especialidad" class="input-pro" placeholder="Ej: Clínica general, cirugía y ecografías">
-                    </div>
-                    <div class="field">
-                        <label>WhatsApp / Teléfono de turnos *</label>
+                        <label>WhatsApp / Teléfono *</label>
                         <input type="tel" id="cli-whatsapp" class="input-pro" placeholder="Ej: 5492246123456" required>
                     </div>
-                </div>
-
-                <div class="grid-2">
                     <div class="field">
                         <label>Dirección exacta *</label>
                         <input type="text" id="cli-direccion" class="input-pro" placeholder="Ej: Calle 32 Nº 450" required>
@@ -851,28 +849,49 @@
                     </div>
                 </div>
 
-                <!-- HORARIOS DE ATENCIÓN -->
+                <!-- 1. SERVICIOS Y ESPECIALIDADES CON TILDE -->
                 <div class="field">
-                    <label>Horarios de atención</label>
-                    <div class="horarios-presets">
-                        <button type="button" class="chip-horario" onclick="aplicarHorario('Lun a Vie 9 a 19 hs | Sáb 9 a 13 hs')">Horario corrido</button>
-                        <button type="button" class="chip-horario" onclick="aplicarHorario('Lun a Sáb 9 a 13 hs y 16 a 20 hs')">Horario cortado</button>
-                        <button type="button" class="chip-horario" onclick="aplicarHorario('Abierto todos los días • Guardias 24 hs')">24 hs todos los días</button>
+                    <label><i class="fa-solid fa-list-check" style="color:var(--teal);"></i> Especialidades y Servicios que ofrecés (tildá los que correspondan)</label>
+                    <div class="servicios-grid" id="servicios-grid"></div>
+                </div>
+
+                <!-- 2. HORARIOS ESTILO PEDIDOSYA -->
+                <div class="field">
+                    <label><i class="fa-solid fa-clock" style="color:var(--teal);"></i> Horarios de atención por día</label>
+                    <div class="horarios-box">
+                        <div class="horarios-top">
+                            <span style="font-size:0.82rem; color:var(--slate); font-weight:600;">Activá los días abiertos y elegí horarios con el selector:</span>
+                            <button type="button" class="btn-pro soft" style="padding:6px 11px; font-size:0.78rem;" onclick="copiarLunesAViernes()">
+                                <i class="fa-regular fa-copy"></i> Copiar Lunes a Vie
+                            </button>
+                        </div>
+                        <div id="horarios-dias"></div>
                     </div>
-                    <input type="text" id="cli-horarios" class="input-pro" placeholder="Ej: Lun a Vie 9 a 19 hs | Sáb 9 a 13 hs">
                 </div>
 
-                <!-- PROMOCIONES VIGENTES -->
-                <div class="field" style="background:#fffbeb; border:1px solid #fde68a; border-radius:16px; padding:14px;">
-                    <label style="color:#92400e;"><i class="fa-solid fa-tag"></i> Promoción o Beneficio Bepy vigente (Opcional)</label>
-                    <input type="text" id="cli-promo" class="input-pro" style="background:white;" placeholder="Ej: 15% OFF en vacunación mostrando tu libreta Bepy">
-                    <label style="display:flex; align-items:center; gap:8px; text-transform:none; font-size:0.84rem; color:#78350f; margin-top:4px; cursor:pointer;">
-                        <input type="checkbox" id="cli-promo-activa" style="width:16px; height:16px;">
-                        Mostrar esta promoción destacada en mi ficha pública
+                <!-- 3. BENEFICIOS CON VIGENCIA AUTOMÁTICA (24 HS / SEMANA / MES) -->
+                <div class="beneficios-box">
+                    <label style="font-size:0.78rem; font-weight:800; text-transform:uppercase; color:#92400e;">
+                        <i class="fa-solid fa-tags"></i> Beneficios y Campañas con Vencimiento Automático
                     </label>
+                    <p style="margin:4px 0 0 0; font-size:0.82rem; color:#78350f;">Elegí la duración y el sistema da de baja el beneficio automáticamente al vencer.</p>
+
+                    <div class="ben-form-row">
+                        <input type="text" id="ben-titulo" class="input-pro" style="background:white;" placeholder="Ej: 15% OFF en vacuna antirrábica">
+                        <select id="ben-duracion" class="input-pro" style="background:white;">
+                            <option value="24hs">⚡ Beneficio 24 hs</option>
+                            <option value="semana">📅 Beneficio de la Semana (7 días)</option>
+                            <option value="mes">🗓️ Beneficio del Mes (30 días)</option>
+                        </select>
+                        <button type="button" class="btn-pro gold" onclick="agregarBeneficio()">
+                            <i class="fa-solid fa-plus"></i> Agregar
+                        </button>
+                    </div>
+
+                    <div class="ben-lista" id="ben-lista"></div>
                 </div>
 
-                <!-- UBICACIÓN EN EL MAPA -->
+                <!-- 4. UBICACIÓN EN EL MAPA -->
                 <div class="field">
                     <label>Ubicación exacta en el mapa de Bepy</label>
                     <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
@@ -884,14 +903,22 @@
                     <div id="mapa-clinica"></div>
                 </div>
 
-                <button type="submit" class="btn-pro" id="btn-guardar-clinica" style="width:100%; margin-top:8px;">
+                <button type="submit" class="btn-pro" id="btn-guardar-clinica" style="width:100%; margin-top:6px;">
                     <i class="fa-solid fa-floppy-disk"></i> Guardar Perfil y Publicar en Red Bepy
                 </button>
             </form>
 
-            <!-- VISTA PREVIA EN VIVO DE LA TARJETA PÚBLICA -->
+            <!-- COLUMNA DERECHA: MÉTRICA DE CLICS + VISTA PREVIA -->
             <aside class="preview-sticky">
-                <div style="font-size:0.78rem; font-weight:800; text-transform:uppercase; color:var(--muted); margin-bottom:10px; letter-spacing:0.6px;">
+                <div class="kpi-clics">
+                    <div>
+                        <strong id="kpi-clics-num">0</strong>
+                        <span>Clics en tu contacto / perfil</span>
+                    </div>
+                    <i class="fa-solid fa-chart-line" style="font-size:1.8rem; color:var(--teal);"></i>
+                </div>
+
+                <div style="font-size:0.78rem; font-weight:800; text-transform:uppercase; color:var(--muted); letter-spacing:0.6px;">
                     <i class="fa-solid fa-eye"></i> Así te ven los dueños en Bepy
                 </div>
                 <div class="preview-card">
@@ -902,10 +929,12 @@
                     </div>
                     <div class="preview-body">
                         <h4 id="prev-nombre">Tu Veterinaria</h4>
-                        <p class="preview-esp" id="prev-esp">Clínica Veterinaria</p>
+                        <div class="prev-tags" id="prev-tags"></div>
                         <div class="preview-row"><i class="fa-solid fa-location-dot"></i><span id="prev-dir">Dirección • Localidad</span></div>
-                        <div class="preview-row"><i class="fa-solid fa-clock"></i><span id="prev-hor">Horarios de atención</span></div>
-                        <div class="preview-row"><i class="fa-brands fa-whatsapp"></i><span id="prev-tel">WhatsApp de turnos</span></div>
+                        <div class="preview-row"><i class="fa-solid fa-clock"></i><span id="prev-hor">Horarios configurados</span></div>
+                        <button type="button" class="prev-btn-contacto" id="prev-btn-tel" onclick="togglePreviewTel()">
+                            <i class="fa-solid fa-phone"></i> Ver teléfono / WhatsApp
+                        </button>
                     </div>
                 </div>
             </aside>
@@ -941,12 +970,41 @@
     const auth = getAuth(app);
     const db = getFirestore(app, "bepy-data");
 
+    // CATÁLOGO DE SERVICIOS VETERINARIOS IMPORTANTES
+    const CATALOGO_SERVICIOS = [
+        "Clínica General", "Vacunación", "Cirugía", "Urgencias / Guardia",
+        "Ecografía", "Radiografía", "Laboratorio Clínico", "Internación",
+        "Cardiología", "Dermatología", "Traumatología", "Odontología",
+        "Animales Exóticos", "Atención a Domicilio", "Farmacia Veterinaria", "Pet Shop / Alimentos"
+    ];
+
+    const DIAS_SEMANA = [
+        { key: 'lun', label: 'Lunes' },
+        { key: 'mar', label: 'Martes' },
+        { key: 'mie', label: 'Miércoles' },
+        { key: 'jue', label: 'Jueves' },
+        { key: 'vie', label: 'Viernes' },
+        { key: 'sab', label: 'Sábado' },
+        { key: 'dom', label: 'Domingo' }
+    ];
+
+    const HORAS_OPCIONES = [];
+    for (let h = 0; h < 24; h++) {
+        HORAS_OPCIONES.push(`${String(h).padStart(2, '0')}:00`);
+        HORAS_OPCIONES.push(`${String(h).padStart(2, '0')}:30`);
+    }
+
     let userActual = null;
     let clinicaData = {};
     let logoBase64 = "";
     let coordsClinica = { lat: -36.5414, lng: -56.6975 };
     let mapaCli = null;
     let pinCli = null;
+
+    let serviciosSeleccionados = new Set(["Clínica General", "Vacunación"]);
+    let horariosSemana = {};
+    let beneficiosLista = [];
+    let previewTelVisible = false;
 
     let pacienteActual = null;
     let unsubVacunas = null;
@@ -960,7 +1018,21 @@
         setTimeout(() => el.classList.remove('visible'), 2800);
     }
 
-    // Fechas por defecto para vacunas (hoy + 1 año)
+    function initHorariosDefault() {
+        DIAS_SEMANA.forEach(d => {
+            const abierto = d.key !== 'dom';
+            horariosSemana[d.key] = {
+                abierto,
+                desde1: '09:00',
+                hasta1: d.key === 'sab' ? '13:00' : '19:00',
+                cortado: false,
+                desde2: '16:00',
+                hasta2: '20:00'
+            };
+        });
+    }
+    initHorariosDefault();
+
     function initFechasVacuna() {
         const hoy = new Date();
         const prox = new Date();
@@ -970,8 +1042,176 @@
     }
     initFechasVacuna();
 
+    // RENDER SERVICIOS CON TILDE
+    function renderServiciosGrid() {
+        const cont = document.getElementById('servicios-grid');
+        cont.innerHTML = CATALOGO_SERVICIOS.map(s => {
+            const on = serviciosSeleccionados.has(s);
+            return `
+                <label class="serv-chip ${on ? 'activo' : ''}" onclick="window.toggleServicio('${esc(s)}')">
+                    <span class="serv-check"><i class="fa-solid fa-check"></i></span>
+                    <span>${esc(s)}</span>
+                </label>`;
+        }).join('');
+    }
+
+    window.toggleServicio = function(nombre) {
+        if (serviciosSeleccionados.has(nombre)) serviciosSeleccionados.delete(nombre);
+        else serviciosSeleccionados.add(nombre);
+        renderServiciosGrid();
+        actualizarPreviewClinica();
+    };
+
+    // RENDER HORARIOS ESTILO PEDIDOSYA
+    function opcionesHoraHtml(valor) {
+        return HORAS_OPCIONES.map(h => `<option value="${h}" ${h === valor ? 'selected' : ''}>${h}</option>`).join('');
+    }
+
+    function renderHorariosSemana() {
+        const cont = document.getElementById('horarios-dias');
+        cont.innerHTML = DIAS_SEMANA.map(d => {
+            const h = horariosSemana[d.key];
+            return `
+                <div class="dia-row ${h.abierto ? '' : 'cerrado'}">
+                    <div class="dia-left">
+                        <label class="switch mini">
+                            <input type="checkbox" ${h.abierto ? 'checked' : ''} onchange="window.toggleDia('${d.key}', this.checked)">
+                            <span class="slider"></span>
+                        </label>
+                        <span class="dia-nombre">${d.label}</span>
+                    </div>
+                    <div class="dia-turnos">
+                        ${h.abierto ? `
+                            <select class="select-hora" onchange="window.setHora('${d.key}','desde1',this.value)">${opcionesHoraHtml(h.desde1)}</select>
+                            <span>a</span>
+                            <select class="select-hora" onchange="window.setHora('${d.key}','hasta1',this.value)">${opcionesHoraHtml(h.hasta1)}</select>
+                            ${h.cortado ? `
+                                <span style="color:var(--muted);">y</span>
+                                <select class="select-hora" onchange="window.setHora('${d.key}','desde2',this.value)">${opcionesHoraHtml(h.desde2)}</select>
+                                <span>a</span>
+                                <select class="select-hora" onchange="window.setHora('${d.key}','hasta2',this.value)">${opcionesHoraHtml(h.hasta2)}</select>
+                            ` : ''}
+                            <button type="button" class="btn-cortado" onclick="window.toggleCortado('${d.key}')">
+                                ${h.cortado ? '− 1 turno' : '+ Cortado'}
+                            </button>
+                        ` : `<span style="font-size:0.8rem; color:var(--muted); font-weight:700;">Cerrado</span>`}
+                    </div>
+                </div>`;
+        }).join('');
+    }
+
+    window.toggleDia = function(key, val) {
+        horariosSemana[key].abierto = val;
+        renderHorariosSemana();
+        actualizarPreviewClinica();
+    };
+    window.setHora = function(key, campo, val) {
+        horariosSemana[key][campo] = val;
+        actualizarPreviewClinica();
+    };
+    window.toggleCortado = function(key) {
+        horariosSemana[key].cortado = !horariosSemana[key].cortado;
+        if (horariosSemana[key].cortado && horariosSemana[key].hasta1 > '14:00') horariosSemana[key].hasta1 = '13:00';
+        renderHorariosSemana();
+        actualizarPreviewClinica();
+    };
+    window.copiarLunesAViernes = function() {
+        const base = { ...horariosSemana.lun };
+        ['mar', 'mie', 'jue', 'vie'].forEach(k => { horariosSemana[k] = { ...base }; });
+        renderHorariosSemana();
+        actualizarPreviewClinica();
+        toast("Horario de Lunes copiado a Martes–Viernes.");
+    };
+
+    function resumirHorariosTexto() {
+        const abiertos = DIAS_SEMANA.filter(d => horariosSemana[d.key]?.abierto);
+        if (abiertos.length === 0) return 'Consultar turnos';
+        const lun = horariosSemana.lun;
+        const lvIguales = ['mar', 'mie', 'jue', 'vie'].every(k =>
+            horariosSemana[k].abierto === lun.abierto &&
+            horariosSemana[k].desde1 === lun.desde1 &&
+            horariosSemana[k].hasta1 === lun.hasta1 &&
+            horariosSemana[k].cortado === lun.cortado
+        );
+        const fmt = (h) => h.cortado ? `${h.desde1}-${h.hasta1} y ${h.desde2}-${h.hasta2}` : `${h.desde1}-${h.hasta1}`;
+        const partes = [];
+        if (lun.abierto && lvIguales) {
+            partes.push(`Lun a Vie ${fmt(lun)}`);
+            if (horariosSemana.sab.abierto) partes.push(`Sáb ${fmt(horariosSemana.sab)}`);
+            if (horariosSemana.dom.abierto) partes.push(`Dom ${fmt(horariosSemana.dom)}`);
+        } else {
+            abiertos.slice(0, 3).forEach(d => partes.push(`${d.label.slice(0, 3)} ${fmt(horariosSemana[d.key])}`));
+            if (abiertos.length > 3) partes.push(`+${abiertos.length - 3} días`);
+        }
+        return partes.join(' | ');
+    }
+
+    // BENEFICIOS CON VENCIMIENTO AUTOMÁTICO
+    function esBeneficioVigente(b) {
+        return b && b.vence_en && new Date(b.vence_en).getTime() > Date.now();
+    }
+
+    window.agregarBeneficio = function() {
+        const titulo = document.getElementById('ben-titulo').value.trim();
+        const duracion = document.getElementById('ben-duracion').value;
+        if (!titulo) { toast("Escribí el nombre del beneficio primero."); return; }
+
+        const ahora = new Date();
+        const vence = new Date(ahora);
+        let etiqueta = 'Beneficio 24 hs';
+        if (duracion === '24hs') { vence.setHours(vence.getHours() + 24); etiqueta = 'Beneficio 24 hs'; }
+        else if (duracion === 'semana') { vence.setDate(vence.getDate() + 7); etiqueta = 'Beneficio de la Semana'; }
+        else { vence.setDate(vence.getDate() + 30); etiqueta = 'Beneficio del Mes'; }
+
+        beneficiosLista.unshift({
+            id: 'ben-' + Date.now(),
+            titulo,
+            tipo_duracion: duracion,
+            etiqueta,
+            creado_en: ahora.toISOString(),
+            vence_en: vence.toISOString()
+        });
+
+        document.getElementById('ben-titulo').value = '';
+        renderBeneficios();
+        actualizarPreviewClinica();
+        toast("Beneficio agregado. Recordá guardar tu perfil para publicarlo.");
+    };
+
+    window.eliminarBeneficio = function(id) {
+        beneficiosLista = beneficiosLista.filter(b => b.id !== id);
+        renderBeneficios();
+        actualizarPreviewClinica();
+    };
+
+    function renderBeneficios() {
+        const cont = document.getElementById('ben-lista');
+        if (beneficiosLista.length === 0) {
+            cont.innerHTML = `<small style="color:#92400e;">Todavía no cargaste beneficios activos.</small>`;
+            return;
+        }
+        cont.innerHTML = beneficiosLista.map(b => {
+            const vigente = esBeneficioVigente(b);
+            const claseTag = b.tipo_duracion === '24hs' ? 'flash' : (b.tipo_duracion === 'semana' ? 'semana' : 'mes');
+            const fechaFin = new Date(b.vence_en).toLocaleDateString('es-AR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+            return `
+                <div class="ben-item ${vigente ? '' : 'vencido'}">
+                    <div>
+                        <span class="ben-tag ${claseTag}">${esc(b.etiqueta)}</span>
+                        <strong style="font-size:0.88rem;">${esc(b.titulo)}</strong>
+                        <div style="font-size:0.74rem; color:var(--muted); margin-top:3px;">
+                            ${vigente ? `Vigente hasta: ${fechaFin}` : `Vencido (dado de baja automáticamente el ${fechaFin})`}
+                        </div>
+                    </div>
+                    <button type="button" class="btn-del-ben" title="Quitar" onclick="window.eliminarBeneficio('${esc(b.id)}')">
+                        <i class="fa-solid fa-trash-can"></i>
+                    </button>
+                </div>`;
+        }).join('');
+    }
+
     // ==========================================
-    // VERIFICACIÓN DE ACCESO PROFESIONAL / CEO
+    // AUTENTICACIÓN
     // ==========================================
     onAuthStateChanged(auth, async (user) => {
         if (!user) { window.location.href = "index.html"; return; }
@@ -1002,7 +1242,7 @@
     });
 
     // ==========================================
-    // CARGA Y GUARDADO DE PERFIL DE CLÍNICA
+    // CARGA Y GUARDADO DE PERFIL
     // ==========================================
     async function cargarPerfilClinica(uData) {
         const snap = await getDoc(doc(db, "profesionales", userActual.uid));
@@ -1015,29 +1255,37 @@
 
         document.getElementById('cli-nombre').value = clinicaData.clinica || clinicaData.nombre || '';
         document.getElementById('cli-matricula').value = clinicaData.matricula || '';
-        document.getElementById('cli-especialidad').value = clinicaData.especialidad || '';
         document.getElementById('cli-whatsapp').value = clinicaData.whatsapp || clinicaData.telefono || '';
         document.getElementById('cli-direccion').value = clinicaData.direccion || '';
         document.getElementById('cli-localidad').value = clinicaData.localidad || '';
-        document.getElementById('cli-horarios').value = clinicaData.horarios || '';
-        document.getElementById('cli-promo').value = clinicaData.promo || '';
-        document.getElementById('cli-promo-activa').checked = Boolean(clinicaData.promo_activa);
+        document.getElementById('kpi-clics-num').textContent = Number(clinicaData.clics_contacto || 0);
+
+        if (Array.isArray(clinicaData.servicios) && clinicaData.servicios.length > 0) {
+            serviciosSeleccionados = new Set(clinicaData.servicios);
+        }
+        if (clinicaData.horarios_estructurados) {
+            horariosSemana = { ...horariosSemana, ...clinicaData.horarios_estructurados };
+        }
+        if (Array.isArray(clinicaData.beneficios)) {
+            beneficiosLista = clinicaData.beneficios;
+        }
 
         logoBase64 = clinicaData.fotoBase64 || '';
         if (logoBase64) {
             document.getElementById('clinica-logo-thumb').innerHTML = `<img src="${logoBase64}" alt="Logo clínica">`;
         }
-
         if (clinicaData.lat && clinicaData.lng) {
             coordsClinica = { lat: Number(clinicaData.lat), lng: Number(clinicaData.lng) };
             document.getElementById('cli-coords-txt').textContent = `Ubicación guardada (${coordsClinica.lat.toFixed(4)}, ${coordsClinica.lng.toFixed(4)})`;
         }
 
+        renderServiciosGrid();
+        renderHorariosSemana();
+        renderBeneficios();
         actualizarUIGuardia(Boolean(clinicaData.guardia));
         actualizarPreviewClinica();
     }
 
-    // INTERRUPTOR EN VIVO DE GUARDIA 24 HS
     function actualizarUIGuardia(activa) {
         const banner = document.getElementById('guardia-banner');
         const toggle = document.getElementById('toggle-guardia');
@@ -1057,21 +1305,16 @@
         const activa = e.target.checked;
         actualizarUIGuardia(activa);
         try {
-            await setDoc(doc(db, "profesionales", userActual.uid), {
-                guardia: activa,
-                actualizado_en: new Date().toISOString()
-            }, { merge: true });
+            await setDoc(doc(db, "profesionales", userActual.uid), { guardia: activa, actualizado_en: new Date().toISOString() }, { merge: true });
             await updateDoc(doc(db, "usuarios", userActual.uid), { guardia: activa }).catch(() => {});
             clinicaData.guardia = activa;
             toast(activa ? "🚨 Guardia 24 hs activada en el mapa en vivo." : "Guardia 24 hs desactivada.");
         } catch (err) {
-            console.error(err);
             actualizarUIGuardia(!activa);
-            toast("No se pudo actualizar la guardia. Revisá tu conexión.");
+            toast("No se pudo actualizar la guardia.");
         }
     });
 
-    // SUBIDA DE LOGO COMPRIMIDO
     document.getElementById('clinica-logo-file').addEventListener('change', (e) => {
         const file = e.target.files[0];
         if (!file) return;
@@ -1080,8 +1323,7 @@
             const img = new Image();
             img.onload = () => {
                 const canvas = document.createElement('canvas');
-                const maxW = 420;
-                const scale = Math.min(1, maxW / img.width);
+                const scale = Math.min(1, 420 / img.width);
                 canvas.width = img.width * scale;
                 canvas.height = img.height * scale;
                 canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
@@ -1094,24 +1336,28 @@
         reader.readAsDataURL(file);
     });
 
-    // PREVIEW EN VIVO DE LA TARJETA
+    window.togglePreviewTel = function() {
+        previewTelVisible = !previewTelVisible;
+        const tel = document.getElementById('cli-whatsapp').value.trim() || 'Sin teléfono cargado';
+        const btn = document.getElementById('prev-btn-tel');
+        btn.innerHTML = previewTelVisible
+            ? `<i class="fa-brands fa-whatsapp"></i> ${esc(tel)}`
+            : `<i class="fa-solid fa-phone"></i> Ver teléfono / WhatsApp`;
+    };
+
     function actualizarPreviewClinica() {
         const nombre = document.getElementById('cli-nombre').value.trim() || 'Tu Veterinaria';
-        const mat = document.getElementById('cli-matricula').value.trim();
-        const esp = document.getElementById('cli-especialidad').value.trim() || (mat ? `Mat. ${mat}` : 'Clínica Veterinaria');
         const dir = document.getElementById('cli-direccion').value.trim();
         const loc = document.getElementById('cli-localidad').value.trim();
-        const hor = document.getElementById('cli-horarios').value.trim() || 'Consultar turnos';
-        const tel = document.getElementById('cli-whatsapp').value.trim() || 'WhatsApp de turnos';
-        const promo = document.getElementById('cli-promo').value.trim();
-        const promoOn = document.getElementById('cli-promo-activa').checked;
         const guardia = document.getElementById('toggle-guardia').checked;
 
         document.getElementById('prev-nombre').textContent = nombre;
-        document.getElementById('prev-esp').textContent = esp;
         document.getElementById('prev-dir').textContent = [dir, loc].filter(Boolean).join(' • ') || 'Costa Atlántica';
-        document.getElementById('prev-hor').textContent = hor;
-        document.getElementById('prev-tel').textContent = tel;
+        document.getElementById('prev-hor').textContent = resumirHorariosTexto();
+
+        const arrServ = [...serviciosSeleccionados];
+        document.getElementById('prev-tags').innerHTML = arrServ.slice(0, 4).map(s => `<span class="prev-tag">${esc(s)}</span>`).join('') +
+            (arrServ.length > 4 ? `<span class="prev-tag">+${arrServ.length - 4}</span>` : '');
 
         const media = document.getElementById('prev-media');
         const oldImg = media.querySelector('img');
@@ -1119,45 +1365,31 @@
         if (logoBase64) {
             if (oldIcon) oldIcon.style.display = 'none';
             if (oldImg) oldImg.src = logoBase64;
-            else {
-                const img = document.createElement('img');
-                img.src = logoBase64;
-                media.prepend(img);
-            }
+            else { const img = document.createElement('img'); img.src = logoBase64; media.prepend(img); }
         }
 
         const pill = document.getElementById('prev-pill-estado');
         pill.textContent = guardia ? '🚨 Guardia 24 hs' : 'Veterinaria';
         pill.classList.toggle('guardia', guardia);
 
+        const vigente = beneficiosLista.find(esBeneficioVigente);
         const promoBadge = document.getElementById('prev-promo-badge');
-        if (promoOn && promo) {
+        if (vigente) {
             promoBadge.style.display = 'inline-block';
-            promoBadge.querySelector('span').textContent = promo;
+            promoBadge.querySelector('span').textContent = `${vigente.etiqueta}: ${vigente.titulo}`;
         } else {
             promoBadge.style.display = 'none';
         }
     }
 
-    ['cli-nombre', 'cli-matricula', 'cli-especialidad', 'cli-direccion', 'cli-localidad', 'cli-horarios', 'cli-whatsapp', 'cli-promo', 'cli-promo-activa'].forEach(id => {
+    ['cli-nombre', 'cli-matricula', 'cli-direccion', 'cli-localidad', 'cli-whatsapp'].forEach(id => {
         document.getElementById(id).addEventListener('input', actualizarPreviewClinica);
-        document.getElementById(id).addEventListener('change', actualizarPreviewClinica);
     });
 
-    window.aplicarHorario = function(txt) {
-        document.getElementById('cli-horarios').value = txt;
-        actualizarPreviewClinica();
-    };
-
-    // MAPA DE UBICACIÓN DE LA CLÍNICA
     function initMapaClinica() {
         if (mapaCli) { mapaCli.invalidateSize(); return; }
         mapaCli = L.map('mapa-clinica').setView([coordsClinica.lat, coordsClinica.lng], 13);
-        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-            attribution: '&copy; OpenStreetMap',
-            maxZoom: 19
-        }).addTo(mapaCli);
-
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '&copy; OpenStreetMap', maxZoom: 19 }).addTo(mapaCli);
         const ic = L.icon({ iconUrl: 'pin-vet-bepy.png', iconSize: [38, 38], iconAnchor: [19, 38] });
         pinCli = L.marker([coordsClinica.lat, coordsClinica.lng], { icon: ic, draggable: true }).addTo(mapaCli);
 
@@ -1196,19 +1428,28 @@
         btn.disabled = true;
         btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Guardando...';
 
+        const serviciosArr = [...serviciosSeleccionados];
+        const horariosTxt = resumirHorariosTexto();
+        const benVigentes = beneficiosLista.filter(esBeneficioVigente);
+        const benPrincipal = benVigentes[0] || null;
+
         const payload = {
             uid: userActual.uid,
             email: userActual.email,
             clinica: document.getElementById('cli-nombre').value.trim(),
             nombre: document.getElementById('cli-nombre').value.trim(),
             matricula: document.getElementById('cli-matricula').value.trim(),
-            especialidad: document.getElementById('cli-especialidad').value.trim() || 'Clínica Veterinaria',
+            servicios: serviciosArr,
+            especialidad: serviciosArr.slice(0, 3).join(' • ') || 'Clínica Veterinaria',
             whatsapp: document.getElementById('cli-whatsapp').value.trim(),
             direccion: document.getElementById('cli-direccion').value.trim(),
             localidad: document.getElementById('cli-localidad').value.trim(),
-            horarios: document.getElementById('cli-horarios').value.trim() || 'Consultar turnos',
-            promo: document.getElementById('cli-promo').value.trim(),
-            promo_activa: document.getElementById('cli-promo-activa').checked,
+            horarios: horariosTxt,
+            horarios_estructurados: horariosSemana,
+            beneficios: beneficiosLista,
+            promo: benPrincipal ? `${benPrincipal.etiqueta}: ${benPrincipal.titulo}` : '',
+            promo_activa: Boolean(benPrincipal),
+            promo_vence_en: benPrincipal ? benPrincipal.vence_en : null,
             guardia: document.getElementById('toggle-guardia').checked,
             fotoBase64: logoBase64,
             lat: coordsClinica.lat,
@@ -1226,9 +1467,8 @@
                 guardia: payload.guardia
             }).catch(() => {});
             clinicaData = { ...clinicaData, ...payload };
-            toast("✅ Perfil de clínica actualizado en Red Bepy.");
+            toast("✅ Perfil, horarios y beneficios actualizados en Red Bepy.");
         } catch (err) {
-            console.error(err);
             toast("Error al guardar: " + err.message);
         } finally {
             btn.disabled = false;
@@ -1237,7 +1477,7 @@
     });
 
     // ==========================================
-    // NAVEGACIÓN DE VISTAS Y SUBTABS
+    // NAVEGACIÓN Y ATENCIÓN DE PACIENTES
     // ==========================================
     window.cambiarVista = function(vista) {
         document.getElementById('tab-btn-pacientes').classList.toggle('activo', vista === 'pacientes');
@@ -1256,30 +1496,17 @@
     window.actualizarSugerenciasVacuna = function() {
         const cat = document.getElementById('vac-cat').value;
         const inp = document.getElementById('vac-tipo');
-        const hoy = new Date();
         const prox = new Date();
-        if (cat === 'Vacuna') {
-            inp.placeholder = "Ej: Antirrábica, Séxtuple, Triple Felina...";
-            prox.setFullYear(prox.getFullYear() + 1);
-        } else if (cat === 'Desparasitación Interna') {
-            inp.placeholder = "Ej: Antiparasitario interno amplio espectro";
-            prox.setMonth(prox.getMonth() + 3);
-        } else {
-            inp.placeholder = "Ej: Pipeta / Comprimido antipulgas y garrapatas";
-            prox.setMonth(prox.getMonth() + 1);
-        }
+        if (cat === 'Vacuna') { inp.placeholder = "Ej: Antirrábica, Séxtuple, Triple Felina..."; prox.setFullYear(prox.getFullYear() + 1); }
+        else if (cat === 'Desparasitación Interna') { inp.placeholder = "Ej: Antiparasitario interno amplio espectro"; prox.setMonth(prox.getMonth() + 3); }
+        else { inp.placeholder = "Ej: Pipeta / Comprimido antipulgas"; prox.setMonth(prox.getMonth() + 1); }
         document.getElementById('vac-vencimiento').value = prox.toISOString().slice(0, 10);
     };
 
-    // ==========================================
-    // BÚSQUEDA DE PACIENTES Y LIBRETA EN VIVO
-    // ==========================================
     document.getElementById('form-buscar-paciente').addEventListener('submit', async (e) => {
         e.preventDefault();
         let qTxt = document.getElementById('input-buscar-pac').value.trim();
         if (!qTxt) return;
-
-        // Si pegan una URL de QR (ej: .../perfil-publico.html?id=BEPY-A4X1), extraer el código
         if (qTxt.includes('id=')) {
             const match = qTxt.match(/[?&]id=([^&]+)/i);
             if (match) qTxt = decodeURIComponent(match[1]);
@@ -1294,60 +1521,39 @@
             const snap = await getDocs(collection(db, "mascotas"));
             const term = qTxt.toLowerCase();
             const encontrados = [];
-
             snap.forEach(d => {
                 const m = { id: d.id, ...d.data() };
-                const cod = (m.codigo_bepy || '').toLowerCase();
-                const nom = (m.nombre || '').toLowerCase();
-                if (cod === term || cod.includes(term) || nom.includes(term)) encontrados.push(m);
+                if ((m.codigo_bepy || '').toLowerCase().includes(term) || (m.nombre || '').toLowerCase().includes(term)) encontrados.push(m);
             });
 
-            if (encontrados.length === 0) {
-                cont.innerHTML = `<p style="color:var(--muted);">No se encontraron mascotas con "<strong>${esc(qTxt)}</strong>".</p>`;
-                return;
-            }
-
-            if (encontrados.length === 1) {
-                cont.innerHTML = '';
-                seleccionarPaciente(encontrados[0]);
-                return;
-            }
+            if (encontrados.length === 0) { cont.innerHTML = `<p style="color:var(--muted);">No se encontraron mascotas con "<strong>${esc(qTxt)}</strong>".</p>`; return; }
+            if (encontrados.length === 1) { cont.innerHTML = ''; seleccionarPaciente(encontrados[0]); return; }
 
             cont.innerHTML = encontrados.slice(0, 8).map(m => `
                 <div class="pac-mini" onclick='window.seleccionarPacienteObj(${JSON.stringify(m).replace(/'/g, "&#39;")})'>
-                    <div class="pac-avatar">
-                        ${m.fotoBase64 ? `<img src="${m.fotoBase64}" alt="${esc(m.nombre)}">` : `<i class="fa-solid ${m.especie === 'gato' ? 'fa-cat' : 'fa-dog'}"></i>`}
-                    </div>
+                    <div class="pac-avatar">${m.fotoBase64 ? `<img src="${m.fotoBase64}">` : `<i class="fa-solid ${m.especie === 'gato' ? 'fa-cat' : 'fa-dog'}"></i>`}</div>
                     <div>
                         <strong style="display:block; text-transform:capitalize;">${esc(m.nombre || 'Sin nombre')}</strong>
                         <small style="color:var(--teal-dark); font-weight:800;">${esc(m.codigo_bepy || 'SIN-ID')}</small>
-                        <small style="color:var(--muted); display:block; text-transform:capitalize;">${esc(m.especie || '')} • ${esc(m.raza || 'Mestizo')}</small>
                     </div>
                 </div>`).join('');
         } catch (err) {
-            console.error(err);
             cont.innerHTML = `<p style="color:var(--danger);">Error al buscar pacientes.</p>`;
-        } finally {
-            btn.disabled = false;
-        }
+        } finally { btn.disabled = false; }
     });
 
-    window.seleccionarPacienteObj = function(m) { seleccionarPaciente(m); };
+    window.seleccionarPacienteObj = (m) => seleccionarPaciente(m);
 
     function seleccionarPaciente(m) {
         pacienteActual = m;
         document.getElementById('resultados-busqueda').innerHTML = '';
         document.getElementById('paciente-activo').classList.add('visible');
-
-        document.getElementById('pac-foto').innerHTML = m.fotoBase64
-            ? `<img src="${m.fotoBase64}" alt="${esc(m.nombre)}">`
-            : `<i class="fa-solid ${m.especie === 'gato' ? 'fa-cat' : 'fa-dog'}"></i>`;
+        document.getElementById('pac-foto').innerHTML = m.fotoBase64 ? `<img src="${m.fotoBase64}">` : `<i class="fa-solid ${m.especie === 'gato' ? 'fa-cat' : 'fa-dog'}"></i>`;
         document.getElementById('pac-nombre').textContent = m.nombre || 'Sin nombre';
         document.getElementById('pac-meta').textContent = `${m.especie || 'Mascota'} • ${m.raza || 'Mestizo'} • ${m.edad || '-'} años • ${m.peso || '-'} kg`;
         document.getElementById('pac-codigo').textContent = m.codigo_bepy || 'SIN-ID';
         document.getElementById('pac-link-qr').href = `perfil-publico.html?id=${encodeURIComponent(m.codigo_bepy || '')}`;
         document.getElementById('pac-alerta-texto').textContent = m.alerta_medica || 'Sin alertas médicas registradas.';
-
         escucharHistorialPaciente(m.id);
     }
 
@@ -1357,7 +1563,6 @@
         if (unsubConsultas) unsubConsultas();
         document.getElementById('paciente-activo').classList.remove('visible');
         document.getElementById('input-buscar-pac').value = '';
-        document.getElementById('input-buscar-pac').focus();
     };
 
     window.editarAlertaPaciente = async function() {
@@ -1368,8 +1573,8 @@
             await updateDoc(doc(db, "mascotas", pacienteActual.id), { alerta_medica: nueva.trim() });
             pacienteActual.alerta_medica = nueva.trim();
             document.getElementById('pac-alerta-texto').textContent = pacienteActual.alerta_medica || 'Sin alertas médicas registradas.';
-            toast("Alerta médica actualizada en el perfil del paciente.");
-        } catch (err) { toast("Error al actualizar alerta: " + err.message); }
+            toast("Alerta médica actualizada.");
+        } catch (err) { toast("Error: " + err.message); }
     };
 
     function escucharHistorialPaciente(mascotaId) {
@@ -1383,16 +1588,9 @@
             lista.sort((a, b) => new Date(b.fecha_aplicacion || 0) - new Date(a.fecha_aplicacion || 0));
             totalV = lista.length;
             document.getElementById('count-hist').textContent = totalV + totalC;
-
-            const cont = document.getElementById('hist-vacunas');
-            cont.innerHTML = lista.length === 0
-                ? `<p style="color:var(--muted); font-size:0.86rem;">Sin vacunas ni desparasitaciones registradas.</p>`
-                : lista.map(v => `
-                    <div class="hist-item vac">
-                        <span class="hist-fecha">Aplicada: ${esc(v.fecha_aplicacion || '-')} • Vence: ${esc(v.fecha_vencimiento || '-')}</span>
-                        <h5 class="hist-titulo">${esc(v.tipo || 'Vacuna')}</h5>
-                        <p class="hist-desc">${[v.laboratorio ? 'Lab: ' + v.laboratorio : '', v.lote ? 'Lote: ' + v.lote : '', v.matricula ? 'Mat: ' + v.matricula : ''].filter(Boolean).join(' • ') || esc(v.veterinario_email || '')}</p>
-                    </div>`).join('');
+            document.getElementById('hist-vacunas').innerHTML = lista.length === 0
+                ? `<p style="color:var(--muted); font-size:0.86rem;">Sin vacunas registradas.</p>`
+                : lista.map(v => `<div class="hist-item vac"><span class="hist-fecha">Aplicada: ${esc(v.fecha_aplicacion || '-')} • Vence: ${esc(v.fecha_vencimiento || '-')}</span><h5 class="hist-titulo">${esc(v.tipo || 'Vacuna')}</h5><p class="hist-desc">${[v.laboratorio ? 'Lab: ' + v.laboratorio : '', v.lote ? 'Lote: ' + v.lote : '', v.matricula ? 'Mat: ' + v.matricula : ''].filter(Boolean).join(' • ')}</p></div>`).join('');
         });
 
         unsubConsultas = onSnapshot(query(collection(db, "consultas"), where("mascota_id", "==", mascotaId)), (snap) => {
@@ -1401,100 +1599,75 @@
             lista.sort((a, b) => new Date(b.fecha || 0) - new Date(a.fecha || 0));
             totalC = lista.length;
             document.getElementById('count-hist').textContent = totalV + totalC;
-
-            const cont = document.getElementById('hist-consultas');
-            cont.innerHTML = lista.length === 0
-                ? `<p style="color:var(--muted); font-size:0.86rem;">Sin consultas registradas todavía.</p>`
-                : lista.map(c => `
-                    <div class="hist-item">
-                        <span class="hist-fecha">${c.fecha ? new Date(c.fecha).toLocaleDateString('es-AR') : '-'} ${c.peso ? '• ' + esc(c.peso) + ' kg' : ''} ${c.temperatura ? '• ' + esc(c.temperatura) + '°C' : ''}</span>
-                        <h5 class="hist-titulo">${esc(c.motivo || 'Consulta')}</h5>
-                        <p class="hist-desc"><strong>Dx:</strong> ${esc(c.diagnostico || '-')}</p>
-                        ${c.tratamiento ? `<p class="hist-desc"><strong>Tratamiento:</strong> ${esc(c.tratamiento)}</p>` : ''}
-                        ${c.observaciones ? `<p class="hist-desc"><strong>Indicaciones:</strong> ${esc(c.observaciones)}</p>` : ''}
-                    </div>`).join('');
+            document.getElementById('hist-consultas').innerHTML = lista.length === 0
+                ? `<p style="color:var(--muted); font-size:0.86rem;">Sin consultas registradas.</p>`
+                : lista.map(c => `<div class="hist-item"><span class="hist-fecha">${c.fecha ? new Date(c.fecha).toLocaleDateString('es-AR') : '-'} ${c.peso ? '• ' + esc(c.peso) + ' kg' : ''} ${c.temperatura ? '• ' + esc(c.temperatura) + '°C' : ''}</span><h5 class="hist-titulo">${esc(c.motivo || 'Consulta')}</h5><p class="hist-desc"><strong>Dx:</strong> ${esc(c.diagnostico || '-')}</p>${c.tratamiento ? `<p class="hist-desc"><strong>Tratamiento:</strong> ${esc(c.tratamiento)}</p>` : ''}</div>`).join('');
         });
     }
 
-    // GUARDAR CONSULTA CLÍNICA
     document.getElementById('panel-sub-consulta').addEventListener('submit', async (e) => {
         e.preventDefault();
         if (!pacienteActual) return;
         const btn = document.getElementById('btn-guardar-consulta');
         btn.disabled = true;
-
         const peso = document.getElementById('cons-peso').value.trim();
-        const payload = {
-            mascota_id: pacienteActual.id,
-            mascota_nombre: pacienteActual.nombre || '',
-            fecha: new Date().toISOString(),
-            motivo: document.getElementById('cons-motivo').value.trim(),
-            peso: peso || null,
-            temperatura: document.getElementById('cons-temp').value.trim() || null,
-            diagnostico: document.getElementById('cons-diagnostico').value.trim(),
-            tratamiento: document.getElementById('cons-tratamiento').value.trim(),
-            proximo_control: document.getElementById('cons-control').value || null,
-            observaciones: document.getElementById('cons-obs').value.trim(),
-            clinica: clinicaData.clinica || '',
-            matricula: clinicaData.matricula || '',
-            veterinario_email: userActual.email,
-            veterinario_uid: userActual.uid
-        };
 
         try {
-            await addDoc(collection(db, "consultas"), payload);
+            await addDoc(collection(db, "consultas"), {
+                mascota_id: pacienteActual.id,
+                mascota_nombre: pacienteActual.nombre || '',
+                fecha: new Date().toISOString(),
+                motivo: document.getElementById('cons-motivo').value.trim(),
+                peso: peso || null,
+                temperatura: document.getElementById('cons-temp').value.trim() || null,
+                diagnostico: document.getElementById('cons-diagnostico').value.trim(),
+                tratamiento: document.getElementById('cons-tratamiento').value.trim(),
+                proximo_control: document.getElementById('cons-control').value || null,
+                observaciones: document.getElementById('cons-obs').value.trim(),
+                clinica: clinicaData.clinica || '',
+                matricula: clinicaData.matricula || '',
+                veterinario_email: userActual.email,
+                veterinario_uid: userActual.uid
+            });
             if (peso) {
                 await updateDoc(doc(db, "mascotas", pacienteActual.id), { peso });
                 pacienteActual.peso = peso;
                 document.getElementById('pac-meta').textContent = `${pacienteActual.especie || 'Mascota'} • ${pacienteActual.raza || 'Mestizo'} • ${pacienteActual.edad || '-'} años • ${peso} kg`;
             }
             e.target.reset();
-            toast("✅ Consulta guardada en la libreta digital del paciente.");
-        } catch (err) {
-            console.error(err);
-            toast("Error al guardar consulta: " + err.message);
-        } finally {
-            btn.disabled = false;
-        }
+            toast("✅ Consulta guardada en la libreta digital.");
+        } catch (err) { toast("Error: " + err.message); }
+        finally { btn.disabled = false; }
     });
 
-    // GUARDAR VACUNA / DESPARASITACIÓN
     document.getElementById('panel-sub-vacuna').addEventListener('submit', async (e) => {
         e.preventDefault();
         if (!pacienteActual) return;
         const btn = document.getElementById('btn-guardar-vacuna');
         btn.disabled = true;
-
         const cat = document.getElementById('vac-cat').value;
         const nombreVac = document.getElementById('vac-tipo').value.trim();
-        const tipoFinal = cat === 'Vacuna' ? nombreVac : `${cat}: ${nombreVac}`;
-
-        const payload = {
-            mascota_id: pacienteActual.id,
-            mascota_nombre: pacienteActual.nombre || '',
-            categoria: cat,
-            tipo: tipoFinal,
-            laboratorio: document.getElementById('vac-lab').value.trim(),
-            lote: document.getElementById('vac-lote').value.trim(),
-            fecha_aplicacion: document.getElementById('vac-fecha').value,
-            fecha_vencimiento: document.getElementById('vac-vencimiento').value,
-            clinica: clinicaData.clinica || '',
-            matricula: clinicaData.matricula || 'Validado Bepy',
-            veterinario_email: userActual.email,
-            veterinario_uid: userActual.uid
-        };
 
         try {
-            await addDoc(collection(db, "vacunas"), payload);
+            await addDoc(collection(db, "vacunas"), {
+                mascota_id: pacienteActual.id,
+                mascota_nombre: pacienteActual.nombre || '',
+                categoria: cat,
+                tipo: cat === 'Vacuna' ? nombreVac : `${cat}: ${nombreVac}`,
+                laboratorio: document.getElementById('vac-lab').value.trim(),
+                lote: document.getElementById('vac-lote').value.trim(),
+                fecha_aplicacion: document.getElementById('vac-fecha').value,
+                fecha_vencimiento: document.getElementById('vac-vencimiento').value,
+                clinica: clinicaData.clinica || '',
+                matricula: clinicaData.matricula || 'Validado Bepy',
+                veterinario_email: userActual.email,
+                veterinario_uid: userActual.uid
+            });
             e.target.reset();
             initFechasVacuna();
             toast("✅ Vacuna registrada con sello profesional.");
-        } catch (err) {
-            console.error(err);
-            toast("Error al registrar vacuna: " + err.message);
-        } finally {
-            btn.disabled = false;
-        }
+        } catch (err) { toast("Error: " + err.message); }
+        finally { btn.disabled = false; }
     });
 </script>
 </body>
