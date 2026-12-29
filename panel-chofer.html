@@ -3,40 +3,51 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BepyRide | Panel de Conductor</title>
-    <meta name="theme-color" content="#8b5cf6">
+    <title>Bepy | Panel Chofer BepyRide</title>
+    <meta name="theme-color" content="#0f172a">
+
+    <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+    <link rel="apple-touch-icon" sizes="192x192" href="icon-192.png">
     <link rel="manifest" href="manifest.json">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Quicksand:wght@600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
     <style>
         :root {
-            --primary: #0ea5e9;
+            --teal: #38b2ac;
+            --teal-dark: #2c9c96;
+            --sky: #0ea5e9;
+            --gold: #f5b82e;
+            --mint: #e2f4f2;
             --dark: #0f172a;
-            --bg-light: #f1f5f9;
-            --success: #10b981;
-            --warning: #f59e0b;
+            --slate: #475569;
+            --muted: #64748b;
+            --bg: #f1f9f8;
             --danger: #ef4444;
-            --bepyride: #8b5cf6;
-            --bepyride-dark: #7c3aed;
+            --success: #10b981;
             --border: #e2e8f0;
         }
 
         * { box-sizing: border-box; }
 
         body {
-            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-            background: var(--bg-light);
+            font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
+            background: var(--bg);
             color: var(--dark);
             margin: 0;
-            padding: 0;
+            min-height: 100vh;
             display: flex;
             flex-direction: column;
-            align-items: center;
-            min-height: 100vh;
         }
 
-        /* PANTALLA DE VERIFICACIÓN DE SEGURIDAD */
-        #pantalla-verificacion {
+        h1, h2, h3, h4 { font-family: 'Quicksand', 'Plus Jakarta Sans', sans-serif; }
+
+        #pantalla-carga {
             position: fixed;
             inset: 0;
             background: var(--dark);
@@ -47,810 +58,806 @@
             align-items: center;
             z-index: 9999;
             text-align: center;
-            padding: 20px;
-        }
-
-        .panel-contenedor {
-            display: none;
-            width: 100%;
-            max-width: 860px;
-            padding: 20px 20px 50px 20px;
-        }
-
-        /* CABECERA BEPYRIDE */
-        .cabecera {
-            background: white;
-            padding: 20px 24px;
-            border-radius: 16px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 15px;
-            flex-wrap: wrap;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
-            margin-bottom: 22px;
-            border-left: 5px solid var(--bepyride);
-        }
-
-        .cabecera-info h2 {
-            margin: 0;
-            color: var(--dark);
-            font-size: 1.55rem;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .cabecera-info p {
-            margin: 6px 0 0 0;
-            color: #64748b;
-            font-size: 0.92rem;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            flex-wrap: wrap;
-        }
-
-        .badge-chofer {
-            background: #f3e8ff;
-            color: var(--bepyride-dark);
-            padding: 4px 10px;
-            border-radius: 12px;
-            font-size: 0.74rem;
-            font-weight: bold;
-            text-transform: uppercase;
-        }
-
-        .cabecera-acciones {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            flex-wrap: wrap;
-        }
-
-        .btn-ceo-atajo {
-            display: none;
-            background: var(--dark);
-            color: #fbbf24;
-            border: 1px solid #fbbf24;
-            padding: 8px 13px;
-            border-radius: 10px;
-            text-decoration: none;
-            font-weight: bold;
-            font-size: 0.85rem;
-        }
-
-        /* TOGGLE ESTADO ONLINE/OFFLINE */
-        .estado-toggle {
-            display: inline-flex;
-            align-items: center;
-            gap: 9px;
-            background: #f8fafc;
-            padding: 8px 15px;
-            border-radius: 20px;
-            border: 1px solid var(--border);
-            font-weight: bold;
-            font-size: 0.88rem;
-            color: #64748b;
-            cursor: pointer;
-            transition: 0.25s;
-            font-family: inherit;
-        }
-        .estado-toggle.online {
-            background: #dcfce7;
-            color: #047857;
-            border-color: #86efac;
-        }
-        .punto-estado {
-            width: 11px;
-            height: 11px;
-            border-radius: 50%;
-            background: #94a3b8;
-            transition: 0.25s;
-        }
-        .estado-toggle.online .punto-estado {
-            background: var(--success);
-            box-shadow: 0 0 8px var(--success);
-        }
-
-        .btn-salir {
-            background: transparent;
-            color: var(--danger);
-            border: 1px solid var(--danger);
-            padding: 8px 14px;
-            border-radius: 10px;
-            cursor: pointer;
-            font-weight: bold;
-            font-size: 0.88rem;
-            transition: 0.2s;
-        }
-        .btn-salir:hover { background: var(--danger); color: white; }
-
-        /* TABS DE NAVEGACIÓN */
-        .tabs {
-            display: flex;
-            gap: 6px;
-            background: white;
-            border-radius: 16px;
-            padding: 8px;
-            margin-bottom: 22px;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.03);
-            overflow-x: auto;
-        }
-
-        .tab-btn {
-            flex: 1;
-            padding: 13px 16px;
-            text-align: center;
-            border-radius: 12px;
-            cursor: pointer;
-            font-weight: bold;
-            color: #64748b;
-            transition: 0.25s;
-            white-space: nowrap;
-            border: none;
-            background: transparent;
-            font-family: inherit;
-            font-size: 0.94rem;
-        }
-
-        .tab-btn.active {
-            background: var(--bg-light);
-            color: var(--bepyride-dark);
-            box-shadow: inset 0 2px 4px rgba(0,0,0,0.05);
-        }
-
-        .tab-content { display: none; animation: fadeIn 0.35s ease; }
-        .tab-content.active { display: block; }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
-
-        /* TARJETAS Y FORMULARIOS */
-        .card-modulo {
-            background: white;
-            border-radius: 20px;
             padding: 24px;
-            box-shadow: 0 8px 24px rgba(0,0,0,0.04);
-            border: 1px solid var(--border);
-            margin-bottom: 20px;
         }
 
-        .card-modulo h3 {
-            margin: 0 0 18px 0;
-            color: var(--dark);
-            border-bottom: 2px solid var(--bg-light);
-            padding-bottom: 10px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            font-size: 1.15rem;
-        }
-
-        .grid-form {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 14px;
-        }
-
-        .input-group { margin-bottom: 14px; }
-        .input-group label { display: block; margin-bottom: 6px; font-size: 0.84rem; font-weight: bold; color: #475569; }
-        .input-form {
-            width: 100%;
-            padding: 12px;
-            border: 2px solid var(--border);
-            border-radius: 10px;
-            font-size: 0.96rem;
-            outline: none;
-            font-family: inherit;
-            background: white;
-            transition: 0.2s;
-        }
-        .input-form:focus { border-color: var(--bepyride); }
-
-        .btn-accion {
-            width: 100%;
-            background: var(--bepyride);
+        /* NAVBAR */
+        .navbar {
+            background: var(--dark);
             color: white;
-            border: none;
-            padding: 14px;
-            border-radius: 12px;
-            font-size: 1rem;
-            font-weight: bold;
-            cursor: pointer;
-            transition: 0.25s;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 8px;
-        }
-        .btn-accion:hover { background: var(--bepyride-dark); }
-
-        .feedback-msg {
-            margin: 12px 0 0 0;
-            font-weight: bold;
-            font-size: 0.9rem;
-            text-align: center;
-        }
-
-        /* EFECTO RADAR CORREGIDO (SIN SUPERPOSICIÓN) */
-        .radar-container {
-            min-height: 290px;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            gap: 28px;
-            background: #0f172a;
-            border-radius: 16px;
-            position: relative;
-            overflow: hidden;
-            padding: 30px 20px;
-            text-align: center;
-        }
-
-        .radar-visual {
-            position: relative;
-            width: 64px;
-            height: 64px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
-
-        .radar-circle {
-            width: 60px;
-            height: 60px;
-            background: var(--bepyride);
-            border-radius: 50%;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            color: white;
-            font-size: 1.5rem;
-            z-index: 10;
-            box-shadow: 0 0 20px rgba(139, 92, 246, 0.5);
-        }
-
-        .radar-wave {
-            position: absolute;
-            width: 60px;
-            height: 60px;
-            border-radius: 50%;
-            background: rgba(139, 92, 246, 0.35);
-            border: 2px solid rgba(139, 92, 246, 0.7);
-            animation: onda 2.2s infinite ease-out;
-            display: none;
-        }
-        .radar-wave.delay { animation-delay: 1.1s; }
-        @keyframes onda { 0% { transform: scale(1); opacity: 0.9; } 100% { transform: scale(4.5); opacity: 0; } }
-
-        .radar-text {
-            color: #cbd5e1;
-            font-weight: bold;
-            z-index: 10;
-            font-size: 1.05rem;
-            max-width: 420px;
-        }
-
-        /* LISTADO DE RUTAS */
-        .item-ruta {
-            background: #f8fafc;
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 15px;
-            margin-bottom: 10px;
+            padding: 13px 24px;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            gap: 14px;
+            gap: 12px;
             flex-wrap: wrap;
-            border-left: 4px solid var(--bepyride);
-        }
-        .item-info { flex: 1; min-width: 220px; }
-        .item-info h4 { margin: 0 0 6px 0; color: var(--dark); font-size: 1.05rem; }
-        .item-info p { margin: 2px 0; color: #64748b; font-size: 0.86rem; line-height: 1.4; }
-        .item-stats { text-align: right; }
-
-        .badge-cupo {
-            background: #ede9fe;
-            color: var(--bepyride-dark);
-            padding: 5px 10px;
-            border-radius: 8px;
-            font-size: 0.78rem;
-            font-weight: bold;
-            display: inline-block;
-            margin-bottom: 6px;
+            position: sticky;
+            top: 0;
+            z-index: 200;
+            box-shadow: 0 4px 18px rgba(15, 23, 42, 0.22);
         }
 
-        .btn-mini-danger {
-            background: #fee2e2;
-            color: var(--danger);
-            border: none;
-            padding: 7px 11px;
-            border-radius: 8px;
-            cursor: pointer;
-            font-size: 0.82rem;
-            font-weight: bold;
-        }
+        .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: white; font-weight: 800; font-size: 1.15rem; }
+        .brand img { height: 36px; width: auto; background: rgba(255, 255, 255, 0.96); padding: 4px 10px; border-radius: 12px; }
+        .pill-pro { background: rgba(14, 165, 233, 0.22); color: #7dd3fc; border: 1px solid rgba(14, 165, 233, 0.45); padding: 4px 10px; border-radius: 99px; font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.6px; }
 
-        /* REPUTACIÓN */
-        .stats-reputacion {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-            gap: 14px;
-            margin-bottom: 24px;
+        .nav-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+        .btn-nav {
+            background: rgba(255, 255, 255, 0.1); color: white; text-decoration: none; border: 1px solid rgba(255, 255, 255, 0.14);
+            padding: 8px 13px; border-radius: 12px; font-weight: 700; font-size: 0.84rem; cursor: pointer;
+            display: inline-flex; align-items: center; gap: 7px; font-family: inherit; transition: 0.2s;
         }
-        .stat-box {
-            background: #fffbeb;
-            border: 1px solid #fde68a;
-            border-radius: 16px;
-            padding: 18px;
-            text-align: center;
-        }
-        .stat-box h2 { margin: 0; font-size: 2.1rem; color: var(--warning); }
-        .stat-box p { margin: 6px 0 0 0; font-size: 0.82rem; color: #b45309; font-weight: bold; text-transform: uppercase; }
+        .btn-nav:hover { background: var(--teal); color: var(--dark); border-color: var(--teal); }
+        .btn-nav.salir { color: #fca5a5; border-color: rgba(239, 68, 68, 0.4); }
+        .btn-nav.salir:hover { background: var(--danger); color: white; border-color: var(--danger); }
 
-        .resena-card {
-            background: #f8fafc;
-            border: 1px solid var(--border);
-            border-radius: 14px;
-            padding: 15px;
-            margin-bottom: 12px;
-        }
-        .resena-header { display: flex; justify-content: space-between; margin-bottom: 8px; gap: 10px; }
-        .estrellas { color: var(--warning); font-size: 0.9rem; }
-        .resena-texto { color: #475569; font-size: 0.93rem; font-style: italic; margin: 0; line-height: 1.45; }
-        .badge-solidario {
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-            background: #fdf2f8;
-            color: #db2777;
-            padding: 4px 10px;
-            border-radius: 12px;
-            font-size: 0.78rem;
-            font-weight: bold;
-            margin-top: 8px;
-        }
+        .wrap { max-width: 1180px; width: 100%; margin: 22px auto 46px auto; padding: 0 18px; flex: 1; }
 
+        /* BANNER DISPONIBILIDAD */
+        .estado-banner {
+            background: white; border: 1.5px solid var(--border); border-left: 6px solid var(--sky); border-radius: 22px;
+            padding: 16px 22px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center;
+            gap: 16px; flex-wrap: wrap; box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+        }
+        .estado-info { display: flex; align-items: center; gap: 14px; }
+        .estado-info img { width: 44px; height: 44px; object-fit: contain; }
+        .estado-info h2 { margin: 0 0 2px 0; font-size: 1.15rem; }
+        .estado-info p { margin: 0; font-size: 0.84rem; color: var(--muted); }
+
+        .switch-wrap { display: flex; align-items: center; gap: 10px; }
+        .switch-label { font-weight: 800; font-size: 0.82rem; color: var(--slate); }
+        .switch { position: relative; display: inline-block; width: 52px; height: 28px; }
+        .switch.mini { width: 42px; height: 24px; }
+        .switch input { opacity: 0; width: 0; height: 0; }
+        .slider { position: absolute; cursor: pointer; inset: 0; background-color: #cbd5e1; transition: 0.25s; border-radius: 99px; }
+        .slider:before {
+            position: absolute; content: ""; height: 20px; width: 20px; left: 4px; bottom: 4px;
+            background-color: white; transition: 0.25s; border-radius: 50%; box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+        .switch.mini .slider:before { height: 18px; width: 18px; left: 3px; bottom: 3px; }
+        input:checked + .slider { background-color: var(--teal); }
+        #chk-urgencias:checked + .slider { background-color: var(--danger); }
+        input:checked + .slider:before { transform: translateX(24px); }
+        .switch.mini input:checked + .slider:before { transform: translateX(18px); }
+
+        /* LAYOUT */
+        .clinica-layout { display: grid; grid-template-columns: 1.45fr 0.85fr; gap: 22px; align-items: start; }
+
+        .card { background: white; border-radius: 24px; padding: 24px; border: 1px solid var(--border); box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05); margin-bottom: 20px; }
+        .card h3 { margin: 0 0 6px 0; font-size: 1.26rem; display: flex; align-items: center; gap: 9px; }
+        .card-sub { margin: 0 0 18px 0; font-size: 0.87rem; color: var(--muted); }
+
+        .input-pro {
+            width: 100%; padding: 11px 13px; border: 1.5px solid #cbd5e1; border-radius: 14px;
+            font-size: 0.92rem; font-family: inherit; outline: none; background: #f8fafc; transition: 0.2s;
+        }
+        .input-pro:focus { border-color: var(--teal); background: white; box-shadow: 0 0 0 3px rgba(56, 178, 172, 0.14); }
+
+        .btn-pro {
+            background: var(--teal); color: white; border: none; padding: 12px 18px; border-radius: 14px;
+            font-weight: 800; font-size: 0.9rem; cursor: pointer; display: inline-flex; align-items: center;
+            justify-content: center; gap: 8px; font-family: inherit; transition: 0.2s;
+        }
+        .btn-pro:hover { background: var(--teal-dark); transform: translateY(-1px); }
+        .btn-pro.soft { background: #f0fdfa; color: var(--teal-dark); border: 1.5px solid #99f6e4; }
+        .btn-pro.soft:hover { background: #ccfbf1; }
+        .btn-pro.gold { background: var(--gold); color: var(--dark); }
+        .btn-pro:disabled { opacity: 0.6; cursor: not-allowed; }
+
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+        .field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 14px; }
+        .field label { font-size: 0.75rem; font-weight: 800; text-transform: uppercase; color: var(--slate); letter-spacing: 0.4px; }
+
+        /* BANNER + FOTO PERFIL */
+        .media-upload-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 12px; margin-bottom: 16px; }
+        .upload-box {
+            display: flex; align-items: center; gap: 12px; background: #f8fafc; border: 1.5px dashed #cbd5e1;
+            border-radius: 16px; padding: 12px; position: relative; transition: 0.2s;
+        }
+        .upload-box:hover { border-color: var(--teal); background: #f0fdfa; }
+        .upload-box input[type="file"] { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+        .thumb-banner { width: 82px; height: 54px; border-radius: 12px; background: var(--mint); color: var(--teal-dark); display: flex; align-items: center; justify-content: center; font-size: 1.4rem; overflow: hidden; flex-shrink: 0; }
+        .thumb-avatar { width: 56px; height: 56px; border-radius: 50%; background: var(--mint); color: var(--teal-dark); display: flex; align-items: center; justify-content: center; font-size: 1.4rem; overflow: hidden; flex-shrink: 0; border: 2px solid var(--teal); }
+        .thumb-banner img, .thumb-avatar img { width: 100%; height: 100%; object-fit: cover; }
+
+        /* BLOQUE VEHÍCULO Y SEGURIDAD */
+        .bloque-ride {
+            background: #f0f9ff;
+            border: 1.5px solid #bae6fd;
+            border-radius: 18px;
+            padding: 16px;
+            margin-bottom: 16px;
+        }
+        .bloque-ride h4 { margin: 0 0 12px 0; font-size: 0.96rem; display: flex; align-items: center; gap: 8px; }
+
+        .switches-ride { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+        .switch-card {
+            background: white; border: 1px solid var(--border); border-radius: 14px; padding: 11px 13px;
+            display: flex; justify-content: space-between; align-items: center; gap: 10px;
+        }
+        .switch-card strong { font-size: 0.84rem; display: block; }
+        .switch-card small { font-size: 0.73rem; color: var(--muted); }
+
+        .servicios-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 8px; margin-top: 8px; }
+        .serv-chip {
+            display: flex; align-items: center; gap: 8px; padding: 9px 11px; border-radius: 12px;
+            border: 1.5px solid var(--border); background: white; cursor: pointer;
+            font-size: 0.8rem; font-weight: 700; color: var(--slate); transition: 0.18s; user-select: none;
+        }
+        .serv-check {
+            width: 18px; height: 18px; border-radius: 6px; border: 1.5px solid #cbd5e1; background: white;
+            display: inline-flex; align-items: center; justify-content: center; font-size: 0.7rem; color: transparent; flex-shrink: 0;
+        }
+        .serv-chip.activo { background: #e6fffa; border-color: var(--teal); color: var(--dark); }
+        .serv-chip.activo .serv-check { background: var(--teal); border-color: var(--teal); color: white; }
+
+        /* HORARIOS */
+        .horarios-box { background: #f8fafc; border: 1px solid var(--border); border-radius: 18px; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+        .bloque-hora {
+            background: white; border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px;
+            display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+        }
+        .bloque-hora.cerrado { opacity: 0.68; background: #f1f5f9; }
+        .bloque-titulo { display: flex; align-items: center; gap: 10px; min-width: 150px; }
+        .bloque-titulo strong { font-size: 0.88rem; color: var(--dark); display: block; }
+        .bloque-titulo small { font-size: 0.74rem; color: var(--muted); }
+        .bloque-controles { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; flex: 1; justify-content: flex-end; }
+        .select-hora { padding: 6px 8px; border-radius: 10px; border: 1.5px solid #cbd5e1; background: #f8fafc; font-family: inherit; font-size: 0.82rem; font-weight: 700; color: var(--dark); cursor: pointer; }
+
+        #mapa-chofer { height: 230px; width: 100%; border-radius: 16px; border: 1.5px solid var(--border); margin-top: 10px; z-index: 1; }
+
+        /* PREVIEW + CLICS */
+        .preview-sticky { position: sticky; top: 82px; display: flex; flex-direction: column; gap: 14px; }
+        .kpi-clics {
+            background: linear-gradient(135deg, var(--dark) 0%, #16324a 100%); color: white; border-radius: 20px;
+            padding: 16px 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+        }
+        .kpi-clics strong { font-size: 1.8rem; color: var(--gold); display: block; line-height: 1; }
+        .kpi-clics span { font-size: 0.78rem; color: #cbd5e1; }
+
+        .preview-card { background: white; border-radius: 22px; overflow: hidden; border: 1px solid var(--border); box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08); }
+        .preview-media {
+            height: 155px; background: linear-gradient(135deg, #e0f2fe 0%, var(--mint) 100%);
+            display: flex; align-items: center; justify-content: center; color: var(--dark); font-size: 2.8rem; position: relative; overflow: hidden;
+        }
+        .preview-media img { width: 100%; height: 100%; object-fit: cover; }
+        .prev-pill { position: absolute; top: 12px; left: 12px; background: var(--dark); color: white; padding: 5px 10px; border-radius: 10px; font-size: 0.72rem; font-weight: 800; text-transform: uppercase; }
+
+        .preview-body { padding: 0 18px 18px 18px; position: relative; }
+        .prev-avatar-row { display: flex; align-items: flex-end; gap: 12px; margin-top: -28px; margin-bottom: 10px; position: relative; z-index: 3; }
+        .prev-avatar {
+            width: 58px; height: 58px; border-radius: 50%; border: 3px solid white; background: var(--dark); color: white;
+            display: flex; align-items: center; justify-content: center; font-size: 1.4rem; overflow: hidden; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16); flex-shrink: 0;
+        }
+        .prev-avatar img { width: 100%; height: 100%; object-fit: cover; }
+        .preview-body h4 { margin: 0; font-size: 1.15rem; line-height: 1.2; }
+        .prev-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 10px; }
+        .prev-tag { background: #f0f9ff; color: #0369a1; border: 1px solid #bae6fd; padding: 2px 8px; border-radius: 8px; font-size: 0.7rem; font-weight: 700; }
+        .prev-tag.red { background: #fee2e2; color: #b91c1c; border-color: #fecaca; }
+        .preview-row { display: flex; gap: 8px; font-size: 0.82rem; color: var(--muted); margin-bottom: 6px; }
+        .preview-row i { color: var(--teal); width: 16px; text-align: center; margin-top: 2px; }
+        .prev-btn-contacto { width: 100%; margin-top: 10px; background: var(--teal); color: white; border: none; padding: 10px; border-radius: 12px; font-weight: 800; font-size: 0.84rem; cursor: pointer; font-family: inherit; }
+
+        #toast {
+            position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%) translateY(90px);
+            background: var(--dark); color: white; padding: 12px 20px; border-radius: 14px; font-weight: 700;
+            font-size: 0.88rem; box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35); opacity: 0; transition: 0.25s; z-index: 3000;
+        }
+        #toast.visible { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+        @media (max-width: 920px) {
+            .clinica-layout { grid-template-columns: 1fr; }
+            .preview-sticky { position: static; }
+        }
         @media (max-width: 640px) {
-            .panel-contenedor { padding: 12px 12px 40px 12px; }
-            .grid-form { grid-template-columns: 1fr; }
-            .item-stats { text-align: left; width: 100%; }
+            .grid-2, .grid-3, .media-upload-grid, .switches-ride { grid-template-columns: 1fr; }
+            .card { padding: 18px; }
         }
     </style>
 </head>
 <body>
 
-    <!-- PANTALLA DE VERIFICACIÓN -->
-    <div id="pantalla-verificacion">
-        <i class="fa-solid fa-car-side fa-beat" style="font-size: 3.4rem; color: var(--bepyride); margin-bottom: 16px;"></i>
-        <h2 style="margin: 0 0 8px 0;">Verificando cuenta BepyRide...</h2>
-        <p id="texto-verificacion" style="color: #94a3b8; margin: 0;">Conectando con bepy-data</p>
+<div id="pantalla-carga">
+    <i class="fa-solid fa-car-side fa-beat" style="font-size: 3rem; color: var(--sky); margin-bottom: 14px;"></i>
+    <h2 style="margin: 0 0 6px 0;">Ingresando a BepyRide...</h2>
+    <p id="texto-carga" style="margin: 0; color: #94a3b8;">Validando cuenta de chofer</p>
+</div>
+
+<nav class="navbar">
+    <a href="index.html" class="brand">
+        <img src="logo-bepy.png" alt="Bepy" onerror="this.style.display='none'">
+        <span>BepyRide</span>
+        <span class="pill-pro">Chofer</span>
+    </a>
+    <div class="nav-right">
+        <a href="red.html" class="btn-nav"><i class="fa-solid fa-map-location-dot"></i> Ver Mapa Público</a>
+        <button id="btn-salir" class="btn-nav salir"><i class="fa-solid fa-right-from-bracket"></i> Salir</button>
     </div>
+</nav>
 
-    <div class="panel-contenedor" id="panel-contenedor">
-
-        <!-- CABECERA CHOFER -->
-        <div class="cabecera">
-            <div class="cabecera-info">
-                <h2><i class="fa-solid fa-car-side" style="color: var(--bepyride);"></i> BepyRide</h2>
-                <p>
-                    Chofer: <span id="nombre-chofer" style="font-weight: bold; color: var(--dark);">Conductor</span>
-                    <span class="badge-chofer">Verificado</span>
-                </p>
-            </div>
-
-            <div class="cabecera-acciones">
-                <a href="panel-admin.html" id="btn-ceo-atajo" class="btn-ceo-atajo"><i class="fa-solid fa-chess-king"></i> Panel CEO</a>
-                <button type="button" id="btn-estado" class="estado-toggle" onclick="toggleEstado()">
-                    <span class="punto-estado"></span>
-                    <span id="txt-estado">Fuera de línea</span>
-                </button>
-                <button type="button" id="btn-salir" class="btn-salir" title="Cerrar Sesión">
-                    <i class="fa-solid fa-right-from-bracket"></i> Salir
-                </button>
+<main class="wrap">
+    <!-- DISPONIBILIDAD EN VIVO -->
+    <section class="estado-banner">
+        <div class="estado-info">
+            <img src="pin-bepyride.png" alt="Pin BepyRide">
+            <div>
+                <h2 id="titulo-estado">Disponible para traslados BepyRide</h2>
+                <p>Aparecés en el mapa de Red Bepy con tu pin oficial para que los dueños te soliciten viajes seguros.</p>
             </div>
         </div>
-
-        <!-- TABS -->
-        <div class="tabs">
-            <button class="tab-btn active" onclick="switchTab('radar', this)"><i class="fa-solid fa-satellite-dish"></i> Radar Express</button>
-            <button class="tab-btn" onclick="switchTab('rutas', this)"><i class="fa-solid fa-route"></i> Mis Rutas (Pool)</button>
-            <button class="tab-btn" onclick="switchTab('reputacion', this)"><i class="fa-solid fa-star"></i> Reputación</button>
+        <div class="switch-wrap">
+            <span class="switch-label" id="label-activo">DISPONIBLE</span>
+            <label class="switch">
+                <input type="checkbox" id="toggle-activo" checked>
+                <span class="slider"></span>
+            </label>
         </div>
+    </section>
 
-        <!-- MÓDULO 1: RADAR DE VIAJES EXPRESS -->
-        <div id="tab-radar" class="tab-content active">
-            <div class="card-modulo">
-                <h3><i class="fa-solid fa-location-crosshairs" style="color: var(--bepyride);"></i> Solicitudes Inmediatas</h3>
-                <p style="color:#64748b; font-size:0.9rem; margin: -6px 0 18px 0;">Ponete "En Línea" desde el botón superior para quedar visible en el radar de traslados de emergencia o viajes rápidos en tu zona.</p>
+    <div class="clinica-layout">
+        <form class="card" id="form-chofer">
+            <h3><i class="fa-solid fa-car-side" style="color: var(--sky);"></i> Perfil de Chofer y Vehículo</h3>
+            <p class="card-sub">Mostrá tu vehículo y foto de perfil para transmitir seguridad. Tu teléfono queda oculto hasta que el cliente haga clic.</p>
 
-                <div class="radar-container" id="radar-animacion">
-                    <div class="radar-visual">
-                        <div class="radar-wave"></div>
-                        <div class="radar-wave delay"></div>
-                        <div class="radar-circle"><i class="fa-solid fa-car"></i></div>
+            <!-- BANNER VEHÍCULO + FOTO CHOFER -->
+            <div class="media-upload-grid">
+                <div class="upload-box">
+                    <input type="file" id="ch-banner-file" accept="image/*">
+                    <div class="thumb-banner" id="ch-banner-thumb"><i class="fa-solid fa-car"></i></div>
+                    <div>
+                        <strong style="display:block; font-size:0.86rem;">Foto del Vehículo</strong>
+                        <span style="font-size:0.76rem; color:var(--muted);">Portada horizontal de tu unidad.</span>
                     </div>
-                    <div class="radar-text" id="radar-mensaje">Desconectado. Tocá "Fuera de línea" arriba para activarte.</div>
+                </div>
+                <div class="upload-box">
+                    <input type="file" id="ch-avatar-file" accept="image/*">
+                    <div class="thumb-avatar" id="ch-avatar-thumb"><i class="fa-solid fa-user"></i></div>
+                    <div>
+                        <strong style="display:block; font-size:0.86rem;">Foto de Perfil</strong>
+                        <span style="font-size:0.76rem; color:var(--muted);">Tu foto para la ficha y chats.</span>
+                    </div>
                 </div>
             </div>
-        </div>
 
-        <!-- MÓDULO 2: RUTAS PROGRAMADAS -->
-        <div id="tab-rutas" class="tab-content">
-            <div class="card-modulo">
-                <h3><i class="fa-solid fa-map-location-dot" style="color: var(--bepyride);"></i> Programar Viaje (Pool)</h3>
-                <p style="color:#64748b; font-size:0.9rem; margin: -6px 0 18px 0;">Publicá tu recorrido con anticipación. Los dueños podrán reservar lugares/caniles y compartir gastos.</p>
-
-                <div class="grid-form">
-                    <div class="input-group">
-                        <label>Origen (Ciudad / Barrio) *</label>
-                        <input type="text" id="ruta-origen" class="input-form" placeholder="Ej: Santa Teresita">
-                    </div>
-                    <div class="input-group">
-                        <label>Destino (Ciudad / Barrio) *</label>
-                        <input type="text" id="ruta-destino" class="input-form" placeholder="Ej: Mar Azul">
-                    </div>
-                    <div class="input-group">
-                        <label>Fecha de Salida *</label>
-                        <input type="date" id="ruta-fecha" class="input-form">
-                    </div>
-                    <div class="input-group">
-                        <label>Hora Estimada *</label>
-                        <input type="time" id="ruta-hora" class="input-form">
-                    </div>
-                    <div class="input-group">
-                        <label>Lugares / Caniles Disponibles</label>
-                        <input type="number" id="ruta-cupo" class="input-form" min="1" value="2">
-                    </div>
-                    <div class="input-group">
-                        <label>Precio por lugar ($) *</label>
-                        <input type="number" id="ruta-precio" class="input-form" min="0" placeholder="Ej: 8000 (o 0 si es gratis)">
-                    </div>
+            <div class="grid-2">
+                <div class="field">
+                    <label>Nombre del Chofer / Servicio *</label>
+                    <input type="text" id="ch-nombre" class="input-pro" placeholder="Ej: Martín • Traslados BepyRide" required>
                 </div>
-
-                <div style="background: #fdf2f8; border: 1px dashed #f9a8d4; padding: 14px; border-radius: 12px; margin-bottom: 16px;">
-                    <label style="display: flex; align-items: center; gap: 10px; font-weight: bold; color: #be185d; cursor: pointer; font-size: 0.92rem;">
-                        <input type="checkbox" id="ruta-solidaria" style="width: 18px; height: 18px;">
-                        Marcar como Viaje Solidario (Llevo rescatados de Refugios Gratis)
-                    </label>
-                    <p style="margin: 5px 0 0 28px; font-size: 0.8rem; color: #64748b;">Sumá viajes solidarios para destacar tu perfil en la comunidad Bepy.</p>
-                </div>
-
-                <button id="btn-crear-ruta" class="btn-accion"><i class="fa-solid fa-paper-plane"></i> Publicar Ruta</button>
-                <p id="msj-ruta" class="feedback-msg"></p>
-            </div>
-
-            <div class="card-modulo">
-                <h3><i class="fa-solid fa-list-ul" style="color: var(--bepyride);"></i> Mis Rutas Publicadas</h3>
-                <div id="lista-rutas">
-                    <p style="text-align:center; color:#94a3b8;"><i class="fa-solid fa-circle-notch fa-spin"></i> Cargando rutas...</p>
+                <div class="field">
+                    <label>WhatsApp / Teléfono *</label>
+                    <input type="tel" id="ch-whatsapp" class="input-pro" placeholder="Ej: 5492246123456" required>
                 </div>
             </div>
-        </div>
 
-        <!-- MÓDULO 3: REPUTACIÓN Y ESTADÍSTICAS REALES -->
-        <div id="tab-reputacion" class="tab-content">
-            <div class="card-modulo">
-                <h3><i class="fa-solid fa-medal" style="color: var(--warning);"></i> Mi Perfil Público</h3>
-
-                <div class="stats-reputacion">
-                    <div class="stat-box">
-                        <h2 id="stat-calificacion">--</h2>
-                        <p>Calificación Real</p>
-                    </div>
-                    <div class="stat-box" style="background: #f3e8ff; border-color: #d8b4fe;">
-                        <h2 id="stat-rutas" style="color: var(--bepyride-dark);">0</h2>
-                        <p style="color: var(--bepyride-dark);">Rutas Activas</p>
-                    </div>
-                    <div class="stat-box" style="background: #fdf2f8; border-color: #fbcfe8;">
-                        <h2 id="stat-solidarios" style="color: #db2777;">0</h2>
-                        <p style="color: #be185d;">Viajes Solidarios</p>
-                    </div>
+            <div class="grid-3">
+                <div class="field">
+                    <label>Tipo de Vehículo *</label>
+                    <select id="ch-vehiculo-tipo" class="input-pro" onchange="actualizarPreview()">
+                        <option value="Auto Sedán / Hatchback">🚗 Auto Sedán / Hatchback</option>
+                        <option value="Camioneta / SUV">🚙 Camioneta / SUV</option>
+                        <option value="Utilitario / Kangoo / Partner">🚐 Utilitario / Furgón</option>
+                    </select>
                 </div>
-
-                <h4 style="margin: 0 0 14px 0; color: var(--dark); font-size: 1.05rem;">Comentarios de Pasajeros</h4>
-                <div id="lista-resenas">
-                    <p style="text-align:center; color:#94a3b8;">Cargando reseñas...</p>
+                <div class="field">
+                    <label>Modelo / Color (Referencia)</label>
+                    <input type="text" id="ch-vehiculo-modelo" class="input-pro" placeholder="Ej: Renault Kangoo Blanca">
+                </div>
+                <div class="field">
+                    <label>Localidad Base (Costa Atlántica) *</label>
+                    <select id="ch-localidad" class="input-pro" required>
+                        <option value="" disabled selected>Elegí tu localidad...</option>
+                        <optgroup label="Partido de La Costa">
+                            <option value="San Clemente del Tuyú">San Clemente del Tuyú</option>
+                            <option value="Las Toninas">Las Toninas</option>
+                            <option value="Costa Chica">Costa Chica</option>
+                            <option value="Santa Teresita">Santa Teresita</option>
+                            <option value="Mar del Tuyú">Mar del Tuyú</option>
+                            <option value="Costa del Este">Costa del Este</option>
+                            <option value="Aguas Verdes">Aguas Verdes</option>
+                            <option value="La Lucila del Mar">La Lucila del Mar</option>
+                            <option value="Costa Azul">Costa Azul</option>
+                            <option value="San Bernardo">San Bernardo</option>
+                            <option value="Mar de Ajó">Mar de Ajó</option>
+                            <option value="Nueva Atlantis">Nueva Atlantis</option>
+                            <option value="Punta Médanos">Punta Médanos</option>
+                        </optgroup>
+                        <optgroup label="Partido de Pinamar">
+                            <option value="Pinamar">Pinamar</option>
+                            <option value="Ostende">Ostende</option>
+                            <option value="Valeria del Mar">Valeria del Mar</option>
+                            <option value="Cariló">Cariló</option>
+                        </optgroup>
+                        <optgroup label="Partido de Villa Gesell">
+                            <option value="Villa Gesell">Villa Gesell</option>
+                            <option value="Mar de las Pampas">Mar de las Pampas</option>
+                            <option value="Las Gaviotas">Las Gaviotas</option>
+                            <option value="Mar Azul">Mar Azul</option>
+                        </optgroup>
+                    </select>
                 </div>
             </div>
-        </div>
 
+            <!-- EQUIPAMIENTO Y CONDICIONES DE TRASLADO -->
+            <div class="bloque-ride">
+                <h4><i class="fa-solid fa-shield-dog" style="color:var(--sky);"></i> Seguridad y Modalidad de Traslado</h4>
+
+                <div class="switches-ride">
+                    <div class="switch-card">
+                        <div>
+                            <strong>🚨 Traslados de Urgencia Vet</strong>
+                            <small>Disponible para emergencias</small>
+                        </div>
+                        <label class="switch mini">
+                            <input type="checkbox" id="chk-urgencias" onchange="actualizarPreview()">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    <div class="switch-card">
+                        <div>
+                            <strong>👤 Puede viajar el dueño</strong>
+                            <small>Acompañante junto a su mascota</small>
+                        </div>
+                        <label class="switch mini">
+                            <input type="checkbox" id="chk-acompanante" checked onchange="actualizarPreview()">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    <div class="switch-card">
+                        <div>
+                            <strong>🛣️ Viajes Larga Distancia</strong>
+                            <small>Entre ciudades / Mar del Plata / BA</small>
+                        </div>
+                        <label class="switch mini">
+                            <input type="checkbox" id="chk-larga" onchange="actualizarPreview()">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    <div class="switch-card">
+                        <div>
+                            <strong>❄️ Aire Acondicionado</strong>
+                            <small>Climatización para verano</small>
+                        </div>
+                        <label class="switch mini">
+                            <input type="checkbox" id="chk-aire" checked onchange="actualizarPreview()">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="field" style="margin-bottom:12px;">
+                    <label>Tamaños de mascotas aceptados</label>
+                    <div class="servicios-grid" id="tamanos-grid"></div>
+                </div>
+
+                <div class="field" style="margin-bottom:0;">
+                    <label>Equipamiento pet-friendly a bordo</label>
+                    <div class="servicios-grid" id="equipo-grid"></div>
+                </div>
+            </div>
+
+            <!-- HORARIOS -->
+            <div class="field">
+                <label><i class="fa-solid fa-clock" style="color:var(--teal);"></i> Horarios habituales de traslados</label>
+                <div class="horarios-box" id="horarios-bloques"></div>
+            </div>
+
+            <!-- ZONAS / COMENTARIO -->
+            <div class="field">
+                <label>Zonas de cobertura o aclaraciones</label>
+                <textarea id="ch-desc" class="input-pro" rows="2" placeholder="Ej: Cubro todo Partido de La Costa, traslados a veterinarias, peluquerías y viajes programados..."></textarea>
+            </div>
+
+            <!-- UBICACIÓN EN EL MAPA -->
+            <div class="field">
+                <label>Ubicación base en el mapa de Bepy</label>
+                <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+                    <button type="button" class="btn-pro soft" onclick="capturarGpsChofer()">
+                        <i class="fa-solid fa-location-crosshairs"></i> Usar mi ubicación actual
+                    </button>
+                    <small id="ch-coords-txt" style="color:var(--muted);">Tocá el mapa o arrastrá el pin hasta tu zona base.</small>
+                </div>
+                <div id="mapa-chofer"></div>
+            </div>
+
+            <button type="submit" class="btn-pro" id="btn-guardar-chofer" style="width:100%; margin-top:6px;">
+                <i class="fa-solid fa-floppy-disk"></i> Guardar Perfil BepyRide
+            </button>
+        </form>
+
+        <!-- VISTA PREVIA + CLICS -->
+        <aside class="preview-sticky">
+            <div class="kpi-clics">
+                <div>
+                    <strong id="kpi-clics-num">0</strong>
+                    <span>Clics en tu contacto BepyRide</span>
+                </div>
+                <i class="fa-solid fa-chart-line" style="font-size:1.8rem; color:var(--sky);"></i>
+            </div>
+
+            <div style="font-size:0.78rem; font-weight:800; text-transform:uppercase; color:var(--muted); letter-spacing:0.6px;">
+                <i class="fa-solid fa-eye"></i> Así te ven los dueños en Bepy
+            </div>
+            <div class="preview-card">
+                <div class="preview-media" id="prev-media">
+                    <i class="fa-solid fa-car-side"></i>
+                    <span class="prev-pill">BepyRide</span>
+                </div>
+                <div class="preview-body">
+                    <div class="prev-avatar-row">
+                        <div class="prev-avatar" id="prev-avatar"><i class="fa-solid fa-user"></i></div>
+                        <div style="padding-bottom:2px;">
+                            <h4 id="prev-nombre">Tu Servicio BepyRide</h4>
+                        </div>
+                    </div>
+                    <div class="prev-tags" id="prev-tags"></div>
+                    <div class="preview-row"><i class="fa-solid fa-car"></i><span id="prev-vehiculo">Vehículo pet-friendly</span></div>
+                    <div class="preview-row"><i class="fa-solid fa-location-dot"></i><span id="prev-dir">Costa Atlántica</span></div>
+                    <div class="preview-row"><i class="fa-solid fa-clock"></i><span id="prev-hor">Horarios configurados</span></div>
+                    <button type="button" class="prev-btn-contacto" id="prev-btn-tel" onclick="togglePreviewTel()">
+                        <i class="fa-solid fa-phone"></i> Ver teléfono / WhatsApp
+                    </button>
+                </div>
+            </div>
+        </aside>
     </div>
+</main>
 
-    <!-- CEREBRO FIREBASE UNIFICADO -->
-    <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-        import { getAuth, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
-        import {
-            getFirestore,
-            collection,
-            addDoc,
-            query,
-            where,
-            doc,
-            getDoc,
-            updateDoc,
-            onSnapshot,
-            deleteDoc
-        } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+<div id="toast"></div>
 
-        const firebaseConfig = {
-            apiKey: "AIzaSyBoTDAAebxyRcg0-qneHllYHC7IE-wI68Y",
-            authDomain: "bepy-salud-mascota.firebaseapp.com",
-            projectId: "bepy-salud-mascota"
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+    import { getAuth, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+    import { getFirestore, doc, getDoc, setDoc, updateDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+        apiKey: "AIzaSyBoTDAAebxyRcg0-qneHllYHC7IE-wI68Y",
+        authDomain: "bepy-salud-mascota.firebaseapp.com",
+        projectId: "bepy-salud-mascota"
+    };
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app, "bepy-data");
+
+    const CATALOGO_TAMANOS = ["Pequeño (hasta 10 kg)", "Mediano (10 a 25 kg)", "Grande (25 a 40 kg)", "Gigante (+40 kg)", "Gatos en transportadora"];
+    const CATALOGO_EQUIPO = ["Cinturón / Arnés", "Jaula Transportadora", "Funda Protectora", "Rampa de Acceso", "Botiquín Básico"];
+
+    const HORAS_OPCIONES = [];
+    for (let h = 0; h < 24; h++) {
+        HORAS_OPCIONES.push(`${String(h).padStart(2, '0')}:00`);
+        HORAS_OPCIONES.push(`${String(h).padStart(2, '0')}:30`);
+    }
+
+    let userActual = null;
+    let bannerBase64 = "";
+    let avatarBase64 = "";
+    let coordsChofer = { lat: -36.5414, lng: -56.6975 };
+    let mapaCh = null;
+    let pinCh = null;
+
+    let tamanosAceptados = new Set(["Pequeño (hasta 10 kg)", "Mediano (10 a 25 kg)", "Gatos en transportadora"]);
+    let equipoABordo = new Set(["Cinturón / Arnés", "Funda Protectora"]);
+    let horariosConfig = {
+        lunVie: { abierto: true, desde1: '08:00', hasta1: '20:00' },
+        sabado: { abierto: true, desde1: '09:00', hasta1: '18:00' },
+        domingo: { abierto: false, desde1: '10:00', hasta1: '18:00' }
+    };
+    let previewTelVisible = false;
+
+    function esc(t) { return String(t ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+    function toast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('visible');
+        setTimeout(() => el.classList.remove('visible'), 2800);
+    }
+
+    function renderChipsSet(contId, lista, setObj, fnName) {
+        document.getElementById(contId).innerHTML = lista.map(item => {
+            const on = setObj.has(item);
+            return `<label class="serv-chip ${on ? 'activo' : ''}" onclick="window.${fnName}('${esc(item)}')"><span class="serv-check"><i class="fa-solid fa-check"></i></span><span>${esc(item)}</span></label>`;
+        }).join('');
+    }
+
+    function renderTodosChips() {
+        renderChipsSet('tamanos-grid', CATALOGO_TAMANOS, tamanosAceptados, 'toggleTamano');
+        renderChipsSet('equipo-grid', CATALOGO_EQUIPO, equipoABordo, 'toggleEquipo');
+    }
+
+    window.toggleTamano = (x) => { tamanosAceptados.has(x) ? tamanosAceptados.delete(x) : tamanosAceptados.add(x); renderTodosChips(); actualizarPreview(); };
+    window.toggleEquipo = (x) => { equipoABordo.has(x) ? equipoABordo.delete(x) : equipoABordo.add(x); renderTodosChips(); actualizarPreview(); };
+
+    function opcionesHoraHtml(valor) {
+        return HORAS_OPCIONES.map(h => `<option value="${h}" ${h === valor ? 'selected' : ''}>${h}</option>`).join('');
+    }
+
+    function renderHorariosBloques() {
+        const lv = horariosConfig.lunVie;
+        const sb = horariosConfig.sabado;
+        const dm = horariosConfig.domingo;
+
+        document.getElementById('horarios-bloques').innerHTML = `
+            <div class="bloque-hora">
+                <div class="bloque-titulo">
+                    <i class="fa-solid fa-calendar-week" style="color:var(--sky); font-size:1.1rem;"></i>
+                    <div><strong>Lunes a Viernes</strong><small>Disponibilidad</small></div>
+                </div>
+                <div class="bloque-controles">
+                    <select class="select-hora" onchange="window.setHora('lunVie','desde1',this.value)">${opcionesHoraHtml(lv.desde1)}</select>
+                    <span>a</span>
+                    <select class="select-hora" onchange="window.setHora('lunVie','hasta1',this.value)">${opcionesHoraHtml(lv.hasta1)}</select>
+                </div>
+            </div>
+            <div class="bloque-hora ${sb.abierto ? '' : 'cerrado'}">
+                <div class="bloque-titulo">
+                    <label class="switch mini"><input type="checkbox" ${sb.abierto ? 'checked' : ''} onchange="window.toggleDia('sabado',this.checked)"><span class="slider"></span></label>
+                    <div><strong>Sábados</strong><small>${sb.abierto ? 'Disponible' : 'Sin servicio'}</small></div>
+                </div>
+                <div class="bloque-controles">
+                    ${sb.abierto ? `<select class="select-hora" onchange="window.setHora('sabado','desde1',this.value)">${opcionesHoraHtml(sb.desde1)}</select><span>a</span><select class="select-hora" onchange="window.setHora('sabado','hasta1',this.value)">${opcionesHoraHtml(sb.hasta1)}</select>` : `<span style="font-size:0.82rem; color:var(--muted); font-weight:700;">Sin servicio</span>`}
+                </div>
+            </div>
+            <div class="bloque-hora ${dm.abierto ? '' : 'cerrado'}">
+                <div class="bloque-titulo">
+                    <label class="switch mini"><input type="checkbox" ${dm.abierto ? 'checked' : ''} onchange="window.toggleDia('domingo',this.checked)"><span class="slider"></span></label>
+                    <div><strong>Domingos</strong><small>${dm.abierto ? 'Disponible' : 'Sin servicio'}</small></div>
+                </div>
+                <div class="bloque-controles">
+                    ${dm.abierto ? `<select class="select-hora" onchange="window.setHora('domingo','desde1',this.value)">${opcionesHoraHtml(dm.desde1)}</select><span>a</span><select class="select-hora" onchange="window.setHora('domingo','hasta1',this.value)">${opcionesHoraHtml(dm.hasta1)}</select>` : `<span style="font-size:0.82rem; color:var(--muted); font-weight:700;">Sin servicio</span>`}
+                </div>
+            </div>
+        `;
+    }
+
+    window.setHora = (b, c, v) => { horariosConfig[b][c] = v; actualizarPreview(); };
+    window.toggleDia = (b, v) => { horariosConfig[b].abierto = v; renderHorariosBloques(); actualizarPreview(); };
+
+    function resumirHorarios() {
+        const p = [`Lun a Vie ${horariosConfig.lunVie.desde1}-${horariosConfig.lunVie.hasta1}`];
+        if (horariosConfig.sabado.abierto) p.push(`Sáb ${horariosConfig.sabado.desde1}-${horariosConfig.sabado.hasta1}`);
+        if (horariosConfig.domingo.abierto) p.push(`Dom ${horariosConfig.domingo.desde1}-${horariosConfig.domingo.hasta1}`);
+        return p.join(' | ');
+    }
+
+    function procesarImagenFile(file, maxW, cb) {
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+            const img = new Image();
+            img.onload = () => {
+                const canvas = document.createElement('canvas');
+                const scale = Math.min(1, maxW / img.width);
+                canvas.width = img.width * scale;
+                canvas.height = img.height * scale;
+                canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+                cb(canvas.toDataURL('image/jpeg', 0.82));
+            };
+            img.src = ev.target.result;
         };
-        const app = initializeApp(firebaseConfig);
-        const auth = getAuth(app);
-        const db = getFirestore(app, "bepy-data");
+        reader.readAsDataURL(file);
+    }
 
-        let usuarioActual = null;
-        let isOnline = false;
+    document.getElementById('ch-banner-file').addEventListener('change', (e) => {
+        procesarImagenFile(e.target.files[0], 720, (b64) => {
+            bannerBase64 = b64;
+            document.getElementById('ch-banner-thumb').innerHTML = `<img src="${b64}" alt="Vehículo">`;
+            actualizarPreview();
+        });
+    });
 
-        function esc(texto) {
-            return String(texto ?? '')
-                .replace(/&/g, '&amp;')
-                .replace(/</g, '&lt;')
-                .replace(/>/g, '&gt;')
-                .replace(/"/g, '&quot;');
-        }
+    document.getElementById('ch-avatar-file').addEventListener('change', (e) => {
+        procesarImagenFile(e.target.files[0], 260, (b64) => {
+            avatarBase64 = b64;
+            document.getElementById('ch-avatar-thumb').innerHTML = `<img src="${b64}" alt="Chofer">`;
+            actualizarPreview();
+        });
+    });
 
-        function mostrarFeedback(id, texto, esError = false) {
-            const el = document.getElementById(id);
-            el.style.color = esError ? 'var(--danger)' : 'var(--success)';
-            el.innerText = texto;
-            setTimeout(() => { if (el.innerText === texto) el.innerText = ''; }, 3500);
-        }
+    onAuthStateChanged(auth, async (user) => {
+        if (!user) { window.location.href = "index.html"; return; }
+        try {
+            const uSnap = await getDoc(doc(db, "usuarios", user.uid));
+            const uData = uSnap.exists() ? uSnap.data() : {};
+            const rol = (uData.rol || 'usuario').toLowerCase().trim();
 
-        function pintarEstadoOnline(activo) {
-            isOnline = activo;
-            const btn = document.getElementById('btn-estado');
-            const txt = document.getElementById('txt-estado');
-            const radarTxt = document.getElementById('radar-mensaje');
-            const waves = document.querySelectorAll('.radar-wave');
-
-            if (isOnline) {
-                btn.classList.add('online');
-                txt.innerText = "En Línea";
-                radarTxt.innerText = "En línea y visible en BepyRide. Esperando solicitudes en tu zona...";
-                radarTxt.style.color = "var(--success)";
-                waves.forEach(w => w.style.display = 'block');
-            } else {
-                btn.classList.remove('online');
-                txt.innerText = "Fuera de línea";
-                radarTxt.innerText = 'Desconectado. Tocá "Fuera de línea" arriba para activarte.';
-                radarTxt.style.color = "#cbd5e1";
-                waves.forEach(w => w.style.display = 'none');
-            }
-        }
-
-        // ==========================================
-        // GUARDIA DE SEGURIDAD (CHOFER / ADMIN)
-        // ==========================================
-        onAuthStateChanged(auth, async (user) => {
-            if (!user) {
-                window.location.href = "index.html";
+            if (!['chofer', 'admin', 'ceo'].includes(rol)) {
+                document.getElementById('texto-carga').innerText = "Acceso exclusivo para choferes BepyRide. Redirigiendo...";
+                setTimeout(() => { window.location.href = "panel-usuario.html"; }, 1200);
                 return;
             }
 
-            try {
-                const snap = await getDoc(doc(db, "usuarios", user.uid));
-                const data = snap.exists() ? snap.data() : {};
-                const rol = (data.rol || 'usuario').toString().toLowerCase().trim();
+            userActual = user;
+            await cargarPerfil(uData);
+            document.getElementById('pantalla-carga').style.display = 'none';
+            setTimeout(initMapaChofer, 80);
+        } catch (err) {
+            document.getElementById('texto-carga').innerText = "Error de conexión. Volviendo al inicio...";
+            setTimeout(() => { window.location.href = "index.html"; }, 1500);
+        }
+    });
 
-                if (!['chofer', 'admin', 'ceo'].includes(rol)) {
-                    document.getElementById('texto-verificacion').innerText = "Acceso exclusivo para conductores BepyRide. Redirigiendo...";
-                    setTimeout(() => { window.location.href = "panel-usuario.html"; }, 1200);
-                    return;
-                }
+    document.getElementById('btn-salir').addEventListener('click', async () => {
+        await signOut(auth);
+        window.location.href = "index.html";
+    });
 
-                usuarioActual = user;
-                document.getElementById('nombre-chofer').innerText = data.nombre || user.email.split('@')[0];
+    async function cargarPerfil(uData) {
+        const snap = await getDoc(doc(db, "prestadores", userActual.uid));
+        const d = snap.exists() ? snap.data() : { nombre_comercio: uData.nombre || '', localidad: uData.localidad || '', activo: true };
 
-                if (rol === 'admin' || rol === 'ceo') {
-                    document.getElementById('btn-ceo-atajo').style.display = 'inline-block';
-                }
+        document.getElementById('ch-nombre').value = d.nombre_comercio || d.nombre || '';
+        document.getElementById('ch-whatsapp').value = d.whatsapp || d.telefono || '';
+        if (d.vehiculo_tipo) document.getElementById('ch-vehiculo-tipo').value = d.vehiculo_tipo;
+        document.getElementById('ch-vehiculo-modelo').value = d.vehiculo_modelo || '';
+        if (d.localidad) document.getElementById('ch-localidad').value = d.localidad;
+        document.getElementById('ch-desc').value = d.descripcion || '';
+        document.getElementById('toggle-activo').checked = d.activo !== false;
+        document.getElementById('kpi-clics-num').textContent = Number(d.clics_contacto || 0);
 
-                pintarEstadoOnline(data.chofer_online === true);
+        document.getElementById('chk-urgencias').checked = Boolean(d.traslado_urgencias);
+        document.getElementById('chk-acompanante').checked = d.acepta_acompanante !== false;
+        document.getElementById('chk-larga').checked = Boolean(d.larga_distancia);
+        document.getElementById('chk-aire').checked = d.aire_acondicionado !== false;
 
-                document.getElementById('pantalla-verificacion').style.display = 'none';
-                document.getElementById('panel-contenedor').style.display = 'block';
+        if (Array.isArray(d.tamanos_aceptados)) tamanosAceptados = new Set(d.tamanos_aceptados);
+        if (Array.isArray(d.equipo_bordo)) equipoABordo = new Set(d.equipo_bordo);
+        if (d.horarios_config) horariosConfig = { ...horariosConfig, ...d.horarios_config };
 
-                iniciarEscuchaRutas(user.uid);
-                iniciarEscuchaResenas(user.uid);
-            } catch (err) {
-                console.error("Error validando chofer:", err);
-                window.location.href = "index.html";
-            }
-        });
+        bannerBase64 = d.bannerBase64 || d.fotoBase64 || '';
+        avatarBase64 = d.fotoPerfilBase64 || '';
+        if (bannerBase64) document.getElementById('ch-banner-thumb').innerHTML = `<img src="${bannerBase64}" alt="Vehículo">`;
+        if (avatarBase64) document.getElementById('ch-avatar-thumb').innerHTML = `<img src="${avatarBase64}" alt="Chofer">`;
 
-        document.getElementById('btn-salir').addEventListener('click', async () => {
-            try {
-                if (usuarioActual && isOnline) {
-                    await updateDoc(doc(db, "usuarios", usuarioActual.uid), { chofer_online: false });
-                }
-            } catch (e) { console.warn(e); }
-            await signOut(auth);
-            window.location.href = "index.html";
-        });
-
-        // ==========================================
-        // UI: TABS Y ESTADO ONLINE PERSISTENTE
-        // ==========================================
-        window.switchTab = function(tab, btnEl) {
-            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
-            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
-            if (btnEl) btnEl.classList.add('active');
-            document.getElementById('tab-' + tab).classList.add('active');
-        };
-
-        window.toggleEstado = async function() {
-            if (!usuarioActual) return;
-            const nuevoEstado = !isOnline;
-            pintarEstadoOnline(nuevoEstado);
-
-            try {
-                await updateDoc(doc(db, "usuarios", usuarioActual.uid), {
-                    chofer_online: nuevoEstado,
-                    ultima_actualizacion_estado: new Date().toISOString()
-                });
-            } catch (err) {
-                console.error("No se pudo guardar estado online:", err);
-                pintarEstadoOnline(!nuevoEstado);
-                alert("No pudimos actualizar tu estado de conexión. Revisá internet.");
-            }
-        };
-
-        // ==========================================
-        // RUTAS PROGRAMADAS (EN TIEMPO REAL)
-        // ==========================================
-        function iniciarEscuchaRutas(uid) {
-            const qRutas = query(collection(db, "rutas_choferes"), where("chofer_uid", "==", uid));
-
-            onSnapshot(qRutas, (snapshot) => {
-                const lista = document.getElementById('lista-rutas');
-                lista.innerHTML = "";
-
-                const rutas = [];
-                snapshot.forEach(d => rutas.push({ id: d.id, ...d.data() }));
-                rutas.sort((a, b) => (a.fecha || '').localeCompare(b.fecha || ''));
-
-                document.getElementById('stat-rutas').innerText = rutas.length;
-                document.getElementById('stat-solidarios').innerText = rutas.filter(r => r.solidario === true).length;
-
-                if (rutas.length === 0) {
-                    lista.innerHTML = `<p style="text-align:center; color:#94a3b8;">No tenés viajes programados todavía.</p>`;
-                    return;
-                }
-
-                rutas.forEach(r => {
-                    const fechaFmt = r.fecha ? new Date(r.fecha + 'T12:00:00').toLocaleDateString('es-AR') : '-';
-                    const precioTxt = Number(r.precio || 0) === 0 ? 'Sin cargo' : `$${esc(r.precio)} por lugar`;
-                    const badgeSolidario = r.solidario
-                        ? `<div class="badge-solidario"><i class="fa-solid fa-hand-holding-heart"></i> Viaje Solidario</div>`
-                        : '';
-
-                    lista.innerHTML += `
-                        <div class="item-ruta">
-                            <div class="item-info">
-                                <h4>${esc(r.origen)} <i class="fa-solid fa-arrow-right" style="font-size:0.8rem; color:#94a3b8; margin:0 5px;"></i> ${esc(r.destino)}</h4>
-                                <p><i class="fa-regular fa-calendar"></i> ${esc(fechaFmt)} a las ${esc(r.hora || '--')}hs</p>
-                                <p><i class="fa-solid fa-money-bill-wave"></i> ${precioTxt}</p>
-                                ${badgeSolidario}
-                            </div>
-                            <div class="item-stats">
-                                <span class="badge-cupo">${esc(r.cupo_disponible ?? r.cupo_total ?? 1)} Lugares Libres</span><br>
-                                <button class="btn-mini-danger" onclick="window.borrarRuta('${esc(r.id)}')">
-                                    <i class="fa-solid fa-trash-can"></i> Cancelar
-                                </button>
-                            </div>
-                        </div>`;
-                });
-            }, (error) => console.error("Error escuchando rutas:", error));
+        if (d.lat && d.lng) {
+            coordsChofer = { lat: Number(d.lat), lng: Number(d.lng) };
+            document.getElementById('ch-coords-txt').textContent = `Ubicación guardada (${coordsChofer.lat.toFixed(4)}, ${coordsChofer.lng.toFixed(4)})`;
         }
 
-        // ==========================================
-        // RESEÑAS REALES DEL CONDUCTOR
-        // ==========================================
-        function iniciarEscuchaResenas(uid) {
-            const qRes = query(collection(db, "resenas_choferes"), where("chofer_uid", "==", uid));
-            onSnapshot(qRes, (snapshot) => {
-                const lista = document.getElementById('lista-resenas');
-                const statCal = document.getElementById('stat-calificacion');
+        renderTodosChips();
+        renderHorariosBloques();
+        actualizarPreview();
+    }
 
-                if (snapshot.empty) {
-                    statCal.innerText = "Nuevo";
-                    lista.innerHTML = `<p style="text-align:center; color:#94a3b8; padding:12px 0;">Todavía no recibiste reseñas. Cuando completes tus primeros viajes, aparecerán acá.</p>`;
-                    return;
-                }
+    document.getElementById('toggle-activo').addEventListener('change', (e) => {
+        const on = e.target.checked;
+        document.getElementById('label-activo').textContent = on ? 'DISPONIBLE' : 'PAUSADO';
+        document.getElementById('titulo-estado').textContent = on ? 'Disponible para traslados BepyRide' : 'Servicio BepyRide pausado';
+    });
 
-                const resenas = [];
-                let suma = 0;
-                snapshot.forEach(d => {
-                    const data = d.data();
-                    suma += Number(data.puntaje || 5);
-                    resenas.push(data);
-                });
+    window.togglePreviewTel = function() {
+        previewTelVisible = !previewTelVisible;
+        const tel = document.getElementById('ch-whatsapp').value.trim() || 'Sin teléfono cargado';
+        document.getElementById('prev-btn-tel').innerHTML = previewTelVisible
+            ? `<i class="fa-brands fa-whatsapp"></i> ${esc(tel)}`
+            : `<i class="fa-solid fa-phone"></i> Ver teléfono / WhatsApp`;
+    };
 
-                statCal.innerText = (suma / resenas.length).toFixed(1) + " ★";
-                lista.innerHTML = "";
+    window.actualizarPreview = function() {
+        const nombre = document.getElementById('ch-nombre').value.trim() || 'Tu Servicio BepyRide';
+        const vTipo = document.getElementById('ch-vehiculo-tipo').value;
+        const vMod = document.getElementById('ch-vehiculo-modelo').value.trim();
+        const loc = document.getElementById('ch-localidad').value || 'Costa Atlántica';
 
-                resenas.forEach(res => {
-                    const puntos = Math.min(5, Math.max(1, Math.round(Number(res.puntaje || 5))));
-                    const estrellas = '<i class="fa-solid fa-star"></i>'.repeat(puntos);
-                    lista.innerHTML += `
-                        <div class="resena-card">
-                            <div class="resena-header">
-                                <strong>${esc(res.autor || 'Pasajero Bepy')}</strong>
-                                <div class="estrellas">${estrellas}</div>
-                            </div>
-                            <p class="resena-texto">"${esc(res.comentario || 'Excelente viaje.')}"</p>
-                        </div>`;
-                });
-            }, (err) => console.error("Error reseñas:", err));
+        document.getElementById('prev-nombre').textContent = nombre;
+        document.getElementById('prev-vehiculo').textContent = [vTipo, vMod].filter(Boolean).join(' • ');
+        document.getElementById('prev-dir').textContent = loc;
+        document.getElementById('prev-hor').textContent = resumirHorarios();
+
+        const tags = [];
+        if (document.getElementById('chk-urgencias').checked) tags.push(`<span class="prev-tag red">🚨 Urgencias</span>`);
+        if (document.getElementById('chk-acompanante').checked) tags.push(`<span class="prev-tag">Viaja dueño</span>`);
+        if (document.getElementById('chk-larga').checked) tags.push(`<span class="prev-tag">Larga distancia</span>`);
+        document.getElementById('prev-tags').innerHTML = tags.join('');
+
+        const media = document.getElementById('prev-media');
+        const oldImg = media.querySelector('img');
+        const oldIcon = media.querySelector('i.fa-car-side');
+        if (bannerBase64) {
+            if (oldIcon) oldIcon.style.display = 'none';
+            if (oldImg) oldImg.src = bannerBase64;
+            else { const img = document.createElement('img'); img.src = bannerBase64; media.prepend(img); }
         }
+        document.getElementById('prev-avatar').innerHTML = avatarBase64 ? `<img src="${avatarBase64}" alt="Chofer">` : `<i class="fa-solid fa-user"></i>`;
+    };
 
-        // ==========================================
-        // PUBLICAR Y CANCELAR RUTAS
-        // ==========================================
-        document.getElementById('btn-crear-ruta').addEventListener('click', async () => {
-            const btn = document.getElementById('btn-crear-ruta');
-            const origen = document.getElementById('ruta-origen').value.trim();
-            const destino = document.getElementById('ruta-destino').value.trim();
-            const fecha = document.getElementById('ruta-fecha').value;
-            const hora = document.getElementById('ruta-hora').value;
-            const cupo = Math.max(1, parseInt(document.getElementById('ruta-cupo').value, 10) || 1);
-            const precioRaw = document.getElementById('ruta-precio').value.trim();
-            const solidario = document.getElementById('ruta-solidaria').checked;
-            const precio = precioRaw === '' ? (solidario ? 0 : NaN) : parseInt(precioRaw, 10);
+    ['ch-nombre', 'ch-whatsapp', 'ch-vehiculo-modelo', 'ch-localidad', 'ch-desc'].forEach(id => {
+        document.getElementById(id).addEventListener('input', actualizarPreview);
+        document.getElementById(id).addEventListener('change', actualizarPreview);
+    });
 
-            if (!origen || !destino || !fecha || !hora || isNaN(precio) || precio < 0) {
-                mostrarFeedback('msj-ruta', 'Completá Origen, Destino, Fecha, Hora y Precio (0 si es gratuito).', true);
-                return;
-            }
+    function initMapaChofer() {
+        if (mapaCh) { mapaCh.invalidateSize(); return; }
+        mapaCh = L.map('mapa-chofer').setView([coordsChofer.lat, coordsChofer.lng], 13);
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '&copy; OpenStreetMap', maxZoom: 19 }).addTo(mapaCh);
+        const ic = L.icon({ iconUrl: 'pin-bepyride.png', iconSize: [38, 38], iconAnchor: [19, 38] });
+        pinCh = L.marker([coordsChofer.lat, coordsChofer.lng], { icon: ic, draggable: true }).addTo(mapaCh);
 
-            btn.disabled = true;
-            btn.innerHTML = "<i class='fa-solid fa-spinner fa-spin'></i> Publicando...";
-
-            try {
-                await addDoc(collection(db, "rutas_choferes"), {
-                    chofer_uid: usuarioActual.uid,
-                    chofer_nombre: document.getElementById('nombre-chofer').innerText,
-                    origen,
-                    destino,
-                    fecha,
-                    hora,
-                    cupo_total: cupo,
-                    cupo_disponible: cupo,
-                    precio,
-                    solidario,
-                    estado: 'activa',
-                    fecha_creacion: new Date().toISOString()
-                });
-
-                document.getElementById('ruta-origen').value = "";
-                document.getElementById('ruta-destino').value = "";
-                document.getElementById('ruta-precio').value = "";
-                document.getElementById('ruta-solidaria').checked = false;
-                mostrarFeedback('msj-ruta', '¡Ruta publicada con éxito!');
-            } catch (error) {
-                console.error("Error al crear ruta:", error);
-                mostrarFeedback('msj-ruta', 'Hubo un error al publicar la ruta.', true);
-            } finally {
-                btn.disabled = false;
-                btn.innerHTML = `<i class="fa-solid fa-paper-plane"></i> Publicar Ruta`;
-            }
+        pinCh.on('dragend', () => {
+            const p = pinCh.getLatLng();
+            coordsChofer = { lat: p.lat, lng: p.lng };
+            document.getElementById('ch-coords-txt').textContent = `Ubicación marcada (${p.lat.toFixed(4)}, ${p.lng.toFixed(4)})`;
         });
+        mapaCh.on('click', (e) => {
+            pinCh.setLatLng(e.latlng);
+            coordsChofer = { lat: e.latlng.lat, lng: e.latlng.lng };
+            document.getElementById('ch-coords-txt').textContent = `Ubicación marcada (${e.latlng.lat.toFixed(4)}, ${e.latlng.lng.toFixed(4)})`;
+        });
+    }
 
-        window.borrarRuta = async function(id) {
-            if (!confirm("¿Seguro que querés cancelar esta ruta programada?")) return;
-            try {
-                await deleteDoc(doc(db, "rutas_choferes", id));
-            } catch (error) {
-                console.error("Error al borrar ruta:", error);
-                alert("Error al intentar cancelar la ruta.");
-            }
+    window.capturarGpsChofer = function() {
+        if (!navigator.geolocation) { toast("Tu dispositivo no permite GPS."); return; }
+        navigator.geolocation.getCurrentPosition(
+            (pos) => {
+                coordsChofer = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+                if (mapaCh && pinCh) { mapaCh.setView([coordsChofer.lat, coordsChofer.lng], 16); pinCh.setLatLng([coordsChofer.lat, coordsChofer.lng]); }
+                document.getElementById('ch-coords-txt').textContent = `✅ GPS capturado (${coordsChofer.lat.toFixed(4)}, ${coordsChofer.lng.toFixed(4)})`;
+                toast("Ubicación capturada.");
+            },
+            () => toast("No se otorgó permiso de GPS."),
+            { enableHighAccuracy: true, timeout: 10000 }
+        );
+    };
+
+    document.getElementById('form-chofer').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const btn = document.getElementById('btn-guardar-chofer');
+        btn.disabled = true;
+        btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Guardando...';
+
+        const vTipo = document.getElementById('ch-vehiculo-tipo').value;
+        const vMod = document.getElementById('ch-vehiculo-modelo').value.trim();
+        const descUsuario = document.getElementById('ch-desc').value.trim();
+        const resumenAuto = `${[vTipo, vMod].filter(Boolean).join(' ')} • Tamaños: ${[...tamanosAceptados].map(t => t.split(' ')[0]).join(', ')}`;
+
+        const payload = {
+            uid: userActual.uid,
+            email: userActual.email,
+            nombre_comercio: document.getElementById('ch-nombre').value.trim(),
+            nombre: document.getElementById('ch-nombre').value.trim(),
+            rubro: 'BepyRide / Traslados',
+            categoria: 'BepyRide',
+            rol: 'chofer',
+            whatsapp: document.getElementById('ch-whatsapp').value.trim(),
+            localidad: document.getElementById('ch-localidad').value,
+            direccion: document.getElementById('ch-localidad').value,
+            vehiculo_tipo: vTipo,
+            vehiculo_modelo: vMod,
+            traslado_urgencias: document.getElementById('chk-urgencias').checked,
+            acepta_acompanante: document.getElementById('chk-acompanante').checked,
+            larga_distancia: document.getElementById('chk-larga').checked,
+            aire_acondicionado: document.getElementById('chk-aire').checked,
+            tamanos_aceptados: [...tamanosAceptados],
+            equipo_bordo: [...equipoABordo],
+            descripcion: descUsuario || resumenAuto,
+            activo: document.getElementById('toggle-activo').checked,
+            horarios: resumirHorarios(),
+            horarios_config: horariosConfig,
+            fotoBase64: bannerBase64,
+            bannerBase64: bannerBase64,
+            fotoPerfilBase64: avatarBase64,
+            lat: coordsChofer.lat,
+            lng: coordsChofer.lng,
+            actualizado_en: new Date().toISOString()
         };
-    </script>
+
+        try {
+            await setDoc(doc(db, "prestadores", userActual.uid), payload, { merge: true });
+            await updateDoc(doc(db, "usuarios", userActual.uid), {
+                nombre: payload.nombre_comercio,
+                localidad: payload.localidad,
+                fotoPerfilBase64: avatarBase64,
+                lat: payload.lat,
+                lng: payload.lng
+            }).catch(() => {});
+            toast("✅ Perfil BepyRide guardado y publicado en Red Bepy.");
+        } catch (err) {
+            toast("Error al guardar: " + err.message);
+        } finally {
+            btn.disabled = false;
+            btn.innerHTML = '<i class="fa-solid fa-floppy-disk"></i> Guardar Perfil BepyRide';
+        }
+    });
+</script>
 </body>
 </html>
